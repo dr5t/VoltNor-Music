@@ -5,6 +5,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'dart:ui';
 import '../providers/providers.dart';
 import '../theme/app_theme.dart';
+import '../widgets/glass_container.dart';
 
 class LoginScreen extends ConsumerStatefulWidget {
   const LoginScreen({super.key});
@@ -46,19 +47,19 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFF131313),
+      backgroundColor: VoltAtelierColors.background,
       body: Stack(
         children: [
-          // Background Gradient
+          // Background Gradient matching HTML radial-gradient
           Positioned(
-            top: -100,
+            top: -150,
             left: -100,
             child: Container(
-              width: MediaQuery.of(context).size.width * 0.8,
-              height: MediaQuery.of(context).size.width * 0.8,
+              width: MediaQuery.of(context).size.width * 1.5,
+              height: MediaQuery.of(context).size.width * 1.5,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                color: VoltAtelierColors.primary.withOpacity(0.08),
+                color: VoltAtelierColors.primaryContainer.withOpacity(0.08),
               ),
               child: BackdropFilter(
                 filter: ImageFilter.blur(sigmaX: 120, sigmaY: 120),
@@ -74,11 +75,11 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                 children: [
                   const SizedBox(height: 48),
                   Text(
-                    'Shaurya Music',
+                    'Volt Atelier',
                     style: GoogleFonts.newsreader(
                       fontSize: 32,
                       fontStyle: FontStyle.italic,
-                      color: Colors.white,
+                      color: VoltAtelierColors.onSurface,
                     ),
                   ),
                   const SizedBox(height: 64),
@@ -86,7 +87,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                     'Welcome Back',
                     style: GoogleFonts.newsreader(
                       fontSize: 48,
-                      color: Colors.white,
+                      color: VoltAtelierColors.onSurface,
                       height: 1.1,
                     ),
                   ),
@@ -95,7 +96,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                     'Enter your credentials to access your library.',
                     style: GoogleFonts.manrope(
                       fontSize: 14,
-                      color: Colors.grey.shade500,
+                      color: VoltAtelierColors.onSurfaceVariant,
                     ),
                   ),
                   const SizedBox(height: 48),
@@ -124,7 +125,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                             fontSize: 10,
                             fontWeight: FontWeight.bold,
                             letterSpacing: 2.0,
-                            color: VoltAtelierColors.primary,
+                            color: VoltAtelierColors.primaryContainer,
                           ),
                         ),
                       ),
@@ -141,8 +142,8 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                   ElevatedButton(
                     onPressed: _isLoading ? null : _submit,
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: VoltAtelierColors.primary,
-                      foregroundColor: const Color(0xFF191E00),
+                      backgroundColor: VoltAtelierColors.primaryContainer,
+                      foregroundColor: VoltAtelierColors.onPrimaryContainer,
                       padding: const EdgeInsets.symmetric(vertical: 20),
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(9999),
@@ -154,7 +155,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                             height: 24,
                             width: 24,
                             child: CircularProgressIndicator(
-                              color: Color(0xFF191E00),
+                              color: VoltAtelierColors.onPrimaryContainer,
                               strokeWidth: 2,
                             ),
                           )
@@ -167,17 +168,18 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                                   fontSize: 20,
                                   fontStyle: FontStyle.italic,
                                   fontWeight: FontWeight.w600,
+                                  color: VoltAtelierColors.onPrimaryContainer,
                                 ),
                               ),
                               const SizedBox(width: 8),
-                              const Icon(Icons.arrow_forward, size: 20),
+                              const Icon(Icons.arrow_forward, size: 20, color: VoltAtelierColors.onPrimaryContainer,),
                             ],
                           ),
                   ),
                   const SizedBox(height: 32),
                   Row(
                     children: [
-                      const Expanded(child: Divider(color: Color(0xFF27272A))),
+                      const Expanded(child: Divider(color: VoltAtelierColors.surfaceContainerHigh)),
                       Padding(
                         padding: const EdgeInsets.symmetric(horizontal: 16),
                         child: Text(
@@ -185,11 +187,11 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                           style: GoogleFonts.manrope(
                             fontSize: 10,
                             letterSpacing: 2.0,
-                            color: Colors.grey.shade600,
+                            color: VoltAtelierColors.onSurfaceVariant,
                           ),
                         ),
                       ),
-                      const Expanded(child: Divider(color: Color(0xFF27272A))),
+                      const Expanded(child: Divider(color: VoltAtelierColors.surfaceContainerHigh)),
                     ],
                   ),
                   const SizedBox(height: 24),
@@ -213,7 +215,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                           text: 'New to the atelier? ',
                           style: GoogleFonts.manrope(
                             fontSize: 12,
-                            color: Colors.grey.shade500,
+                            color: VoltAtelierColors.onSurfaceVariant,
                           ),
                           children: [
                             TextSpan(
@@ -221,9 +223,9 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                               style: GoogleFonts.manrope(
                                 fontSize: 12,
                                 fontWeight: FontWeight.bold,
-                                color: Colors.white,
+                                color: VoltAtelierColors.onSurface,
                                 decoration: TextDecoration.underline,
-                                decorationColor: VoltAtelierColors.primary.withOpacity(0.5),
+                                decorationColor: VoltAtelierColors.primaryContainer.withOpacity(0.5),
                               ),
                             ),
                           ],
@@ -250,7 +252,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
           fontSize: 10,
           fontWeight: FontWeight.bold,
           letterSpacing: 2.0,
-          color: Colors.grey.shade500,
+          color: VoltAtelierColors.onSurfaceVariant,
         ),
       ),
     );
@@ -262,45 +264,51 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
     required IconData icon,
     bool isPassword = false,
   }) {
-    return Container(
-      decoration: BoxDecoration(
-        color: const Color(0xFF18181B).withOpacity(0.4),
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: const Color(0xFF27272A)),
-      ),
+    return GlassContainer(
+      opacity: 0.1,
+      borderRadius: BorderRadius.circular(12),
       child: TextField(
         controller: controller,
         obscureText: isPassword,
-        style: const TextStyle(color: Colors.white),
+        style: TextStyle(color: VoltAtelierColors.onSurface, fontFamily: GoogleFonts.manrope().fontFamily),
         decoration: InputDecoration(
           hintText: hint,
-          hintStyle: const TextStyle(color: Color(0xFF3F3F46)),
-          suffixIcon: Icon(icon, color: const Color(0xFF3F3F46)),
+          fillColor: Colors.transparent, // Disable theme's fill, we're using GlassContainer
+          hintStyle: TextStyle(color: VoltAtelierColors.onSurfaceVariant, fontFamily: GoogleFonts.manrope().fontFamily),
+          suffixIcon: Icon(icon, color: VoltAtelierColors.onSurfaceVariant),
           contentPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
-          border: InputBorder.none,
+          border: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(12),
+            borderSide: BorderSide.none,
+          ),
+          enabledBorder: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(12),
+            borderSide: BorderSide.none,
+          ),
+          focusedBorder: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(12),
+            borderSide: const BorderSide(color: VoltAtelierColors.primaryContainer, width: 1.5),
+          ),
         ),
       ),
     );
   }
 
   Widget _buildSocialButton(String label, IconData icon) {
-    return Container(
+    return GlassContainer(
+      opacity: 0.05,
       padding: const EdgeInsets.symmetric(vertical: 12),
-      decoration: BoxDecoration(
-        color: const Color(0xFF18181B).withOpacity(0.2),
-        border: Border.all(color: const Color(0xFF27272A)),
-        borderRadius: BorderRadius.circular(12),
-      ),
+      borderRadius: BorderRadius.circular(12),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Icon(icon, color: Colors.white, size: 20),
+          Icon(icon, color: VoltAtelierColors.onSurface, size: 20),
           const SizedBox(width: 8),
           Text(
             label,
             style: GoogleFonts.manrope(
               fontSize: 12,
-              color: const Color(0xFFD4D4D8),
+              color: VoltAtelierColors.onSurface,
             ),
           ),
         ],
