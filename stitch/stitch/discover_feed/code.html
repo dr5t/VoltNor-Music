@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Sonic Curator - Discover</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-error-container": "#ffd2c8",
+                    "tertiary-container": "#fed73e",
+                    "secondary-container": "#686000",
+                    "surface-container": "#1a1919",
+                    "on-secondary": "#5a5300",
+                    "background": "#0e0e0e",
+                    "surface-container-lowest": "#000000",
+                    "on-primary-fixed-variant": "#5a6700",
+                    "surface-dim": "#0e0e0e",
+                    "primary-container": "#aac10f",
+                    "primary-fixed-dim": "#d1e940",
+                    "on-primary-fixed": "#3f4900",
+                    "surface-container-high": "#201f1f",
+                    "on-primary-container": "#313800",
+                    "on-tertiary-container": "#5c4b00",
+                    "on-surface-variant": "#adaaaa",
+                    "surface-bright": "#2c2c2c",
+                    "outline-variant": "#484847",
+                    "tertiary": "#ffe79a",
+                    "inverse-surface": "#fcf9f8",
+                    "on-secondary-container": "#fff8d7",
+                    "surface-tint": "#e4fd53",
+                    "on-background": "#ffffff",
+                    "secondary-fixed-dim": "#e6d742",
+                    "error-container": "#b92902",
+                    "error": "#ff7351",
+                    "on-tertiary-fixed": "#463900",
+                    "secondary-dim": "#e6d742",
+                    "surface-container-low": "#131313",
+                    "surface": "#0e0e0e",
+                    "surface-container-highest": "#262626",
+                    "on-tertiary": "#665300",
+                    "primary-dim": "#d6ef46",
+                    "tertiary-fixed": "#fed73e",
+                    "on-secondary-fixed": "#464000",
+                    "primary-fixed": "#dff74e",
+                    "inverse-primary": "#586500",
+                    "on-surface": "#ffffff",
+                    "secondary": "#f5e650",
+                    "error-dim": "#d53d18",
+                    "tertiary-fixed-dim": "#efc92f",
+                    "surface-variant": "#262626",
+                    "on-tertiary-fixed-variant": "#675400",
+                    "on-secondary-fixed-variant": "#655d00",
+                    "on-primary": "#546000",
+                    "primary": "#e4fd53",
+                    "outline": "#767575",
+                    "secondary-fixed": "#f5e650",
+                    "inverse-on-surface": "#565555",
+                    "on-error": "#450900",
+                    "tertiary-dim": "#efc92f"
+            },
+            "borderRadius": {
+                    "DEFAULT": "1rem",
+                    "lg": "2rem",
+                    "xl": "3rem",
+                    "full": "9999px"
+            },
+            "fontFamily": {
+                    "headline": ["Plus Jakarta Sans"],
+                    "body": ["Inter"],
+                    "label": ["Inter"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .font-headline { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .text-glow {
+            text-shadow: 0 0 20px rgba(230,255,85,0.4);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background min-h-screen pb-32">
+<!-- TopAppBar -->
+<header class="bg-transparent docked full-width top-0 flex justify-between items-center w-full px-6 py-4 z-40">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full overflow-hidden bg-surface-container-high">
+<img alt="User Profile" class="w-full h-full object-cover" data-alt="Close up portrait of a stylish woman with modern aesthetic in low light with warm amber rim lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAjawg7SKFYmVf641YkT_JWqV0whdb22A-scNRffccWDp4VgYKGovOGcCm-4B26ItTb0J_3WtGr-A-iKAJtmXhw4dY6IK1RtfRqnalQUTArjujc1T9oeqdPTkKANyg7L5BJHSK4Wv-Bi1cEvX9z17rDCw2PHA8RfsCNHBwG4UYigD5PxQvm8rnyez3uxu_hPqransQc9BMnqn-0kwa4OjOuXpWfMTQ8kFaoWJr9gyzc1GDbkOcp3L8cs1ieOjUUEh0Im6CZhJHDlEbr"/>
+</div>
+</div>
+<h1 class="text-xl font-black text-[#E6FF55] tracking-tighter font-['Plus_Jakarta_Sans']">SONIC CURATOR</h1>
+<button class="text-[#E6FF55] hover:opacity-80 transition-opacity active:duration-150 scale-95">
+<span class="material-symbols-outlined" data-icon="search">search</span>
+</button>
+</header>
+<main class="px-6 space-y-10">
+<!-- Hero Header Section -->
+<section class="mt-4">
+<h2 class="text-[5rem] font-extrabold font-headline leading-[0.85] tracking-tighter text-on-background opacity-90">
+                DISCOVER
+            </h2>
+</section>
+<!-- Your Playlist Block (Yellow Anchor) -->
+<section class="relative overflow-hidden bg-primary rounded-xl p-8 flex flex-col justify-between min-h-[220px] text-on-primary-container">
+<div class="absolute -right-8 -top-8 w-48 h-48 bg-primary-container rounded-full blur-3xl opacity-50"></div>
+<div class="relative z-10">
+<span class="font-label text-xs font-bold uppercase tracking-[0.2em] opacity-70">Personalized</span>
+<h3 class="text-4xl font-headline font-extrabold mt-2 leading-tight">Your Weekly<br/>Mixtape</h3>
+</div>
+<div class="relative z-10 flex justify-between items-end">
+<p class="font-body text-sm font-medium max-w-[180px]">Curated based on your late-night sessions.</p>
+<button class="bg-on-primary-container text-primary w-12 h-12 rounded-full flex items-center justify-center shadow-lg active:scale-95 transition-transform">
+<span class="material-symbols-outlined" data-icon="play_arrow" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</button>
+</div>
+</section>
+<!-- Featured Genre Card (Asymmetric Layout) -->
+<section class="relative grid grid-cols-12 gap-4">
+<div class="col-span-12 flex justify-between items-center mb-2">
+<h4 class="font-headline text-2xl font-bold">Featured Genre</h4>
+<span class="text-primary text-sm font-bold uppercase tracking-widest">See All</span>
+</div>
+<!-- Central Trap Card -->
+<div class="col-span-12 relative group cursor-pointer overflow-hidden rounded-xl bg-surface-container-high aspect-[4/5] md:aspect-[16/9]">
+<img alt="Artist Image" class="w-full h-full object-cover grayscale brightness-75 group-hover:scale-105 transition-transform duration-700" data-alt="High-contrast black and white photography of a rap artist in a dark studio with dramatic shadows and sharp highlights" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDouUKQqAdS0x8rqZ4l_g1el_8AsfzQ2JDtCxwKYMw8FS6LOEPbLjsy1aKbmP14mTUqPagOl5cyniTjyRe81pmQ5WoOigENcjm05ODdoOKYCsctyao-J5zPCF_nYx0wQkoemNd8vavkzvKQURAEENmTz7EtEQXZIY4spzn88GGeYAM8Wa5wktotZCmrozPyr0W7vq3lQYWOxZYZB8yDnroayJgO8naqTToK5AWVGGPPX9-chTLnamgllaZ3KeQC9EMNwVHn57Uy3U4P"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-80"></div>
+<div class="absolute bottom-8 left-8">
+<h5 class="text-6xl font-headline font-black tracking-tighter text-white">TRAP</h5>
+<p class="text-primary font-bold tracking-[0.3em] text-xs mt-2">NEW ARRIVALS 2024</p>
+</div>
+<div class="absolute top-8 right-8">
+<div class="bg-white/10 backdrop-blur-md px-4 py-2 rounded-full border border-white/10">
+<span class="text-white font-bold text-xs">Trending #1</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Track List Section -->
+<section class="space-y-6 pb-12">
+<div class="flex justify-between items-center">
+<h4 class="font-headline text-2xl font-bold">Lately Added</h4>
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="sort">sort</span>
+</div>
+<div class="space-y-4">
+<!-- Track Item 1 -->
+<div class="flex items-center gap-4 p-4 bg-surface-container-low hover:bg-surface-container transition-colors rounded-lg group">
+<div class="relative w-16 h-16 flex-shrink-0 rounded-md overflow-hidden bg-surface-container-high">
+<img alt="Album Art" class="w-full h-full object-cover" data-alt="Minimalist abstract album cover with glowing purple and cyan neon circles on a dark textured background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC21xLYHGcvA2NUeKeXO9SVzyaM7Y5CWiZg9b3AIkDdzrcd3d4DaPrjw3wOAE8d0fpA-2-ij_XmyI7Ytwn-jrs1nfYG4VNalDmIi5QbaOXgDg38cHTCVkz0vD1pdxGnVOb--shOWe9F3CVkXMb5TkFz3iqvWhLNQbj9yHhSzX_fThxq0hDcN_PsLcvv-8R8CHxe8UhGnrnNm_dytA0fD25g66WmR9BHQIEdX0akPwZL-xcqf74ppdu1uGeXskKUMqFILUZCLpVDmrvQ"/>
+<div class="absolute inset-0 flex items-center justify-center bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-white" data-icon="play_arrow" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</div>
+</div>
+<div class="flex-grow">
+<h6 class="font-headline text-lg font-bold">Midnight Pulse</h6>
+<p class="text-on-surface-variant text-sm font-medium">Lumina Flow</p>
+</div>
+<div class="flex flex-col items-end gap-1">
+<span class="text-on-surface-variant text-[10px] font-bold uppercase tracking-tighter">4:24</span>
+<span class="material-symbols-outlined text-primary text-xl" data-icon="favorite" style="font-variation-settings: 'FILL' 1;">favorite</span>
+</div>
+</div>
+<!-- Track Item 2 -->
+<div class="flex items-center gap-4 p-4 bg-surface-container-low hover:bg-surface-container transition-colors rounded-lg group">
+<div class="relative w-16 h-16 flex-shrink-0 rounded-md overflow-hidden bg-surface-container-high">
+<img alt="Album Art" class="w-full h-full object-cover" data-alt="Cinematic shot of a single spotlight hitting a vintage microphone in a smoky dark jazz club" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDO58FnLMURLEo64lgdrYnNPv9qUO2NjCuNFsOmsWU2OwtM0og-iuLifuMutUPs2yTLFMIaqLhJhNZqmnYmNswACr0M6HVb0JDDyVErGwr_CRcaoQjIK4rzakXSxKlFCn9kkXwpRZGX-mr7KBymWc5B2bb8DfzGAQcGZKtAS0LZUIoSugiCsFQdpjCCu_swvsYtRlrgmcRvDH4s7se0lFz3X3oIXyblfKGbQD1MHkEjs2Mjm_1qITXhmn1SX-_5LveEbxnnoFPY_V1Y"/>
+<div class="absolute inset-0 flex items-center justify-center bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-white" data-icon="play_arrow" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</div>
+</div>
+<div class="flex-grow">
+<h6 class="font-headline text-lg font-bold">Vantage Point</h6>
+<p class="text-on-surface-variant text-sm font-medium">Urban Ghost</p>
+</div>
+<div class="flex flex-col items-end gap-1">
+<span class="text-on-surface-variant text-[10px] font-bold uppercase tracking-tighter">3:58</span>
+<span class="material-symbols-outlined text-on-surface-variant text-xl" data-icon="favorite">favorite</span>
+</div>
+</div>
+<!-- Track Item 3 -->
+<div class="flex items-center gap-4 p-4 bg-surface-container-low hover:bg-surface-container transition-colors rounded-lg group">
+<div class="relative w-16 h-16 flex-shrink-0 rounded-md overflow-hidden bg-surface-container-high">
+<img alt="Album Art" class="w-full h-full object-cover" data-alt="Modern geometric art with sharp angles and gold foil accents against a deep forest green matte background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDYaw0uEWFOOReWL4rMEf3VBhHfkM79rxOyNtuhy5cuauWyEA-qbCCsHGwbaqwzulpgZzmgLVCF_n88v6ig5ekmgna9RiVdASGEhP1YLNSx3Q10pbv9gbmcb8C8Pno7m3YCgMjkoKiHev226_0DXD-N9IIWvzp4pY9mg4HGPHCTUQcE4OBV-aeI23I1ZvngI71tGi6Q9J4LtqS1-mwwdop7oVNodsTXOKXECf4VzECmkok7UwAuKdT9w7c4fqLwDyXuLTZLGL2OaC3Z"/>
+<div class="absolute inset-0 flex items-center justify-center bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-white" data-icon="play_arrow" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</div>
+</div>
+<div class="flex-grow">
+<h6 class="font-headline text-lg font-bold">Static Echoes</h6>
+<p class="text-on-surface-variant text-sm font-medium">Cyber Resonance</p>
+</div>
+<div class="flex flex-col items-end gap-1">
+<span class="text-on-surface-variant text-[10px] font-bold uppercase tracking-tighter">5:12</span>
+<span class="material-symbols-outlined text-on-surface-variant text-xl" data-icon="favorite">favorite</span>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-8 w-full max-w-md mx-auto left-1/2 -translate-x-1/2 flex justify-around items-center px-4 z-50">
+<div class="bg-zinc-800/40 backdrop-blur-xl w-[90%] rounded-full shadow-2xl shadow-black/50 flex justify-around items-center p-2">
+<!-- Active: Explore/Discover -->
+<a class="flex items-center justify-center bg-gradient-to-br from-[#e4fd53] to-[#aac10f] text-black rounded-full p-4 scale-110 shadow-[0_0_20px_rgba(230,255,85,0.3)] transition-all duration-500 cubic-bezier[0.22,1,0.36,1]" href="#">
+<span class="material-symbols-outlined" data-icon="explore" style="font-variation-settings: 'FILL' 1;">explore</span>
+</a>
+<a class="flex items-center justify-center text-zinc-500 p-4 hover:text-zinc-200 transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="graphic_eq">graphic_eq</span>
+</a>
+<a class="flex items-center justify-center text-zinc-500 p-4 hover:text-zinc-200 transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="favorite">favorite</span>
+</a>
+<a class="flex items-center justify-center text-zinc-500 p-4 hover:text-zinc-200 transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+</a>
+</div>
+</nav>
+</body></html>

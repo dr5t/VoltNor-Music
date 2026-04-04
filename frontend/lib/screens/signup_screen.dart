@@ -68,11 +68,17 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
         actions: [
           Padding(
             padding: const EdgeInsets.only(right: 24.0),
-            child: CircleAvatar(
-              radius: 16,
-              backgroundColor: Colors.grey.shade800,
-              // Add a default iconic placeholder since no user is logged in
-              child: const Icon(Icons.person, color: Colors.grey, size: 20),
+            child: Container(
+              width: 40,
+              height: 40,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                border: Border.all(color: Colors.grey.shade700),
+                image: const DecorationImage(
+                  image: NetworkImage('https://lh3.googleusercontent.com/aida-public/AB6AXuBV9JkzZPE0QNIxRGbr-jlHkI3-tYYWdaQxE1Ge2XrQ4Hye7aLYtlRQmYaB0xai43Uo3Phy-gDYmjPBBERfVEjz8UIS6MULeulCbJLPDmdkAysrGJlmRgXOFY5cc51R878iYaHYWUr-tG0dXzp3za0A3gcPdQ3TSo3_P4MSws8VghgeYV2QM8iaEJUkuS_aqsX0KCxQgXx_H5Ww5t5aOy-Art1LmHuJji0Gfb6xVmk5oaOFx1XIwCW8bB0btusjBlgVO1ngCYoD-aQO'),
+                  fit: BoxFit.cover,
+                ),
+              ),
             ),
           )
         ],
@@ -80,6 +86,35 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
       body: Stack(
         children: [
           // Background Gradient 1
+          Positioned.fill(
+            child: Stack(
+              fit: StackFit.expand,
+              children: [
+                Container(color: const Color(0xFF131313)),
+                Opacity(
+                  opacity: 0.3,
+                  child: Image.network(
+                    'https://lh3.googleusercontent.com/aida-public/AB6AXuDfCgZFTOE0erfvXcmYlKJcXdE5LfNcc_lcLJ-mEErxgg-5Gqy793wfuwe3RA-bhvMAemyPpSvz1G9DWnwZLPMUYWF_XuqeSI_DjJu1SJpbPEP5HcfV_CaCUaF1xO7dQZDFfRNcVTmrh4oHGB-yIzC8e3Lt8p7VmYSWqSb09g7NKHWZGNKw3FFUxvF_GJblprDizp32XUT9ptbAWTIc2PDMWkiALyGazJxXpM7jCoxUvB1RYN_GhcrKaRznkiSMZH6a8nfJIkW3wPsb',
+                    fit: BoxFit.cover,
+                  ),
+                ),
+                Container(
+                  decoration: const BoxDecoration(
+                    gradient: LinearGradient(
+                      begin: Alignment.topCenter,
+                      end: Alignment.bottomCenter,
+                      colors: [
+                        Colors.transparent,
+                        Color(0x99131313),
+                        Color(0xFF131313),
+                      ],
+                      stops: [0.0, 0.5, 1.0],
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
           Positioned(
             bottom: -50,
             right: -50,
@@ -88,7 +123,7 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
               height: MediaQuery.of(context).size.width * 0.6,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                color: VoltNoirColors.primary.withOpacity(0.05),
+                color: const Color(0xFFE6FF55).withOpacity(0.05),
               ),
               child: BackdropFilter(
                 filter: ImageFilter.blur(sigmaX: 120, sigmaY: 120),
@@ -97,7 +132,7 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
             ),
           ),
           Positioned(
-            top: 50,
+            top: MediaQuery.of(context).size.height * 0.1,
             left: -50,
             child: Container(
               width: MediaQuery.of(context).size.width * 0.4,
@@ -261,7 +296,7 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
                     const SizedBox(height: 24),
                     Row(
                       children: [
-                        Expanded(child: _buildSocialButton(Icons.g_mobiledata)),
+                        Expanded(child: _buildGoogleButton()),
                         const SizedBox(width: 16),
                         Expanded(child: _buildSocialButton(Icons.apple)),
                       ],
@@ -321,47 +356,84 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
     required String hint,
     bool isPassword = false,
   }) {
-    return Container(
-      decoration: BoxDecoration(
-        color: Colors.white.withOpacity(0.05),
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: Colors.white.withOpacity(0.1)),
-      ),
-      child: TextField(
-        controller: controller,
-        obscureText: isPassword && _obscurePassword,
-        style: const TextStyle(color: Colors.white),
-        decoration: InputDecoration(
-          hintText: hint,
-          hintStyle: const TextStyle(color: Color(0xFF52525B)),
-          contentPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
-          border: InputBorder.none,
-          suffixIcon: isPassword ? IconButton(
-            icon: Icon(
-              _obscurePassword ? Icons.visibility : Icons.visibility_off, 
-              color: Colors.grey.shade500,
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(12),
+      child: BackdropFilter(
+        filter: ImageFilter.blur(sigmaX: 12, sigmaY: 12),
+        child: Container(
+          decoration: BoxDecoration(
+            color: Colors.white.withOpacity(0.05),
+            borderRadius: BorderRadius.circular(12),
+            border: Border.all(color: Colors.white.withOpacity(0.1)),
+          ),
+          child: TextField(
+            controller: controller,
+            obscureText: isPassword && _obscurePassword,
+            style: const TextStyle(color: Colors.white),
+            decoration: InputDecoration(
+              hintText: hint,
+              hintStyle: const TextStyle(color: Color(0xFF52525B)),
+              contentPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
+              border: InputBorder.none,
+              suffixIcon: isPassword ? IconButton(
+                icon: Icon(
+                  _obscurePassword ? Icons.visibility : Icons.visibility_off, 
+                  color: Colors.grey.shade500,
+                ),
+                onPressed: () {
+                  setState(() {
+                    _obscurePassword = !_obscurePassword;
+                  });
+                },
+              ) : null,
             ),
-            onPressed: () {
-              setState(() {
-                _obscurePassword = !_obscurePassword;
-              });
-            },
-          ) : null,
+          ),
         ),
       ),
     );
   }
 
   Widget _buildSocialButton(IconData icon) {
-    return Container(
-      padding: const EdgeInsets.symmetric(vertical: 12),
-      decoration: BoxDecoration(
-        color: Colors.white.withOpacity(0.05),
-        border: Border.all(color: Colors.white.withOpacity(0.1)),
-        borderRadius: BorderRadius.circular(12),
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(12),
+      child: BackdropFilter(
+        filter: ImageFilter.blur(sigmaX: 12, sigmaY: 12),
+        child: Container(
+          padding: const EdgeInsets.symmetric(vertical: 12),
+          decoration: BoxDecoration(
+            color: Colors.white.withOpacity(0.05),
+            border: Border.all(color: Colors.white.withOpacity(0.1)),
+            borderRadius: BorderRadius.circular(12),
+          ),
+          child: Center(
+            child: Icon(icon, color: Colors.white, size: 24),
+          ),
+        ),
       ),
-      child: Center(
-        child: Icon(icon, color: Colors.white, size: 24),
+    );
+  }
+
+  Widget _buildGoogleButton() {
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(12),
+      child: BackdropFilter(
+        filter: ImageFilter.blur(sigmaX: 12, sigmaY: 12),
+        child: Container(
+          padding: const EdgeInsets.symmetric(vertical: 12),
+          decoration: BoxDecoration(
+            color: Colors.white.withOpacity(0.05),
+            border: Border.all(color: Colors.white.withOpacity(0.1)),
+            borderRadius: BorderRadius.circular(12),
+          ),
+          child: Center(
+            child: Image.network(
+              'https://lh3.googleusercontent.com/aida-public/AB6AXuAwORpqhSRveOB08vZ1ChrZGEa9zh3Ekg6vRgdEoagpXRnk7ZCnrnhEenScx-ErNEJABKOcROb2D6mi20IMhuYz7xLyTD4TIPROW4-2aI-GSoCQx3i-8y1R-zkAi-HUE78VwkUVfXECN6wiE83lezBZa8Do9H5rOreoSecnN6TM21tfoWNf_XH5dri8x8NEmG5YmrRnhEIRo9eYt7Ha9Xrh3SZ4-NfOscNk17BjtDRxqTFdfS_fiw31ESTkQ_TN49gbx8jCbONzoDIk',
+              width: 20,
+              height: 20,
+              color: Colors.white,
+            ),
+          ),
+        ),
       ),
     );
   }

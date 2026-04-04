@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&amp;family=Manrope:wght@200..800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "error-container": "#93000a",
+                        "tertiary": "#ffffff",
+                        "on-secondary-fixed-variant": "#474746",
+                        "inverse-surface": "#e5e2e1",
+                        "secondary-fixed-dim": "#c8c6c5",
+                        "primary-container": "#d6ef46",
+                        "tertiary-fixed-dim": "#c8c6c6",
+                        "surface-container-lowest": "#0e0e0e",
+                        "surface-tint": "#bad228",
+                        "primary": "#ffffff",
+                        "on-surface": "#e5e2e1",
+                        "error": "#ffb4ab",
+                        "on-error": "#690005",
+                        "surface-dim": "#131313",
+                        "on-primary": "#2d3400",
+                        "on-secondary": "#303030",
+                        "inverse-primary": "#586400",
+                        "on-background": "#e5e2e1",
+                        "tertiary-fixed": "#e4e2e1",
+                        "on-tertiary": "#303030",
+                        "outline-variant": "#464835",
+                        "surface-container": "#201f1f",
+                        "on-primary-container": "#5d6b00",
+                        "on-secondary-fixed": "#1b1c1c",
+                        "on-tertiary-container": "#656464",
+                        "tertiary-container": "#e4e2e1",
+                        "inverse-on-surface": "#313030",
+                        "secondary-container": "#474746",
+                        "surface-container-highest": "#353534",
+                        "surface-bright": "#3a3939",
+                        "surface": "#131313",
+                        "primary-fixed-dim": "#bad228",
+                        "on-tertiary-fixed": "#1b1c1c",
+                        "outline": "#90937b",
+                        "on-tertiary-fixed-variant": "#474747",
+                        "on-secondary-container": "#b7b5b4",
+                        "surface-container-low": "#1c1b1b",
+                        "surface-container-high": "#2a2a2a",
+                        "on-primary-fixed-variant": "#424b00",
+                        "background": "#131313",
+                        "on-surface-variant": "#c7c8af",
+                        "secondary": "#c8c6c5",
+                        "surface-variant": "#353534",
+                        "on-primary-fixed": "#191e00",
+                        "on-error-container": "#ffdad6",
+                        "primary-fixed": "#d6ef46",
+                        "secondary-fixed": "#e4e2e1"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Newsreader"],
+                        "body": ["Manrope"],
+                        "label": ["Manrope"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Manrope', sans-serif; }
+        .font-serif { font-family: 'Newsreader', serif; }
+        .waveform-bar { transition: height 0.3s ease; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background overflow-hidden h-screen w-screen flex flex-col">
+<!-- Top Navigation Anchor (Manual mapping of TopAppBar from JSON) -->
+<header class="flex justify-between items-center w-full px-6 py-4 z-50 bg-transparent fixed top-0 left-0">
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-zinc-400 hover:text-white transition-colors duration-300">menu</button>
+<h1 class="font-serif italic text-2xl text-white">Volt Atelier</h1>
+</div>
+<div class="w-10 h-10 rounded-full border border-outline-variant overflow-hidden">
+<img alt="User Profile" class="w-full h-full object-cover" data-alt="Cinematic close-up portrait of a stylish woman with soft moody lighting and deep shadows" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB_bxabXcb0kOfb30kPxGFRGss3_65titwL7rKcwg4Qr10zWdHDkrLexD44T2E3GNqhDJ6n3AMhPSpsnX1OgXxUOaG_3acOfCyPP5BtxKSMWO9G9Ss70GETyoBb7guHZ7E0k1Gml25smbDauOApGVLs-aJjtkmDycmxz5F1f5ewkblIz9upwDa8mXvCyIf68GFwEKuoB4Hbq6P03lSD1REWRK0pcf_Yl0G4NXHqU5ZfTvThYmsP6obn8qs1b7WwxGBnaV-6fmS0GAT2"/>
+</div>
+</header>
+<!-- Full Screen Background Image with Overlay -->
+<div class="fixed inset-0 z-0">
+<img alt="Immersive Background" class="w-full h-full object-cover" data-alt="Abstract moody photography of liquid chrome ripples in low light with deep obsidian shadows and sharp highlights" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBr8yjVQeqNSFp2hCYKB3NVAbq_RotKBouKF44syyUrAlgxCBvX2XKmqQq5bsBc-FE_AmTUPvu0f0GcQJ9fnJhmeR5CepScvBAhR1thf_TqMh-22sRAQCLvVcJCtJnuG5j1YeH6Hg36LS700MnHIgNh97KiRBs5l0SLxX5-C5UryAvoKAaKZDm9TAA2V57ONVTyBb2QoNa1SjxffsgqMALTI5Gtie3M7Yd8HuHT6YRczMIZg5r06CzbOnoGqwOVAFT-i0nUsDvwWXR-"/>
+<div class="absolute inset-0 bg-black/60 backdrop-blur-sm"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent"></div>
+</div>
+<!-- Main Canvas -->
+<main class="relative z-10 flex-grow flex items-center justify-center px-6 pt-20 pb-32">
+<!-- Editorial Player Layout -->
+<div class="w-full max-w-lg flex flex-col items-center">
+<!-- Central Glassmorphic Card -->
+<div class="w-full aspect-square bg-white/5 backdrop-blur-2xl rounded-[3rem] border border-white/10 shadow-2xl flex flex-col items-center justify-center p-12 text-center relative overflow-hidden group">
+<!-- Subtle Gradient Glow inside card -->
+<div class="absolute -top-1/2 -left-1/2 w-full h-full bg-primary-container/5 rounded-full blur-[100px]"></div>
+<!-- Track Info -->
+<div class="relative z-10">
+<span class="label-md text-zinc-400 uppercase tracking-[0.2em] mb-4 block font-body font-medium">Now Playing</span>
+<h2 class="text-6xl md:text-7xl font-serif italic text-white leading-tight mb-2 tracking-tight">Volt Noir</h2>
+<p class="text-xl text-primary-fixed-dim font-body font-light tracking-wide">Synthetic Echoes</p>
+</div>
+<!-- High-Res Badges (Metadata) -->
+<div class="absolute bottom-10 flex gap-3 z-10">
+<div class="px-3 py-1 rounded-full border border-white/20 bg-white/5 backdrop-blur-md">
+<span class="text-[10px] font-bold text-zinc-300 tracking-tighter">24-BIT / 96KHZ</span>
+</div>
+<div class="px-3 py-1 rounded-full border border-primary-container/30 bg-primary-container/10 backdrop-blur-md">
+<span class="text-[10px] font-extrabold text-primary-container tracking-widest">SPATIAL</span>
+</div>
+</div>
+</div>
+<!-- Sophisticated Waveform Visualizer -->
+<div class="w-full flex items-end justify-between gap-1 h-24 mt-12 px-4">
+<!-- Repeated bars with varying heights for neon visualizer effect -->
+<div class="w-full flex items-end justify-center gap-[2px]">
+<div class="w-[3px] h-4 bg-zinc-800 rounded-full"></div>
+<div class="w-[3px] h-8 bg-zinc-800 rounded-full"></div>
+<div class="w-[3px] h-12 bg-zinc-700 rounded-full"></div>
+<div class="w-[3px] h-16 bg-primary-container shadow-[0_0_15px_rgba(230,255,85,0.4)] rounded-full"></div>
+<div class="w-[3px] h-24 bg-primary-container shadow-[0_0_20px_rgba(230,255,85,0.6)] rounded-full"></div>
+<div class="w-[3px] h-14 bg-primary-container shadow-[0_0_15px_rgba(230,255,85,0.4)] rounded-full"></div>
+<div class="w-[3px] h-18 bg-zinc-700 rounded-full"></div>
+<div class="w-[3px] h-8 bg-zinc-800 rounded-full"></div>
+<div class="w-[3px] h-20 bg-primary-container shadow-[0_0_15px_rgba(230,255,85,0.4)] rounded-full"></div>
+<div class="w-[3px] h-28 bg-primary-container shadow-[0_0_20px_rgba(230,255,85,0.6)] rounded-full"></div>
+<div class="w-[3px] h-16 bg-primary-container shadow-[0_0_15px_rgba(230,255,85,0.4)] rounded-full"></div>
+<div class="w-[3px] h-10 bg-zinc-700 rounded-full"></div>
+<div class="w-[3px] h-4 bg-zinc-800 rounded-full"></div>
+<div class="w-[3px] h-8 bg-zinc-800 rounded-full"></div>
+<div class="w-[3px] h-12 bg-zinc-700 rounded-full"></div>
+<div class="w-[3px] h-22 bg-primary-container shadow-[0_0_15px_rgba(230,255,85,0.4)] rounded-full"></div>
+<div class="w-[3px] h-16 bg-zinc-700 rounded-full"></div>
+<div class="w-[3px] h-8 bg-zinc-800 rounded-full"></div>
+</div>
+</div>
+<!-- Minimalist Controls -->
+<div class="w-full flex items-center justify-between mt-12 max-w-sm">
+<button class="material-symbols-outlined text-zinc-500 hover:text-white transition-all text-2xl">shuffle</button>
+<div class="flex items-center gap-10">
+<button class="material-symbols-outlined text-white text-3xl hover:scale-110 transition-transform">skip_previous</button>
+<button class="w-20 h-20 bg-primary-container text-on-primary-container rounded-full flex items-center justify-center shadow-[0_0_40px_rgba(230,255,85,0.3)] active:scale-95 transition-all">
+<span class="material-symbols-outlined text-4xl" style="font-variation-settings: 'FILL' 1;">pause</span>
+</button>
+<button class="material-symbols-outlined text-white text-3xl hover:scale-110 transition-transform">skip_next</button>
+</div>
+<button class="material-symbols-outlined text-zinc-500 hover:text-white transition-all text-2xl">repeat</button>
+</div>
+</div>
+</main>
+<!-- Bottom Navigation Shell (Mapping from JSON) -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-8 pt-4 bg-zinc-900/60 backdrop-blur-xl rounded-t-3xl shadow-[0_-8px_30px_rgb(0,0,0,0.12)]">
+<a class="flex flex-col items-center justify-center text-zinc-500 hover:text-zinc-200 transition-all tap-highlight-none active:scale-90" href="#">
+<span class="material-symbols-outlined">auto_awesome</span>
+<span class="text-[10px] font-medium uppercase tracking-widest font-body mt-1">Discover</span>
+</a>
+<a class="flex flex-col items-center justify-center text-zinc-500 hover:text-zinc-200 transition-all tap-highlight-none active:scale-90" href="#">
+<span class="material-symbols-outlined">search</span>
+<span class="text-[10px] font-medium uppercase tracking-widest font-body mt-1">Explore</span>
+</a>
+<a class="flex flex-col items-center justify-center text-[#E6FF55] font-bold tap-highlight-none active:scale-90" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">library_music</span>
+<span class="text-[10px] font-medium uppercase tracking-widest font-body mt-1">Library</span>
+</a>
+<a class="flex flex-col items-center justify-center text-zinc-500 hover:text-zinc-200 transition-all tap-highlight-none active:scale-90" href="#">
+<span class="material-symbols-outlined">workspace_premium</span>
+<span class="text-[10px] font-medium uppercase tracking-widest font-body mt-1">Premium</span>
+</a>
+<a class="flex flex-col items-center justify-center text-zinc-500 hover:text-zinc-200 transition-all tap-highlight-none active:scale-90" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="text-[10px] font-medium uppercase tracking-widest font-body mt-1">Profile</span>
+</a>
+</nav>
+<!-- Subtle Grain Overlay for Editorial Texture -->
+<div class="fixed inset-0 pointer-events-none opacity-[0.03] contrast-150 brightness-100 z-[100]" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDlmNfze98RVQIVTXGj74wawkXYu3aET__OmPLVjhOKEI5MMWgU9xouHxO1riLJwuI4a7LK6KARrBkWfO1d4wqjYImqOdJ4pQOGqVbB-3gmI6eiQGvjiFmP_zLe8uFQ4jmVTydu82Fd2NzwXNOdUqC0o1HClRGBYtiBwQa2S90fIdS1ufybbxP6dNJsM5SY-pnw-lqffXl06Tf7sLweRB9Nyp3nv1yOXs0Fu3LMY5YI__eYOfMURKSNCZl0B7zGwatzuViJFKA7f9uY');"></div>
+</body></html>

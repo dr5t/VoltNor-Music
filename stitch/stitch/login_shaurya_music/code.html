@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Shaurya Music - Login</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&amp;family=Manrope:wght@200..800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-low": "#f6f3f2",
+                        "on-surface-variant": "#464835",
+                        "on-secondary-fixed-variant": "#474746",
+                        "on-primary-container": "#667500",
+                        "surface-container-high": "#ebe7e7",
+                        "secondary-container": "#e4e2e1",
+                        "surface-tint": "#586400",
+                        "tertiary-fixed-dim": "#c8c6c6",
+                        "on-secondary-container": "#656464",
+                        "surface-container-highest": "#e5e2e1",
+                        "on-tertiary-fixed": "#1b1c1c",
+                        "on-surface": "#1c1b1b",
+                        "inverse-on-surface": "#f3f0ef",
+                        "on-primary": "#ffffff",
+                        "tertiary-container": "#f4f2f1",
+                        "on-secondary-fixed": "#1b1c1c",
+                        "surface-dim": "#dcd9d9",
+                        "on-background": "#1c1b1b",
+                        "surface-bright": "#fcf9f8",
+                        "surface-container-lowest": "#ffffff",
+                        "tertiary-fixed": "#e4e2e1",
+                        "on-tertiary": "#ffffff",
+                        "background": "#fcf9f8",
+                        "outline-variant": "#c7c8af",
+                        "on-primary-fixed": "#191e00",
+                        "outline": "#777963",
+                        "on-error-container": "#93000a",
+                        "surface-container": "#f0edec",
+                        "secondary-fixed-dim": "#c8c6c5",
+                        "on-error": "#ffffff",
+                        "surface-variant": "#e5e2e1",
+                        "tertiary": "#5f5e5e",
+                        "primary-fixed": "#d6ef46",
+                        "on-tertiary-container": "#6f6e6e",
+                        "inverse-primary": "#bad228",
+                        "primary-container": "#e6ff55",
+                        "on-secondary": "#ffffff",
+                        "on-primary-fixed-variant": "#424b00",
+                        "primary-fixed-dim": "#bad228",
+                        "on-tertiary-fixed-variant": "#474747",
+                        "error": "#ba1a1a",
+                        "secondary": "#5f5e5e",
+                        "error-container": "#ffdad6",
+                        "inverse-surface": "#313030",
+                        "surface": "#fcf9f8",
+                        "secondary-fixed": "#e4e2e1",
+                        "primary": "#586400"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Newsreader"],
+                        "body": ["Manrope"],
+                        "label": ["Manrope"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            background-color: #131313;
+        }
+        .bg-login-gradient {
+            background: radial-gradient(circle at 70% 20%, rgba(230, 255, 85, 0.08) 0%, rgba(19, 19, 19, 1) 60%);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-body text-on-surface selection:bg-primary-container selection:text-on-primary-container min-h-screen overflow-x-hidden flex items-center justify-center p-6 bg-login-gradient">
+<!-- Content Wrapper for Asymmetry -->
+<main class="w-full max-w-6xl grid grid-cols-1 md:grid-cols-12 gap-12 items-center">
+<!-- Left Editorial Column (Image/Atmosphere) -->
+<div class="hidden md:flex md:col-span-7 flex-col gap-8">
+<div class="relative group">
+<div class="absolute -inset-4 bg-primary-container/10 blur-3xl rounded-full opacity-30 group-hover:opacity-50 transition-opacity"></div>
+<div class="aspect-[4/5] w-full rounded-xl overflow-hidden shadow-2xl relative z-10">
+<img alt="Editorial music scene" class="w-full h-full object-cover grayscale brightness-50" data-alt="Cinematic close-up of a vintage vinyl record spinning under moody amber and deep black lighting with soft grain texture" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA2MJXVj8tihXdAZI8BpIgqKloQLbLKAXI76rshnfrRiufehRQzLpfPl27nLt6iF5Be5tXmmMjhpz9WWfJIbpWq5jyaHOe-jUM7ce14C1Q55Wi8QFwdfP8CrwMgU0_aUiu1XTFUEEwu69Lwy35AUtqJX0_Lmj6rs78vFjtMqw6SjDEjoNxdlyh0u2BVaFgdjPc7PI4_gU_0t3gFF5PkOV_gmrwr4teZh0xSI2I1oI_PtU8susIjIL11CDyn8-FrTyDpDe-X4isTYO_b"/>
+<div class="absolute inset-0 bg-gradient-to-t from-[#131313] via-transparent to-transparent"></div>
+<div class="absolute bottom-12 left-12 right-12">
+<p class="text-zinc-400 font-label tracking-[0.2em] text-[10px] uppercase mb-4">The Sonic Monograph</p>
+<h2 class="font-headline italic text-4xl lg:text-6xl text-zinc-100 leading-tight">
+                            “Music is the <br/>shorthand of <br/>emotion.”
+                        </h2>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Login Column -->
+<div class="md:col-span-5 flex flex-col justify-center">
+<!-- Brand Wordmark -->
+<div class="mb-16">
+<h1 class="font-headline italic text-3xl text-zinc-100 tracking-tight">Shaurya Music</h1>
+</div>
+<!-- Header -->
+<header class="mb-10">
+<h2 class="font-headline text-5xl lg:text-6xl text-zinc-100 mb-2">Welcome Back</h2>
+<p class="font-body text-zinc-500 text-sm">Enter your credentials to access your library.</p>
+</header>
+<!-- Login Form -->
+<form class="space-y-6">
+<div class="space-y-4">
+<!-- Email Field -->
+<div class="group">
+<label class="block font-label text-[10px] uppercase tracking-widest text-zinc-500 mb-2 ml-1" for="email">Email Address</label>
+<div class="relative">
+<input class="w-full bg-zinc-900/40 backdrop-blur-md border border-zinc-800 focus:border-primary-container/50 focus:ring-0 rounded-lg py-4 px-5 text-zinc-200 font-body placeholder:text-zinc-700 transition-all" id="email" placeholder="curator@shaurya.com" type="email"/>
+<div class="absolute inset-y-0 right-4 flex items-center">
+<span class="material-symbols-outlined text-zinc-700 group-focus-within:text-primary-container transition-colors">alternate_email</span>
+</div>
+</div>
+</div>
+<!-- Password Field -->
+<div class="group">
+<div class="flex justify-between items-center mb-2 ml-1">
+<label class="block font-label text-[10px] uppercase tracking-widest text-zinc-500" for="password">Password</label>
+<a class="font-label text-[10px] uppercase tracking-widest text-primary-container hover:text-zinc-100 transition-colors" href="#">Forgot?</a>
+</div>
+<div class="relative">
+<input class="w-full bg-zinc-900/40 backdrop-blur-md border border-zinc-800 focus:border-primary-container/50 focus:ring-0 rounded-lg py-4 px-5 text-zinc-200 font-body placeholder:text-zinc-700 transition-all" id="password" placeholder="••••••••" type="password"/>
+<div class="absolute inset-y-0 right-4 flex items-center">
+<span class="material-symbols-outlined text-zinc-700 group-focus-within:text-primary-container transition-colors">lock</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Action Button -->
+<button class="w-full bg-primary-container hover:bg-[#d4ed45] text-on-primary-container font-headline italic text-xl py-4 rounded-full transition-all active:scale-95 flex items-center justify-center gap-2 mt-4" type="submit">
+                    Login
+                    <span class="material-symbols-outlined text-lg" style="font-variation-settings: 'FILL' 1;">arrow_forward</span>
+</button>
+<!-- Social Login Divider -->
+<div class="relative py-4 flex items-center">
+<div class="flex-grow border-t border-zinc-800"></div>
+<span class="flex-shrink mx-4 font-label text-[10px] uppercase tracking-widest text-zinc-600">Or continue with</span>
+<div class="flex-grow border-t border-zinc-800"></div>
+</div>
+<!-- Social Buttons -->
+<div class="grid grid-cols-2 gap-4">
+<button class="flex items-center justify-center gap-3 bg-zinc-900/20 border border-zinc-800 hover:bg-zinc-800/50 py-3 rounded-xl transition-colors" type="button">
+<img alt="Google" class="w-5 h-5" data-alt="Google logo icon in original brand colors" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDoO9gnIsCTbgx-vaWjOhKuAtd8-Zq17VTtaJyhDrn2Ls_SO2NQUbcKjO_M21OyArUDpGCC0BQ45Vxz8Y-P8cpX5gIyGqkyfm7zL7ddna9CrSlZpVzL3kuMrR-XTGzGxXwB3jm9BoOLGKbAIO-Zblmk5pHpekJTj9bnN5ZciGvGrU3kPLgyaT-obSOfTDDAD7vi10ZhpHaviotn3iHUcwdO4n4bM-EwCO8BqPdIOkX-C6T9gE9cMHwQm5htNiOhHdY0WKFj940LxGW8"/>
+<span class="font-body text-xs text-zinc-300">Google</span>
+</button>
+<button class="flex items-center justify-center gap-3 bg-zinc-900/20 border border-zinc-800 hover:bg-zinc-800/50 py-3 rounded-xl transition-colors" type="button">
+<img alt="Apple" class="w-5 h-5 invert" data-alt="Apple logo icon in clean white minimalist style" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAAyGceHPw6E7nl7O0zSh1vBbjPFiMX6JY8ZKNm9FEYhGwS6wR4BFACEfjxWh3vtOWZzpCXjGOVrhyOnUznYCRaiJFI1W2tjZifAC9iMk_ruUCPOBqUtSEAv9PrJngKQrCEnKjwjxSNUH-n7AgXNcYfIT9NWnKbKzaBl4fF0uBLpEeJdfR-X6jpGku-cpEwYs-yMBxGhyUe4LeW8P457SVECmGN5L5cVg3jBS6rmOUXvZ3Zer37C72kPzzORPLhCkQLlTm9DVZfOKky"/>
+<span class="font-body text-xs text-zinc-300">Apple</span>
+</button>
+</div>
+<!-- Signup Link -->
+<p class="text-center font-body text-zinc-500 text-xs mt-8">
+                    New to the atelier? <a class="text-zinc-100 font-bold hover:text-primary-container underline underline-offset-4 decoration-primary-container/30 transition-colors" href="#">Join the collective</a>
+</p>
+</form>
+</div>
+</main>
+<!-- Background Elements -->
+<div class="fixed top-0 left-0 w-full h-full pointer-events-none -z-10 overflow-hidden">
+<div class="absolute -top-[10%] -left-[10%] w-[40%] h-[40%] bg-primary-container/5 rounded-full blur-[120px]"></div>
+<div class="absolute bottom-0 right-0 w-full h-1/3 bg-gradient-to-t from-black/80 to-transparent"></div>
+</div>
+</body></html>

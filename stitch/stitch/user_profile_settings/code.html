@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Curator Profile - Alex Sterling</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary-fixed": "#463900",
+                        "outline": "#767575",
+                        "tertiary-dim": "#efc92f",
+                        "secondary-fixed-dim": "#e6d742",
+                        "on-tertiary-fixed-variant": "#675400",
+                        "surface-container": "#1a1919",
+                        "tertiary-container": "#fed73e",
+                        "on-surface-variant": "#adaaaa",
+                        "on-error-container": "#ffd2c8",
+                        "surface-container-highest": "#262626",
+                        "on-error": "#450900",
+                        "secondary-container": "#686000",
+                        "primary": "#e4fd53",
+                        "inverse-surface": "#fcf9f8",
+                        "on-primary": "#546000",
+                        "on-secondary-fixed-variant": "#655d00",
+                        "surface-container-low": "#131313",
+                        "surface-container-high": "#201f1f",
+                        "error-dim": "#d53d18",
+                        "tertiary-fixed": "#fed73e",
+                        "on-secondary": "#5a5300",
+                        "secondary-fixed": "#f5e650",
+                        "surface-tint": "#e4fd53",
+                        "on-secondary-fixed": "#464000",
+                        "on-primary-fixed": "#3f4900",
+                        "on-background": "#ffffff",
+                        "inverse-primary": "#586500",
+                        "on-tertiary": "#665300",
+                        "primary-dim": "#d6ef46",
+                        "surface-variant": "#262626",
+                        "on-primary-fixed-variant": "#5a6700",
+                        "primary-fixed-dim": "#d1e940",
+                        "on-primary-container": "#313800",
+                        "on-tertiary-container": "#5c4b00",
+                        "secondary-dim": "#e6d742",
+                        "surface-dim": "#0e0e0e",
+                        "surface-container-lowest": "#000000",
+                        "surface-bright": "#2c2c2c",
+                        "on-surface": "#ffffff",
+                        "primary-fixed": "#dff74e",
+                        "tertiary-fixed-dim": "#efc92f",
+                        "secondary": "#f5e650",
+                        "on-secondary-container": "#fff8d7",
+                        "tertiary": "#ffe79a",
+                        "outline-variant": "#484847",
+                        "error": "#ff7351",
+                        "background": "#0e0e0e",
+                        "inverse-on-surface": "#565555",
+                        "error-container": "#b92902",
+                        "surface": "#0e0e0e",
+                        "primary-container": "#aac10f"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "1rem",
+                        "lg": "2rem",
+                        "xl": "3rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Plus Jakarta Sans"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; background-color: #0e0e0e; color: white; -webkit-font-smoothing: antialiased; }
+        .font-headline { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .premium-gradient { background: linear-gradient(135deg, #e4fd53 0%, #aac10f 100%); }
+        .glass-surface { background: rgba(38, 38, 38, 0.4); backdrop-filter: blur(20px); }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background selection:bg-primary selection:text-on-primary">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-zinc-950/40 backdrop-blur-xl flex justify-between items-center px-6 h-20 w-full">
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-zinc-800/50 transition-colors scale-95 active:scale-90 duration-300">
+<span class="material-symbols-outlined text-lime-400">arrow_back</span>
+</button>
+<h1 class="text-xl font-bold tracking-tighter text-zinc-50 font-headline">Curator Profile</h1>
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-zinc-800/50 transition-colors scale-95 active:scale-90 duration-300">
+<span class="material-symbols-outlined text-lime-400">settings</span>
+</button>
+</header>
+<main class="pt-24 pb-32 px-6 max-w-2xl mx-auto">
+<!-- Profile Header Section -->
+<section class="flex flex-col items-center mb-10">
+<div class="relative mb-6">
+<div class="w-40 h-40 rounded-xl overflow-hidden ring-4 ring-surface-container-high ring-offset-4 ring-offset-background">
+<img alt="Alex Sterling" class="w-full h-full object-cover" data-alt="Close-up cinematic portrait of a creative professional man with short dark hair in a moody, high-contrast studio setting with soft side lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAZpVqdUhkKduuMWNLmaZ7ySdjfn15M_TtMxsk2rZ9QtLnPoEqZ6KEc_MLhP6hpQWG1w0FrhPB6bcR2itny7WCxbFFMruFokwuUU68NVY8STUymbafdCJSnrpTipBgglN3D0wQx2kILR4oWdD0t4hF2d4H2IH3oR9taUru7EN0J2wgmV1nM7DxtlRNphX9EQPclGtP8Q1QkU8Mv9JU6CKH3PaldHmGbBWaesxfGqVMfHOrpEF6GdjI86Ol-bVkphLcg97H1usFjvoF8"/>
+</div>
+<div class="absolute -bottom-3 left-1/2 -translate-x-1/2 premium-gradient text-on-primary px-4 py-1 rounded-full text-[10px] font-black tracking-widest uppercase shadow-xl shadow-primary/20">
+                    Volt Pro
+                </div>
+</div>
+<h2 class="text-4xl font-extrabold font-headline tracking-tight mb-2">Alex Sterling</h2>
+<p class="text-on-surface-variant font-medium label-md mb-8">@sterling_curates</p>
+<!-- Stats Bento -->
+<div class="grid grid-cols-3 gap-4 w-full mb-8">
+<div class="bg-surface-container rounded-lg p-4 flex flex-col items-center justify-center">
+<span class="text-primary text-2xl font-bold font-headline">12.4k</span>
+<span class="text-[10px] uppercase tracking-widest text-on-surface-variant font-bold">Followers</span>
+</div>
+<div class="bg-surface-container rounded-lg p-4 flex flex-col items-center justify-center">
+<span class="text-primary text-2xl font-bold font-headline">842</span>
+<span class="text-[10px] uppercase tracking-widest text-on-surface-variant font-bold">Following</span>
+</div>
+<div class="bg-surface-container rounded-lg p-4 flex flex-col items-center justify-center">
+<span class="text-primary text-2xl font-bold font-headline">46</span>
+<span class="text-[10px] uppercase tracking-widest text-on-surface-variant font-bold">Playlists</span>
+</div>
+</div>
+<!-- Profile Actions -->
+<div class="flex gap-4 w-full">
+<button class="flex-1 glass-surface py-4 rounded-xl font-bold text-sm tracking-wide border border-white/5 hover:bg-white/10 transition-all duration-300">
+                    Edit Profile
+                </button>
+<button class="flex-1 glass-surface py-4 rounded-xl font-bold text-sm tracking-wide border border-white/5 hover:bg-white/10 transition-all duration-300">
+                    Share
+                </button>
+</div>
+</section>
+<!-- Settings Groups -->
+<div class="space-y-10">
+<!-- Account Section -->
+<section>
+<h3 class="text-[11px] uppercase tracking-[0.2em] text-on-surface-variant font-black mb-4 px-2">Account</h3>
+<div class="bg-surface-container rounded-xl overflow-hidden">
+<div class="flex items-center justify-between p-5 hover:bg-surface-container-high transition-colors cursor-pointer group">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-surface-container-highest flex items-center justify-center">
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary transition-colors">person</span>
+</div>
+<span class="font-semibold text-zinc-100">Personal Information</span>
+</div>
+<span class="material-symbols-outlined text-zinc-600">chevron_right</span>
+</div>
+<div class="flex items-center justify-between p-5 hover:bg-surface-container-high transition-colors cursor-pointer group">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-surface-container-highest flex items-center justify-center">
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary transition-colors">verified_user</span>
+</div>
+<span class="font-semibold text-zinc-100">Security &amp; Privacy</span>
+</div>
+<span class="material-symbols-outlined text-zinc-600">chevron_right</span>
+</div>
+</div>
+</section>
+<!-- Audio Quality -->
+<section>
+<h3 class="text-[11px] uppercase tracking-[0.2em] text-on-surface-variant font-black mb-4 px-2">Audio Quality</h3>
+<div class="bg-surface-container rounded-xl overflow-hidden">
+<div class="flex items-center justify-between p-5 hover:bg-surface-container-high transition-colors cursor-pointer group">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-surface-container-highest flex items-center justify-center">
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary transition-colors">tune</span>
+</div>
+<div>
+<p class="font-semibold text-zinc-100">Streaming Quality</p>
+<p class="text-xs text-on-surface-variant">Lossless (24-bit/192kHz)</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-primary">check_circle</span>
+</div>
+<div class="flex items-center justify-between p-5 hover:bg-surface-container-high transition-colors cursor-pointer group">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-surface-container-highest flex items-center justify-center">
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary transition-colors">equalizer</span>
+</div>
+<span class="font-semibold text-zinc-100">EQ Presets</span>
+</div>
+<span class="material-symbols-outlined text-zinc-600">chevron_right</span>
+</div>
+</div>
+</section>
+<!-- App Settings -->
+<section>
+<h3 class="text-[11px] uppercase tracking-[0.2em] text-on-surface-variant font-black mb-4 px-2">App Settings</h3>
+<div class="bg-surface-container rounded-xl overflow-hidden">
+<div class="flex items-center justify-between p-5 hover:bg-surface-container-high transition-colors cursor-pointer group">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-surface-container-highest flex items-center justify-center">
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary transition-colors">notifications</span>
+</div>
+<span class="font-semibold text-zinc-100">Push Notifications</span>
+</div>
+<!-- Toggle Mockup -->
+<div class="w-12 h-6 bg-primary rounded-full relative">
+<div class="absolute right-1 top-1 w-4 h-4 bg-on-primary rounded-full"></div>
+</div>
+</div>
+<div class="flex items-center justify-between p-5 hover:bg-surface-container-high transition-colors cursor-pointer group">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-surface-container-highest flex items-center justify-center">
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary transition-colors">storage</span>
+</div>
+<span class="font-semibold text-zinc-100">Offline Storage</span>
+</div>
+<span class="text-xs font-bold text-zinc-500 mr-2">14.2 GB</span>
+</div>
+</div>
+</section>
+<!-- Logout -->
+<button class="w-full py-5 text-red-400 font-bold tracking-widest text-[11px] uppercase border border-red-900/30 rounded-xl hover:bg-red-950/20 transition-all">
+                Logout Session
+            </button>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center px-4 pb-8 pt-4 bg-zinc-950/60 backdrop-blur-2xl rounded-t-[3rem] z-50 shadow-2xl shadow-lime-400/5">
+<a class="flex flex-col items-center justify-center text-zinc-400 hover:text-white transition-all" href="#">
+<span class="material-symbols-outlined mb-1">explore</span>
+<span class="text-[8px] font-bold uppercase tracking-widest font-label">Explore</span>
+</a>
+<a class="flex flex-col items-center justify-center text-zinc-400 hover:text-white transition-all" href="#">
+<span class="material-symbols-outlined mb-1">library_music</span>
+<span class="text-[8px] font-bold uppercase tracking-widest font-label">Library</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-lime-400 text-zinc-950 rounded-full px-6 py-1" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">person_pin</span>
+<span class="text-[8px] font-bold uppercase tracking-widest font-label">Curator</span>
+</a>
+<a class="flex flex-col items-center justify-center text-zinc-400 hover:text-white transition-all" href="#">
+<span class="material-symbols-outlined mb-1">workspace_premium</span>
+<span class="text-[8px] font-bold uppercase tracking-widest font-label">Premium</span>
+</a>
+</nav>
+</body></html>
