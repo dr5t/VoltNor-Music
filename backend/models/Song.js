@@ -4,7 +4,7 @@ const songSchema = new mongoose.Schema({
   title: { type: String, required: true },
   artist: { type: String, required: true },
   album: { type: String },
-  duration: { type: Number }, // duration in seconds
+  duration: { type: Number }, // duration
   file_url: { type: String, required: true },
   cover_image: { type: String },
 }, { timestamps: true });
