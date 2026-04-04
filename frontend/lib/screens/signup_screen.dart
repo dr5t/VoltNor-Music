@@ -54,7 +54,7 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
         backgroundColor: Colors.transparent,
         elevation: 0,
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back, color: VoltNoirColors.primary),
+          icon: const Icon(Icons.arrow_back, color: VoltAtelierColors.primary),
           onPressed: () => context.pop(),
         ),
         title: Text(
@@ -139,7 +139,7 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
               height: MediaQuery.of(context).size.width * 0.4,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                color: VoltNoirColors.primary.withOpacity(0.1),
+                color: VoltAtelierColors.primary.withOpacity(0.1),
               ),
               child: BackdropFilter(
                 filter: ImageFilter.blur(sigmaX: 100, sigmaY: 100),
@@ -160,7 +160,7 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
                         fontSize: 10,
                         fontWeight: FontWeight.bold,
                         letterSpacing: 3.0,
-                        color: VoltNoirColors.primary,
+                        color: VoltAtelierColors.primary,
                       ),
                     ),
                     const SizedBox(height: 16),
@@ -218,7 +218,7 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
                     ElevatedButton(
                       onPressed: _isLoading ? null : _submit,
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: VoltNoirColors.primary,
+                        backgroundColor: VoltAtelierColors.primary,
                         foregroundColor: const Color(0xFF191E00),
                         padding: const EdgeInsets.symmetric(vertical: 20),
                         shape: RoundedRectangleBorder(
@@ -267,7 +267,7 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
                                 style: GoogleFonts.manrope(
                                   fontSize: 12,
                                   fontWeight: FontWeight.bold,
-                                  color: VoltNoirColors.primary,
+                                  color: VoltAtelierColors.primary,
                                 ),
                               ),
                             ],

@@ -114,7 +114,7 @@ class ScaffoldWithBottomPlayer extends StatelessWidget {
                         children: [
                           Icon(
                             icons[index],
-                            color: isSelected ? VoltNoirColors.primary : Colors.grey.shade500,
+                            color: isSelected ? VoltAtelierColors.primary : Colors.grey.shade500,
                             size: 24,
                           ),
                           const SizedBox(height: 4),
@@ -124,7 +124,7 @@ class ScaffoldWithBottomPlayer extends StatelessWidget {
                               fontSize: 10,
                               fontWeight: FontWeight.w600,
                               letterSpacing: 1.2,
-                              color: isSelected ? VoltNoirColors.primary : Colors.grey.shade500,
+                              color: isSelected ? VoltAtelierColors.primary : Colors.grey.shade500,
                             ),
                           ),
                         ],

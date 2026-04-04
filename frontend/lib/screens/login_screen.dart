@@ -58,7 +58,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
               height: MediaQuery.of(context).size.width * 0.8,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                color: VoltNoirColors.primary.withOpacity(0.08),
+                color: VoltAtelierColors.primary.withOpacity(0.08),
               ),
               child: BackdropFilter(
                 filter: ImageFilter.blur(sigmaX: 120, sigmaY: 120),
@@ -124,7 +124,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                             fontSize: 10,
                             fontWeight: FontWeight.bold,
                             letterSpacing: 2.0,
-                            color: VoltNoirColors.primary,
+                            color: VoltAtelierColors.primary,
                           ),
                         ),
                       ),
@@ -141,7 +141,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                   ElevatedButton(
                     onPressed: _isLoading ? null : _submit,
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: VoltNoirColors.primary,
+                      backgroundColor: VoltAtelierColors.primary,
                       foregroundColor: const Color(0xFF191E00),
                       padding: const EdgeInsets.symmetric(vertical: 20),
                       shape: RoundedRectangleBorder(
@@ -223,7 +223,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                                 fontWeight: FontWeight.bold,
                                 color: Colors.white,
                                 decoration: TextDecoration.underline,
-                                decorationColor: VoltNoirColors.primary.withOpacity(0.5),
+                                decorationColor: VoltAtelierColors.primary.withOpacity(0.5),
                               ),
                             ),
                           ],
