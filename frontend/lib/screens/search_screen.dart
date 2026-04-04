@@ -34,7 +34,7 @@ class SearchScreen extends ConsumerWidget {
               padding: const EdgeInsets.symmetric(horizontal: 24),
               child: TextField(
                 onChanged: (val) {
-                  ref.read(searchQueryProvider.notifier).state = val;
+                  ref.read(searchQueryProvider.notifier).update(val);
                 },
                 style: const TextStyle(color: Colors.white),
                 decoration: InputDecoration(

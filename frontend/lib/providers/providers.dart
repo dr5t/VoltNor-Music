@@ -16,7 +16,13 @@ final playlistsProvider = FutureProvider<List<Playlist>>((ref) async {
   return apiService.fetchPlaylists();
 });
 
-final searchQueryProvider = StateProvider<String>((ref) => '');
+class SearchQuery extends Notifier<String> {
+  @override
+  String build() => '';
+  void update(String query) => state = query;
+}
+
+final searchQueryProvider = NotifierProvider<SearchQuery, String>(SearchQuery.new);
 
 final searchResultsProvider = FutureProvider<List<Song>>((ref) async {
   final query = ref.watch(searchQueryProvider);
@@ -26,4 +32,10 @@ final searchResultsProvider = FutureProvider<List<Song>>((ref) async {
   return apiService.searchSongs(query);
 });
 
-final authStateProvider = StateProvider<User?>((ref) => null);
+class AuthState extends Notifier<User?> {
+  @override
+  User? build() => null;
+  void update(User? user) => state = user;
+}
+
+final authStateProvider = NotifierProvider<AuthState, User?>(AuthState.new);
