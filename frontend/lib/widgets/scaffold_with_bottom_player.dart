@@ -4,7 +4,7 @@ import 'package:lucide_icons/lucide_icons.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'dart:ui';
 import 'mini_player.dart';
-import 'theme/app_theme.dart';
+import '../theme/app_theme.dart';
 
 class ScaffoldWithBottomPlayer extends StatelessWidget {
   const ScaffoldWithBottomPlayer({super.key, required this.child});

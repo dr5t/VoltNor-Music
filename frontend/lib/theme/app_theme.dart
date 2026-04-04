@@ -97,7 +97,7 @@ class AppTheme {
         contentPadding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
         hintStyle: GoogleFonts.inter(color: VoltNoirColors.onSurfaceVariant.withOpacity(0.5)),
       ),
-      cardTheme: CardTheme(
+      cardTheme: CardThemeData(
         color: VoltNoirColors.surfaceContainer,
         elevation: 0,
         shape: RoundedRectangleBorder(
