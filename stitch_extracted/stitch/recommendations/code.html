@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Sonic Curator - Recommended</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-error-container": "#ffd2c8",
+                    "tertiary-container": "#fed73e",
+                    "secondary-container": "#686000",
+                    "surface-container": "#1a1919",
+                    "on-secondary": "#5a5300",
+                    "background": "#0e0e0e",
+                    "surface-container-lowest": "#000000",
+                    "on-primary-fixed-variant": "#5a6700",
+                    "surface-dim": "#0e0e0e",
+                    "primary-container": "#aac10f",
+                    "primary-fixed-dim": "#d1e940",
+                    "on-primary-fixed": "#3f4900",
+                    "surface-container-high": "#201f1f",
+                    "on-primary-container": "#313800",
+                    "on-tertiary-container": "#5c4b00",
+                    "on-surface-variant": "#adaaaa",
+                    "surface-bright": "#2c2c2c",
+                    "outline-variant": "#484847",
+                    "tertiary": "#ffe79a",
+                    "inverse-surface": "#fcf9f8",
+                    "on-secondary-container": "#fff8d7",
+                    "surface-tint": "#e4fd53",
+                    "on-background": "#ffffff",
+                    "secondary-fixed-dim": "#e6d742",
+                    "error-container": "#b92902",
+                    "error": "#ff7351",
+                    "on-tertiary-fixed": "#463900",
+                    "secondary-dim": "#e6d742",
+                    "surface-container-low": "#131313",
+                    "surface": "#0e0e0e",
+                    "surface-container-highest": "#262626",
+                    "on-tertiary": "#665300",
+                    "primary-dim": "#d6ef46",
+                    "tertiary-fixed": "#fed73e",
+                    "on-secondary-fixed": "#464000",
+                    "primary-fixed": "#dff74e",
+                    "inverse-primary": "#586500",
+                    "on-surface": "#ffffff",
+                    "secondary": "#f5e650",
+                    "error-dim": "#d53d18",
+                    "tertiary-fixed-dim": "#efc92f",
+                    "surface-variant": "#262626",
+                    "on-tertiary-fixed-variant": "#675400",
+                    "on-secondary-fixed-variant": "#655d00",
+                    "on-primary": "#546000",
+                    "primary": "#e4fd53",
+                    "outline": "#767575",
+                    "secondary-fixed": "#f5e650",
+                    "inverse-on-surface": "#565555",
+                    "on-error": "#450900",
+                    "tertiary-dim": "#efc92f"
+            },
+            "borderRadius": {
+                    "DEFAULT": "1rem",
+                    "lg": "2rem",
+                    "xl": "3rem",
+                    "full": "9999px"
+            },
+            "fontFamily": {
+                    "headline": ["Plus Jakarta Sans"],
+                    "body": ["Inter"],
+                    "label": ["Inter"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body selection:bg-primary selection:text-black">
+<!-- TopAppBar Execution -->
+<nav class="bg-transparent docked full-width top-0 z-40 fixed">
+<div class="flex justify-between items-center w-full px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full overflow-hidden bg-surface-container-highest flex items-center justify-center">
+<img alt="User Profile" class="w-full h-full object-cover" data-alt="close up portrait of a stylish young man with creative lighting and dark aesthetic background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCG2SUPMGZnJmKuMvV_Y8EYF1f19g-gCpVJ7vgaJzPWmR-onZU7xRCWCetyeOSdeT65yjZYKtZmEYCf-ANEXnFXOlHvvFTI9JrowCVmfd-BNnXubJ8k4kS1PLEfMtoQ8i0T5ybg_HWkAwjr5NTbUDXL_nwOg2uWTOUxL8nz5JoBtRZiPELyv9XJVIOOui0KmakCaS3X4QkRCY5AgZBEDzy8uidkEm7OCKIvDJnC-ELjUBsDTvfbvN_m3fYHIbCPAF_BE_3Fb9jkCl9_"/>
+</div>
+</div>
+<h1 class="text-xl font-black text-[#E6FF55] tracking-tighter font-headline">SONIC CURATOR</h1>
+<button class="text-[#E6FF55] hover:opacity-80 transition-opacity p-2 active:duration-150 scale-95">
+<span class="material-symbols-outlined" data-icon="search">search</span>
+</button>
+</div>
+</nav>
+<main class="pt-24 pb-32 px-6">
+<!-- Search Header Section -->
+<header class="mb-10">
+<h2 class="text-4xl font-extrabold font-headline tracking-tighter mb-8 leading-none">Recommended For You Today</h2>
+<div class="relative w-full">
+<div class="absolute inset-y-0 left-6 flex items-center pointer-events-none">
+<span class="material-symbols-outlined text-on-surface-variant/50">search</span>
+</div>
+<input class="w-full bg-surface-container-highest border-none rounded-full py-5 pl-14 pr-6 text-on-surface focus:ring-2 focus:ring-primary/20 placeholder:text-on-surface-variant/50 font-medium" placeholder="Artists, songs, or podcasts" type="text"/>
+</div>
+</header>
+<!-- New Collection Section -->
+<section class="mb-12">
+<div class="flex items-end justify-between mb-6">
+<h3 class="text-2xl font-bold font-headline tracking-tight">New Collection</h3>
+<span class="text-primary font-label text-xs uppercase tracking-widest font-bold">See All</span>
+</div>
+<div class="flex overflow-x-auto gap-6 hide-scrollbar -mx-6 px-6">
+<!-- Card 1 -->
+<div class="min-w-[280px] group cursor-pointer">
+<div class="relative aspect-square rounded-xl overflow-hidden mb-4 shadow-2xl shadow-black/40">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="dramatic album cover featuring high contrast dark lighting with smoke and neon highlights in industrial setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCzZ4W1wVBNWAd9VNpMBGp3ZRqhoWPV4IyKJu9G-K80DDBDNy30sGIvAdOoEDEps4gLzEb5eQeLjR5Sm2HwFvPNv0YLxP11n2qF7ALCdlBCFRRRnkfwe_v_gAm40nMYmO04fOFRObbjSJVyz6_u3LYl3BKV7jSAmWHk_exuj_LqGJZpNXC8mzve2OWkoT_rN_RVbIOmrT7D3cbhVQswyCi4gdRhcsoYcSunidWIJ9P1IOMaeM2g5CO72LYsnAff9c3FK6rHIgg0lur_"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+<div class="absolute bottom-4 right-4 bg-primary text-black rounded-full p-3 translate-y-10 group-hover:translate-y-0 transition-transform duration-500 shadow-lg shadow-primary/20">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</div>
+</div>
+<p class="font-headline font-bold text-lg leading-tight">Utopia Echoes</p>
+<p class="text-on-surface-variant text-sm font-medium">Travis Scott</p>
+</div>
+<!-- Card 2 -->
+<div class="min-w-[280px] group cursor-pointer">
+<div class="relative aspect-square rounded-xl overflow-hidden mb-4 shadow-2xl shadow-black/40">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="moody urban photography at night with moody red and blue lighting reflecting off rain soaked pavement" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDFAF7-fJxfwYiSJfa4MPgNQpmDy-cJShOGIRYxmMAc-76qmaN9mGJwsID_Rzz0mo2Mu5mazLYtFePS4TBZh7txGSjx07iwEO6b1M-QTMGypRVvpQiQ82PV_8rLLw50kqgAsvFnV5dZEMzklTUB3SbUpN5XywhUMAJTbFwhkMin1WFH8JAAInb1q1e3e49oev64V2freFR259VknjXN3o1ZnCIk_LF_M6iUlatKNDEKhBqt5CBf8mN-I7rZsQkOP9bmFhfziitWNnAZ"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+<div class="absolute bottom-4 right-4 bg-primary text-black rounded-full p-3 translate-y-10 group-hover:translate-y-0 transition-transform duration-500 shadow-lg shadow-primary/20">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</div>
+</div>
+<p class="font-headline font-bold text-lg leading-tight">Savage Mode III</p>
+<p class="text-on-surface-variant text-sm font-medium">21 Savage</p>
+</div>
+<!-- Card 3 -->
+<div class="min-w-[280px] group cursor-pointer">
+<div class="relative aspect-square rounded-xl overflow-hidden mb-4 shadow-2xl shadow-black/40">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="abstract soundwave visualization in bright yellow and deep black tones with granular texture and flow" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCUrDmgJf8kGuWZfCFWbiLS3vbAg2pB6B4T-cuzlGe0VFJJHjRZ3gFAeCD0beXt0hOWAvKy7ybK7cGuqDOPMI8wf3qWgc75PQan2BsIxyoRTC36d_R8V_L_dzZLQhMqC8Nlxp7zcddYbxrPx6oEAJkNyzShZgw1vrpTHkKd9WLL4mn21GJk-hlrt9X2sciX75-uP5xBc0DcALbVSNbhZWxD7VBuDJKwiT2y9MKdSIjAzYF5Mgd8MlBGpvm7qOLJPQFq9yG944I4a4D5"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+<div class="absolute bottom-4 right-4 bg-primary text-black rounded-full p-3 translate-y-10 group-hover:translate-y-0 transition-transform duration-500 shadow-lg shadow-primary/20">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</div>
+</div>
+<p class="font-headline font-bold text-lg leading-tight">Late Night Sessions</p>
+<p class="text-on-surface-variant text-sm font-medium">Metro Boomin</p>
+</div>
+</div>
+</section>
+<!-- Editorial Curation Section -->
+<section class="grid grid-cols-2 gap-4">
+<div class="col-span-2 relative h-48 rounded-lg overflow-hidden flex flex-col justify-end p-6 bg-surface-container-high group cursor-pointer">
+<img class="absolute inset-0 w-full h-full object-cover opacity-50 group-hover:scale-105 transition-transform duration-1000" data-alt="cinematic close up of high end headphones on a dark textured surface with dramatic rim lighting and shadows" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDPfXg6e6u1sv7wf7CIUE-lNyLWASZyEXmXtW79uuyazn6GzI80x-jMrBwwbm2oGojWdOAV6xvFpxPpsgB5N8KnMqRfGoJrBDZFxjxsPqwS6H2usUhd6VeHNlgFN2cuBFvMREDwpbmACvXyGCGaWtMwGc2jSj4AAf-e2eu8qMbeht0krygWlD57EGKmw3ejV-7xjAYV3ohcSSGsyglE71_hpLk-deBK_CeQVdKiU29ttenycLocxwZzYUwY4AVg8AC8P_oQBwKhr2lU"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black to-transparent"></div>
+<div class="relative">
+<span class="px-3 py-1 bg-primary text-black text-[10px] font-bold uppercase tracking-widest rounded-full mb-3 inline-block">Curated</span>
+<h4 class="text-2xl font-extrabold font-headline">The Dark Pop Agenda</h4>
+</div>
+</div>
+<div class="bg-surface-container rounded-lg p-5 flex flex-col gap-3 group cursor-pointer hover:bg-surface-container-high transition-colors">
+<div class="w-12 h-12 rounded-md bg-tertiary-container flex items-center justify-center text-on-tertiary-container">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">graphic_eq</span>
+</div>
+<p class="font-bold font-headline leading-tight">Your Weekly Mixdown</p>
+<p class="text-xs text-on-surface-variant">Updated 2h ago</p>
+</div>
+<div class="bg-surface-container rounded-lg p-5 flex flex-col gap-3 group cursor-pointer hover:bg-surface-container-high transition-colors">
+<div class="w-12 h-12 rounded-md bg-primary-container flex items-center justify-center text-on-primary-container">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">bolt</span>
+</div>
+<p class="font-bold font-headline leading-tight">Pulse: High Energy</p>
+<p class="text-xs text-on-surface-variant">Focus collection</p>
+</div>
+</section>
+</main>
+<!-- BottomNavBar Execution -->
+<nav class="fixed bottom-8 w-full max-w-md mx-auto left-1/2 -translate-x-1/2 flex justify-around items-center px-4 z-50">
+<div class="bg-zinc-800/40 backdrop-blur-xl w-full rounded-full flex justify-around items-center p-2 shadow-2xl shadow-black/50">
+<!-- Active: Explore (Matching Page Intent) -->
+<button class="flex items-center justify-center bg-gradient-to-br from-[#e4fd53] to-[#aac10f] text-black rounded-full p-4 scale-110 shadow-[0_0_20px_rgba(230,255,85,0.3)] transition-all duration-500">
+<span class="material-symbols-outlined" data-icon="explore" style="font-variation-settings: 'FILL' 1;">explore</span>
+</button>
+<button class="flex items-center justify-center text-zinc-500 p-4 hover:text-zinc-200 transition-all">
+<span class="material-symbols-outlined" data-icon="graphic_eq">graphic_eq</span>
+</button>
+<button class="flex items-center justify-center text-zinc-500 p-4 hover:text-zinc-200 transition-all">
+<span class="material-symbols-outlined" data-icon="favorite">favorite</span>
+</button>
+<button class="flex items-center justify-center text-zinc-500 p-4 hover:text-zinc-200 transition-all">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+</button>
+</div>
+</nav>
+</body></html>

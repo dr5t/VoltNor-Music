@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "secondary": "#f5e650",
+                    "secondary-fixed-dim": "#e6d742",
+                    "error": "#ff7351",
+                    "inverse-on-surface": "#565555",
+                    "on-secondary-container": "#fff8d7",
+                    "surface-dim": "#0e0e0e",
+                    "secondary-dim": "#e6d742",
+                    "primary-fixed-dim": "#d1e940",
+                    "secondary-container": "#686000",
+                    "primary": "#e4fd53",
+                    "tertiary-fixed": "#fed73e",
+                    "primary-dim": "#d6ef46",
+                    "surface": "#0e0e0e",
+                    "on-background": "#ffffff",
+                    "background": "#0e0e0e",
+                    "on-secondary": "#5a5300",
+                    "outline-variant": "#484847",
+                    "on-error": "#450900",
+                    "surface-container-low": "#131313",
+                    "surface-tint": "#e4fd53",
+                    "on-tertiary-container": "#5c4b00",
+                    "surface-container-highest": "#262626",
+                    "inverse-surface": "#fcf9f8",
+                    "surface-bright": "#2c2c2c",
+                    "error-dim": "#d53d18",
+                    "on-tertiary-fixed": "#463900",
+                    "surface-container": "#1a1919",
+                    "on-surface-variant": "#adaaaa",
+                    "on-secondary-fixed": "#464000",
+                    "tertiary-fixed-dim": "#efc92f",
+                    "surface-variant": "#262626",
+                    "on-secondary-fixed-variant": "#655d00",
+                    "on-primary": "#546000",
+                    "tertiary-container": "#fed73e",
+                    "surface-container-high": "#201f1f",
+                    "primary-fixed": "#dff74e",
+                    "outline": "#767575",
+                    "on-surface": "#ffffff",
+                    "on-primary-container": "#313800",
+                    "secondary-fixed": "#f5e650",
+                    "inverse-primary": "#586500",
+                    "on-tertiary": "#665300",
+                    "error-container": "#b92902",
+                    "tertiary": "#ffe79a",
+                    "on-error-container": "#ffd2c8",
+                    "tertiary-dim": "#efc92f",
+                    "primary-container": "#aac10f",
+                    "on-tertiary-fixed-variant": "#675400",
+                    "on-primary-fixed-variant": "#5a6700",
+                    "surface-container-lowest": "#000000",
+                    "on-primary-fixed": "#3f4900"
+            },
+            "borderRadius": {
+                    "DEFAULT": "1rem",
+                    "lg": "2rem",
+                    "xl": "3rem",
+                    "full": "9999px"
+            },
+            "fontFamily": {
+                    "headline": ["Plus Jakarta Sans"],
+                    "body": ["Inter"],
+                    "label": ["Inter"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface font-body selection:bg-primary selection:text-on-primary">
+<!-- TopAppBar -->
+<header class="w-full sticky top-0 z-50 bg-[#0e0e0e]/60 backdrop-blur-2xl">
+<div class="flex justify-between items-center px-6 py-4 w-full">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full overflow-hidden bg-surface-container-highest flex items-center justify-center">
+<img class="w-full h-full object-cover" data-alt="portrait of a stylish young man with a modern haircut in high-contrast urban lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBsrxK-5EH4fS-tf-35w7jgjvzvhy45sY6BLDmM1iE5k3r4LBR8cKoo4fg08Bb8ktZXPmX-befmyVvtRT_QpPwgq_BDQ5sxDC_G-cvZxdd9kKCIqNiwW1DTAKU_2e-BhLX9oJmL5DUjO0vV6FSK3plL7vmQQWF17QBAsi7kTFTP8edKNfx9m5jzIuY60Ru3M3mAaE-O4AkPh883FsXtaPkH7vRaaL5Lr8QJOQUPWATPcl7dUCe0EY_a2-idOPnGVc1V0P9jcHDirMNC"/>
+</div>
+<h1 class="plus-jakarta-sans font-bold tracking-tight text-3xl text-[#E6FF55]">Library</h1>
+</div>
+<div class="flex items-center gap-6">
+<button class="hover:opacity-80 transition-opacity scale-95 duration-200">
+<span class="material-symbols-outlined text-[#E6FF55] text-2xl" data-icon="search">search</span>
+</button>
+</div>
+</div>
+</header>
+<main class="pb-32">
+<!-- Playlists Section -->
+<section class="mt-8">
+<div class="px-6 flex justify-between items-end mb-6">
+<h2 class="font-headline font-extrabold text-2xl tracking-tight">Playlists</h2>
+<span class="text-primary font-label text-xs tracking-widest uppercase font-bold">View All</span>
+</div>
+<div class="flex overflow-x-auto hide-scrollbar gap-6 px-6">
+<!-- Card 1 -->
+<div class="flex-none w-64 group relative overflow-hidden rounded-xl aspect-[4/5] surface-container-highest">
+<img class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="abstract 3D render of vibrant flowing liquid neon colors merging in dark space" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD_fDjkwts7DsWfbOS5R5PjM1XmMyl-0E7Z0_eGqDOlPXp8jlvWpFg_CsIZyg7uPDrZLPzl2DvgQeHBgZWVsMZTuJLzdkiwdP39tn4AtaAcBGU4HH6geAvlFrji7QkZUrn1gG33nXni6_iorsttKa_X8-7OFbDMaeNC-OKm7k7Mfc5rd3BbNXkoap_njb5IpL7dfbDr722bEmnV5zvxtKWcgoDBmttfkLbBHnfwsVIpUtvqnJrxkYjb8g6EpruIrK40-qToL3k6KIy2"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent"></div>
+<div class="absolute bottom-0 left-0 right-0 p-6 backdrop-blur-md bg-white/5 border-t border-white/10">
+<p class="font-headline font-bold text-xl leading-tight">After Hours Mix</p>
+<p class="font-label text-xs text-on-surface-variant mt-1">48 Tracks • Curated for You</p>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="flex-none w-64 group relative overflow-hidden rounded-xl aspect-[4/5] surface-container-highest">
+<img class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="atmospheric black and white photography of a crowded jazz club with smoke and spotlight" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBWxnj7CSvAvK_BJo8AZX_yiSaco_rgTSuykPY-oSHB_mTZQ5QEsz_SKF33UukrGTSCDbmwdL2_yhhfUbddsLVrnzdMGysJ8ieX0zQe8jAj3cmn2xikaUIIuxpb54Z8Q3vNgsoBfd4HKRHR2vtansEe_cD1wreTN7F_hiLpWYjHJESFFVQjG9cxEuMbVfBJc-vTrYzKxQpnTka1gylwJnvzGpkt8-6JpJUDXmtCRyb9rYpmb4ZFwUAI5o3Iri8mFjl9Se0JPG-Xai4f"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent"></div>
+<div class="absolute bottom-0 left-0 right-0 p-6 backdrop-blur-md bg-white/5 border-t border-white/10">
+<p class="font-headline font-bold text-xl leading-tight">Late Night Jazz</p>
+<p class="font-label text-xs text-on-surface-variant mt-1">120 Tracks • Essential Cuts</p>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="flex-none w-64 group relative overflow-hidden rounded-xl aspect-[4/5] surface-container-highest">
+<img class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="dynamic shot of heavy rain on a city window with neon signs reflecting in droplets" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDuKPSnObqQncTVFPi9AzehBKnGbNem5IU1yvxVZb7CZmSR60fWzAHDBrPwFcvWaEB21qpKzrbyiXXXA2lctoEqCfBcSyjbN0CoZgjjtmKwVL27UcYiQLyUhKm4EhfrlDvK5BKFFjV_HJ31cQQhf1UUv2EhnuIxHR8_G3eyteBME3CSFpotWkCYOursL3PLKJmw4TjIooX0Trb_QK6DII2-b4WRhXdqpqVdh-XMe225KGhC9wEgnbs8qiIIcgUtuIUv0kLrvpxdXQN_"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent"></div>
+<div class="absolute bottom-0 left-0 right-0 p-6 backdrop-blur-md bg-white/5 border-t border-white/10">
+<p class="font-headline font-bold text-xl leading-tight">Rainy Day Beats</p>
+<p class="font-label text-xs text-on-surface-variant mt-1">32 Tracks • Chill Focus</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Your Artists Section -->
+<section class="mt-12">
+<div class="px-6 mb-6">
+<h2 class="font-headline font-extrabold text-2xl tracking-tight">Your Artists</h2>
+</div>
+<div class="flex overflow-x-auto hide-scrollbar gap-8 px-6">
+<!-- Artist 1 -->
+<div class="flex-none flex flex-col items-center gap-3">
+<div class="w-24 h-24 rounded-full overflow-hidden border-2 border-primary/20 p-1">
+<img class="w-full h-full object-cover rounded-full" data-alt="dramatic stage lighting with silhouette of a hip hop artist performing in front of a bright screen" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBmwXcz_UF3KHr5mhHMNPuezzZsAYptAtPLiFz-GQ_CviC2xsVb8ksABrlqV1I8AwyZvoYfzZuV9vabtiEGC1vQZARh-L2paD2frwaX7KmulUmh6xtXDi6hm1N4yrPzRFEtd5-NqpSHC30uUatPOj3zzE4YDuqIzxMYrv4RU-OS6bkxK83ysvYadP9_dMC4hRd1MnS6HIPYzGO3Bwy4bJpJAfDPp_omWllicJ8BMSXM3TWsJmwb3a4aAqsIeXvO0DO1xZox1jFSOsJY"/>
+</div>
+<span class="font-headline font-bold text-sm">Travis Scott</span>
+</div>
+<!-- Artist 2 -->
+<div class="flex-none flex flex-col items-center gap-3">
+<div class="w-24 h-24 rounded-full overflow-hidden border-2 border-primary/20 p-1">
+<img class="w-full h-full object-cover rounded-full" data-alt="portrait of a rap artist with gold chains and focused expression in moody shadows" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCYojEp60ZJfXWDyCZVsjj9bQ071q4QPvAnU39LbzlqnxKjokxq-bieghgq4mkbL2d2-nYgQZqsd6D161v0FHk46O-nQQdBT78GuY7DHJyZxZ3pfNNYvMMCF9fYM8Kv6PGqxzU-oJ1xmpAedT0_v6s2PGhcYHyFPe38U0pyO1hbPfRMw7k1PiYzXwaXqjLdLm5IZzzcFrYchQiE8whxppoXsjqrStu_4kIAXQlRKPQLTPtgYC8ZSYYHNmhy1pJl4lOtPpPKGtNZ8JOx"/>
+</div>
+<span class="font-headline font-bold text-sm">21 Savage</span>
+</div>
+<!-- Artist 3 -->
+<div class="flex-none flex flex-col items-center gap-3">
+<div class="w-24 h-24 rounded-full overflow-hidden border-2 border-primary/20 p-1">
+<img class="w-full h-full object-cover rounded-full" data-alt="artist standing on stage with colorful laser lights and hazy atmosphere" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBO1Q4qqQ6siBm2mY97MtX8nooIUsl6OgHjE5tKlArMLOeNve07wqEby4RMknI_pPmbN9KVBjNPhdh_c9UTcFScPQRyp9pHIbaDrJjNEtabDr5rffk9n6wLzaeo9qBgDRAgCfVSa75f6_73KpGGbjoXbCz_FnA4wysHMGNRepTnO8ZYynTPpi7yUC7EvfqgJWPXXQIqdX8otbVpuu5Ol_vCkvW58hJ9R8M7EgYd8Ak1AiuZSrJKXCYAuBo8PV0pHYGtAgGgUCRIiBTS"/>
+</div>
+<span class="font-headline font-bold text-sm">Metro Boomin</span>
+</div>
+<!-- Artist 4 -->
+<div class="flex-none flex flex-col items-center gap-3">
+<div class="w-24 h-24 rounded-full overflow-hidden border-2 border-primary/20 p-1">
+<img class="w-full h-full object-cover rounded-full" data-alt="cool musician profile in cinematic blue and pink lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDx9RzVXJfPBb7LQjP0sY8sptmFIdAVMbzary4YkI84DukzP4AmtKIHBfFlq36Tg_JuL9MwmxpbJuhETgjaLCT2UFQU7YYMmhCPCmpFzSGKAlXSd2yvipYkywotL1Jndao9HecXWdELpDxlvccoy5Lh-zPzgTWHh8hl-MBLDhT3K50ikqtPzPzPxzDGhF0sgFlm83SDwrXAZwN3k_a-o5o8HfnIvh7R_50GMaxtqLvnYnZBknQ1cd-SZNy52XjRuwAI4b4fUwKdCdin"/>
+</div>
+<span class="font-headline font-bold text-sm">Gunna</span>
+</div>
+</div>
+</section>
+<!-- Recent Downloads Section -->
+<section class="mt-12 px-6">
+<div class="flex justify-between items-end mb-6">
+<h2 class="font-headline font-extrabold text-2xl tracking-tight">Recent Downloads</h2>
+<span class="text-primary font-label text-xs tracking-widest uppercase font-bold">See All</span>
+</div>
+<div class="space-y-4">
+<!-- Track 1 -->
+<div class="flex items-center gap-4 group p-2 -mx-2 rounded-2xl hover:bg-surface-container transition-colors">
+<div class="w-16 h-16 rounded-md overflow-hidden flex-none shadow-lg">
+<img class="w-full h-full object-cover" data-alt="modern minimalist album cover art with geometric shapes and high contrast yellow and black theme" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBdMd3YKMGCp6Su2h8KMGek5SvyjWALvxGffaaLKPeyArxWZGkf9MIIkzhG90F7ZcIPku21PtoalpxBf6HGUWqh09Cds-I1ZCHPgxkhHFjWfvsVOsZMu5QLEFixaYVKaOJdOX4lO53K7YCemnDkquuxnUKLiLseR6YfPQw584MB06hh1eNIuzIH8KDbzDzAzpmbe52Y9PDhfNPtVCg4N-9k-FuaE-LVaSqY9Bylq85IDCIkUN1If2RaUP-W4uu8Kn2Zai-0JtpWd3iL"/>
+</div>
+<div class="flex-grow min-w-0">
+<h3 class="font-headline font-bold text-base truncate">MELTDOWN (feat. Drake)</h3>
+<p class="font-label text-xs text-on-surface-variant truncate">Travis Scott • UTOPIA</p>
+</div>
+<div class="flex-none">
+<span class="material-symbols-outlined text-primary text-xl" style="font-variation-settings: 'FILL' 1;">download_done</span>
+</div>
+<button class="flex-none">
+<span class="material-symbols-outlined text-on-surface-variant">more_vert</span>
+</button>
+</div>
+<!-- Track 2 -->
+<div class="flex items-center gap-4 group p-2 -mx-2 rounded-2xl hover:bg-surface-container transition-colors">
+<div class="w-16 h-16 rounded-md overflow-hidden flex-none shadow-lg">
+<img class="w-full h-full object-cover" data-alt="abstract music visual with soundwave patterns and grainy texture in deep greys" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB7WS_A21ufnzTSoUBIowi_CjcXSYfXBVTC4cxTPAoTBKaMzcirZjKOPl9f_a6lhJqs5ab7r3dWc9davCsCF6aNEhuCi0wm9wjp97c4Ft_wvlOz1jmEKHfHjcDFYSCN3PQG_rKvaAfJmmnITSQ8rmRvYpux4HfN_aZILrxpMqgcAaZNC7SP7Y5d-BKZ0ataCtvjpFDIif9NHQ1h4omJ-e7qnmHgyTSqSIiVdmu6hpi_fSrNeRlijmXk7Y0eyR_HI7euk4MjBS336ajg"/>
+</div>
+<div class="flex-grow min-w-0">
+<h3 class="font-headline font-bold text-base truncate">Spin Bout U</h3>
+<p class="font-label text-xs text-on-surface-variant truncate">Drake, 21 Savage • Her Loss</p>
+</div>
+<div class="flex-none">
+<span class="material-symbols-outlined text-primary text-xl" style="font-variation-settings: 'FILL' 1;">download_done</span>
+</div>
+<button class="flex-none">
+<span class="material-symbols-outlined text-on-surface-variant">more_vert</span>
+</button>
+</div>
+<!-- Track 3 -->
+<div class="flex items-center gap-4 group p-2 -mx-2 rounded-2xl hover:bg-surface-container transition-colors">
+<div class="w-16 h-16 rounded-md overflow-hidden flex-none shadow-lg">
+<img class="w-full h-full object-cover" data-alt="macro photo of a vinyl record spinning with dramatic reflection of studio lights" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCOOMqNLr6PBQxHjS6wZAUjKg-sYNGoddI-VwsgvSe4k-MRBO_SpW9-MiFcQytcIou3Gc2jdev2veXvEXdfDDZml4CpVg8gvkkuTH_vrVLuGnOvA8FzlV3SGuAN6dNO0VlChiC94iqJeeuLHu0evJhls89dsJLvM5L1oGFXQ6miJc37m-ymTV5-Smt0kWwkQz-9B0onNnno-rjCIcTPLCLeGMCWi4DvjXXHZQQ32D1cMxhF-u-n4z8DqZlUoRZW07upEUnJ28SdpHwJ"/>
+</div>
+<div class="flex-grow min-w-0">
+<h3 class="font-headline font-bold text-base truncate">Trance</h3>
+<p class="font-label text-xs text-on-surface-variant truncate">Metro Boomin, Travis Scott, Young Thug</p>
+</div>
+<div class="flex-none">
+<span class="material-symbols-outlined text-primary text-xl" style="font-variation-settings: 'FILL' 1;">download_done</span>
+</div>
+<button class="flex-none">
+<span class="material-symbols-outlined text-on-surface-variant">more_vert</span>
+</button>
+</div>
+<!-- Track 4 -->
+<div class="flex items-center gap-4 group p-2 -mx-2 rounded-2xl hover:bg-surface-container transition-colors">
+<div class="w-16 h-16 rounded-md overflow-hidden flex-none shadow-lg">
+<img class="w-full h-full object-cover" data-alt="electronic music controller buttons glowing in the dark with shallow depth of field" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC_BKZl28t4LGxz7aBZwg2Nb8EhZ2N7McJ13Gmtsy1sJIzXZe50qKmy0N5JT88-Mp0CPINW-seELFfr7597xi3vlLJw-TEGyC_hJkgRPmgNOaPJjgay23D5LhMxSffh3YfoQAhEjETh4m3AN66B6ps0Ej6j0a5pf5Ibt0W6F7Bt7fwn95p3pEi67ktvDIpGI4iAUs_dAuocykq7VQx2io84_MYT4Ro1_bYBNZouLeV74GTf673OuOh0HOpCFhYJdc0x_MMyKriGJfA3"/>
+</div>
+<div class="flex-grow min-w-0">
+<h3 class="font-headline font-bold text-base truncate">Surround Sound</h3>
+<p class="font-label text-xs text-on-surface-variant truncate">JID, 21 Savage, Baby Tate</p>
+</div>
+<div class="flex-none">
+<span class="material-symbols-outlined text-primary text-xl" style="font-variation-settings: 'FILL' 1;">download_done</span>
+</div>
+<button class="flex-none">
+<span class="material-symbols-outlined text-on-surface-variant">more_vert</span>
+</button>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center px-8 pb-8 pt-4 bg-[#262626]/40 backdrop-blur-3xl z-50 rounded-t-[3rem] shadow-2xl shadow-[#E6FF55]/5">
+<!-- Home -->
+<a class="flex flex-col items-center justify-center text-white/40 hover:text-white/80 transition-all active:scale-90" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="home">home</span>
+<span class="inter text-[10px] uppercase tracking-widest font-semibold">Home</span>
+</a>
+<!-- Explore -->
+<a class="flex flex-col items-center justify-center text-white/40 hover:text-white/80 transition-all active:scale-90" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="explore">explore</span>
+<span class="inter text-[10px] uppercase tracking-widest font-semibold">Explore</span>
+</a>
+<!-- Library (Active) -->
+<a class="flex flex-col items-center justify-center text-[#E6FF55] bg-[#E6FF55]/10 rounded-full px-4 py-2 transition-all active:scale-90" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="library_music">library_music</span>
+<span class="inter text-[10px] uppercase tracking-widest font-semibold">Library</span>
+</a>
+<!-- Player -->
+<a class="flex flex-col items-center justify-center text-white/40 hover:text-white/80 transition-all active:scale-90" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="play_circle">play_circle</span>
+<span class="inter text-[10px] uppercase tracking-widest font-semibold">Player</span>
+</a>
+</nav>
+</body></html>
