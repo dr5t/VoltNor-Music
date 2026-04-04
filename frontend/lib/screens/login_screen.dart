@@ -13,8 +13,6 @@ class LoginScreen extends ConsumerStatefulWidget {
 class _LoginScreenState extends ConsumerState<LoginScreen> {
   final _emailController = TextEditingController();
   final _passwordController = TextEditingController();
-  final _nameController = TextEditingController();
-  bool _isLogin = true;
   bool _isLoading = false;
 
   void _submit() async {
@@ -23,20 +21,11 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
     setState(() => _isLoading = true);
     
     try {
-      if (_isLogin) {
-        await apiService.login(
-          _emailController.text.trim(), 
-          _passwordController.text.trim()
-        );
-      } else {
-        await apiService.signup(
-          _nameController.text.trim(),
-          _emailController.text.trim(), 
-          _passwordController.text.trim()
-        );
-      }
+      await apiService.login(
+        _emailController.text.trim(), 
+        _passwordController.text.trim()
+      );
 
-      // If successful, navigate to Home
       if (mounted) {
         context.go('/');
       }
@@ -54,90 +43,211 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: Container(
-        decoration: const BoxDecoration(
-          gradient: LinearGradient(
-            colors: [Color(0xFF7A5AF8), Color(0xFF0A0A0F)],
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            stops: [0.0, 0.5],
+      backgroundColor: const Color(0xFF131313),
+      body: Stack(
+        children: [
+          // Background Gradient
+          Positioned(
+            top: -100,
+            left: -100,
+            child: Container(
+              width: MediaQuery.of(context).size.width * 0.8,
+              height: MediaQuery.of(context).size.width * 0.8,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                color: VoltNoirColors.primary.withOpacity(0.08),
+              ),
+              child: BackdropFilter(
+                filter: ImageFilter.blur(sigmaX: 120, sigmaY: 120),
+                child: Container(color: Colors.transparent),
+              ),
+            ),
           ),
-        ),
-        child: SafeArea(
-          child: Center(
+          SafeArea(
             child: SingleChildScrollView(
-              padding: const EdgeInsets.symmetric(horizontal: 24.0),
+              padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 48.0),
               child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  const Text(
+                  const SizedBox(height: 48),
+                  Text(
                     'Shaurya Music',
-                    style: TextStyle(
+                    style: GoogleFonts.newsreader(
                       fontSize: 32,
-                      fontWeight: FontWeight.bold,
-                      letterSpacing: 1.2,
+                      fontStyle: FontStyle.italic,
+                      color: Colors.white,
+                    ),
+                  ),
+                  const SizedBox(height: 64),
+                  Text(
+                    'Welcome Back',
+                    style: GoogleFonts.newsreader(
+                      fontSize: 48,
+                      color: Colors.white,
+                      height: 1.1,
                     ),
                   ),
                   const SizedBox(height: 8),
                   Text(
-                    _isLogin ? 'Welcome Back' : 'Create an Account',
-                    style: const TextStyle(
-                      fontSize: 16,
-                      color: Colors.white70,
+                    'Enter your credentials to access your library.',
+                    style: GoogleFonts.manrope(
+                      fontSize: 14,
+                      color: Colors.grey.shade500,
                     ),
                   ),
                   const SizedBox(height: 48),
-                  if (!_isLogin)
-                    _buildTextField(
-                      controller: _nameController,
-                      hint: 'Full Name',
-                      icon: Icons.person_outline,
-                    ),
-                  if (!_isLogin) const SizedBox(height: 16),
+                  _buildLabel('Email Address'),
+                  const SizedBox(height: 8),
                   _buildTextField(
                     controller: _emailController,
-                    hint: 'Email Address',
-                    icon: Icons.email_outlined,
+                    hint: 'curator@shaurya.com',
+                    icon: Icons.alternate_email,
                   ),
-                  const SizedBox(height: 16),
+                  const SizedBox(height: 24),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      _buildLabel('Password'),
+                      TextButton(
+                        onPressed: () {},
+                        style: TextButton.styleFrom(
+                          padding: EdgeInsets.zero,
+                          minimumSize: Size.zero,
+                          tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                        ),
+                        child: Text(
+                          'FORGOT?',
+                          style: GoogleFonts.manrope(
+                            fontSize: 10,
+                            fontWeight: FontWeight.bold,
+                            letterSpacing: 2.0,
+                            color: VoltNoirColors.primary,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 8),
                   _buildTextField(
                     controller: _passwordController,
-                    hint: 'Password',
+                    hint: '••••••••',
                     icon: Icons.lock_outline,
                     isPassword: true,
                   ),
+                  const SizedBox(height: 48),
+                  ElevatedButton(
+                    onPressed: _isLoading ? null : _submit,
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: VoltNoirColors.primary,
+                      foregroundColor: const Color(0xFF191E00),
+                      padding: const EdgeInsets.symmetric(vertical: 20),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(9999),
+                      ),
+                      elevation: 0,
+                    ),
+                    child: _isLoading
+                        ? const SizedBox(
+                            height: 24,
+                            width: 24,
+                            child: CircularProgressIndicator(
+                              color: Color(0xFF191E00),
+                              strokeWidth: 2,
+                            ),
+                          )
+                        : Row(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              Text(
+                                'Login',
+                                style: GoogleFonts.newsreader(
+                                  fontSize: 20,
+                                  fontStyle: FontStyle.italic,
+                                  fontWeight: FontWeight.w600,
+                                ),
+                              ),
+                              const SizedBox(width: 8),
+                              const Icon(Icons.arrow_forward, size: 20),
+                            ],
+                          ),
+                  ),
                   const SizedBox(height: 32),
-                  SizedBox(
-                    width: double.infinity,
-                    child: ElevatedButton(
-                      onPressed: _isLoading ? null : _submit,
-                      child: _isLoading
-                          ? const SizedBox(
-                              width: 24,
-                              height: 24,
-                              child: CircularProgressIndicator(color: Colors.white, strokeWidth: 2),
-                            )
-                          : Text(_isLogin ? 'Log In' : 'Sign Up'),
+                  Row(
+                    children: [
+                      const Expanded(child: Divider(color: Color(0xFF27272A))),
+                      Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 16),
+                        child: Text(
+                          'OR CONTINUE WITH',
+                          style: GoogleFonts.manrope(
+                            fontSize: 10,
+                            letterSpacing: 2.0,
+                            color: Colors.grey.shade600,
+                          ),
+                        ),
+                      ),
+                      const Expanded(child: Divider(color: Color(0xFF27272A))),
+                    ],
+                  ),
+                  const SizedBox(height: 24),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: _buildSocialButton('Google', Icons.g_mobiledata),
+                      ),
+                      const SizedBox(width: 16),
+                      Expanded(
+                         child: _buildSocialButton('Apple', Icons.apple),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 64),
+                  Center(
+                    child: GestureDetector(
+                      onTap: () => context.push('/signup'),
+                      child: Text.rich(
+                        TextSpan(
+                          text: 'New to the atelier? ',
+                          style: GoogleFonts.manrope(
+                            fontSize: 12,
+                            color: Colors.grey.shade500,
+                          ),
+                          children: [
+                            TextSpan(
+                              text: 'Join the collective',
+                              style: GoogleFonts.manrope(
+                                fontSize: 12,
+                                fontWeight: FontWeight.bold,
+                                color: Colors.white,
+                                decoration: TextDecoration.underline,
+                                decorationColor: VoltNoirColors.primary.withOpacity(0.5),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
                     ),
                   ),
-                  const SizedBox(height: 16),
-                  TextButton(
-                    onPressed: () {
-                      setState(() {
-                        _isLogin = !_isLogin;
-                      });
-                    },
-                    child: Text(
-                      _isLogin
-                          ? 'Don\'t have an account? Sign up'
-                          : 'Already have an account? Log in',
-                      style: const TextStyle(color: Colors.white70),
-                    ),
-                  )
+                  const SizedBox(height: 32),
                 ],
               ),
             ),
           ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildLabel(String text) {
+    return Padding(
+      padding: const EdgeInsets.only(left: 4.0),
+      child: Text(
+        text.toUpperCase(),
+        style: GoogleFonts.manrope(
+          fontSize: 10,
+          fontWeight: FontWeight.bold,
+          letterSpacing: 2.0,
+          color: Colors.grey.shade500,
         ),
       ),
     );
@@ -149,24 +259,48 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
     required IconData icon,
     bool isPassword = false,
   }) {
-    return TextField(
-      controller: controller,
-      obscureText: isPassword,
-      style: const TextStyle(color: Colors.white),
-      decoration: InputDecoration(
-        hintText: hint,
-        hintStyle: const TextStyle(color: Colors.white38),
-        prefixIcon: Icon(icon, color: Colors.white70),
-        filled: true,
-        fillColor: Colors.white.withOpacity(0.05),
-        border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(12),
-          borderSide: BorderSide.none,
+    return Container(
+      decoration: BoxDecoration(
+        color: const Color(0xFF18181B).withOpacity(0.4),
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: const Color(0xFF27272A)),
+      ),
+      child: TextField(
+        controller: controller,
+        obscureText: isPassword,
+        style: const TextStyle(color: Colors.white),
+        decoration: InputDecoration(
+          hintText: hint,
+          hintStyle: const TextStyle(color: Color(0xFF3F3F46)),
+          suffixIcon: Icon(icon, color: const Color(0xFF3F3F46)),
+          contentPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
+          border: InputBorder.none,
         ),
-        enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(12),
-          borderSide: BorderSide.none,
-        ),
+      ),
+    );
+  }
+
+  Widget _buildSocialButton(String label, IconData icon) {
+    return Container(
+      padding: const EdgeInsets.symmetric(vertical: 12),
+      decoration: BoxDecoration(
+        color: const Color(0xFF18181B).withOpacity(0.2),
+        border: Border.all(color: const Color(0xFF27272A)),
+        borderRadius: BorderRadius.circular(12),
+      ),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Icon(icon, color: Colors.white, size: 20),
+          const SizedBox(width: 8),
+          Text(
+            label,
+            style: GoogleFonts.manrope(
+              fontSize: 12,
+              color: const Color(0xFFD4D4D8),
+            ),
+          ),
+        ],
       ),
     );
   }
