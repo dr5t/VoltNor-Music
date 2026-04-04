@@ -5,6 +5,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'dart:ui';
 import '../providers/providers.dart';
 import '../theme/app_theme.dart';
+import '../widgets/glass_container.dart';
 
 class SignupScreen extends ConsumerStatefulWidget {
   const SignupScreen({super.key});
@@ -49,12 +50,12 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFF131313),
+      backgroundColor: VoltAtelierColors.background,
       appBar: AppBar(
         backgroundColor: Colors.transparent,
         elevation: 0,
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back, color: VoltAtelierColors.primary),
+          icon: const Icon(Icons.arrow_back, color: VoltAtelierColors.primaryContainer),
           onPressed: () => context.pop(),
         ),
         title: Text(
@@ -62,7 +63,7 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
           style: GoogleFonts.newsreader(
             fontSize: 24,
             fontStyle: FontStyle.italic,
-            color: Colors.white,
+            color: VoltAtelierColors.onSurface,
           ),
         ),
         actions: [
@@ -73,9 +74,9 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
               height: 40,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                border: Border.all(color: Colors.grey.shade700),
+                border: Border.all(color: VoltAtelierColors.surfaceContainerHigh),
                 image: const DecorationImage(
-                  image: NetworkImage('https://lh3.googleusercontent.com/aida-public/AB6AXuBV9JkzZPE0QNIxRGbr-jlHkI3-tYYWdaQxE1Ge2XrQ4Hye7aLYtlRQmYaB0xai43Uo3Phy-gDYmjPBBERfVEjz8UIS6MULeulCbJLPDmdkAysrGJlmRgXOFY5cc51R878iYaHYWUr-tG0dXzp3za0A3gcPdQ3TSo3_P4MSws8VghgeYV2QM8iaEJUkuS_aqsX0KCxQgXx_H5Ww5t5aOy-Art1LmHuJji0Gfb6xVmk5oaOFx1XIwCW8bB0btusjBlgVO1ngCYoD-aQO'),
+                  image: NetworkImage('https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=100&h=100'),
                   fit: BoxFit.cover,
                 ),
               ),
@@ -90,25 +91,25 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
             child: Stack(
               fit: StackFit.expand,
               children: [
-                Container(color: const Color(0xFF131313)),
+                Container(color: VoltAtelierColors.background),
                 Opacity(
                   opacity: 0.3,
                   child: Image.network(
-                    'https://lh3.googleusercontent.com/aida-public/AB6AXuDfCgZFTOE0erfvXcmYlKJcXdE5LfNcc_lcLJ-mEErxgg-5Gqy793wfuwe3RA-bhvMAemyPpSvz1G9DWnwZLPMUYWF_XuqeSI_DjJu1SJpbPEP5HcfV_CaCUaF1xO7dQZDFfRNcVTmrh4oHGB-yIzC8e3Lt8p7VmYSWqSb09g7NKHWZGNKw3FFUxvF_GJblprDizp32XUT9ptbAWTIc2PDMWkiALyGazJxXpM7jCoxUvB1RYN_GhcrKaRznkiSMZH6a8nfJIkW3wPsb',
+                    'https://images.unsplash.com/photo-1470225620780-dba8ba36b745?auto=format&fit=crop&q=80&w=1000',
                     fit: BoxFit.cover,
                   ),
                 ),
                 Container(
-                  decoration: const BoxDecoration(
+                  decoration: BoxDecoration(
                     gradient: LinearGradient(
                       begin: Alignment.topCenter,
                       end: Alignment.bottomCenter,
                       colors: [
                         Colors.transparent,
-                        Color(0x99131313),
-                        Color(0xFF131313),
+                        VoltAtelierColors.background.withOpacity(0.6),
+                        VoltAtelierColors.background,
                       ],
-                      stops: [0.0, 0.5, 1.0],
+                      stops: const [0.0, 0.5, 1.0],
                     ),
                   ),
                 ),
@@ -123,7 +124,7 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
               height: MediaQuery.of(context).size.width * 0.6,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                color: const Color(0xFFE6FF55).withOpacity(0.05),
+                color: VoltAtelierColors.primaryContainer.withOpacity(0.05),
               ),
               child: BackdropFilter(
                 filter: ImageFilter.blur(sigmaX: 120, sigmaY: 120),
@@ -139,7 +140,7 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
               height: MediaQuery.of(context).size.width * 0.4,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                color: VoltAtelierColors.primary.withOpacity(0.1),
+                color: VoltAtelierColors.primaryContainer.withOpacity(0.1),
               ),
               child: BackdropFilter(
                 filter: ImageFilter.blur(sigmaX: 100, sigmaY: 100),
@@ -160,7 +161,7 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
                         fontSize: 10,
                         fontWeight: FontWeight.bold,
                         letterSpacing: 3.0,
-                        color: VoltAtelierColors.primary,
+                        color: VoltAtelierColors.primaryContainer,
                       ),
                     ),
                     const SizedBox(height: 16),
@@ -170,7 +171,7 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
                         style: GoogleFonts.newsreader(
                           fontSize: 48,
                           fontWeight: FontWeight.w200,
-                          color: Colors.white,
+                          color: VoltAtelierColors.onSurface,
                           height: 1.1,
                           letterSpacing: -1,
                         ),
@@ -189,7 +190,7 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
                       'Access the curated sonic experience crafted for the auditory purist.',
                       style: GoogleFonts.manrope(
                         fontSize: 16,
-                        color: Colors.grey.shade400,
+                        color: VoltAtelierColors.onSurfaceVariant,
                       ),
                     ),
                     const SizedBox(height: 48),
@@ -218,8 +219,8 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
                     ElevatedButton(
                       onPressed: _isLoading ? null : _submit,
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: VoltAtelierColors.primary,
-                        foregroundColor: const Color(0xFF191E00),
+                        backgroundColor: VoltAtelierColors.primaryContainer,
+                        foregroundColor: VoltAtelierColors.onPrimaryContainer,
                         padding: const EdgeInsets.symmetric(vertical: 20),
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(9999),
@@ -231,7 +232,7 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
                               height: 24,
                               width: 24,
                               child: CircularProgressIndicator(
-                                color: Color(0xFF191E00),
+                                color: VoltAtelierColors.onPrimaryContainer,
                                 strokeWidth: 2,
                               ),
                             )
@@ -259,7 +260,7 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
                             text: 'Already have an account? ',
                             style: GoogleFonts.manrope(
                               fontSize: 12,
-                              color: Colors.grey.shade400,
+                              color: VoltAtelierColors.onSurfaceVariant,
                             ),
                             children: [
                               TextSpan(
@@ -267,7 +268,7 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
                                 style: GoogleFonts.manrope(
                                   fontSize: 12,
                                   fontWeight: FontWeight.bold,
-                                  color: VoltAtelierColors.primary,
+                                  color: VoltAtelierColors.primaryContainer,
                                 ),
                               ),
                             ],
@@ -278,7 +279,7 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
                     const SizedBox(height: 24),
                     Row(
                       children: [
-                        const Expanded(child: Divider(color: Color(0xFF27272A))),
+                        const Expanded(child: Divider(color: VoltAtelierColors.surfaceContainerHigh)),
                         Padding(
                           padding: const EdgeInsets.symmetric(horizontal: 16),
                           child: Text(
@@ -286,11 +287,11 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
                             style: GoogleFonts.manrope(
                               fontSize: 10,
                               letterSpacing: 2.0,
-                              color: Colors.grey.shade600,
+                              color: VoltAtelierColors.onSurfaceVariant,
                             ),
                           ),
                         ),
-                        const Expanded(child: Divider(color: Color(0xFF27272A))),
+                        const Expanded(child: Divider(color: VoltAtelierColors.surfaceContainerHigh)),
                       ],
                     ),
                     const SizedBox(height: 24),
@@ -304,22 +305,22 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
                     const SizedBox(height: 48),
                     Text.rich(
                       TextSpan(
-                        text: 'By creating an account, you agree to Shaurya Music\'s ',
+                        text: 'By creating an account, you agree to Volt Atelier\'s ',
                         style: GoogleFonts.manrope(
                           fontSize: 10,
-                          color: Colors.grey.shade500,
+                          color: VoltAtelierColors.onSurfaceVariant,
                           height: 1.5,
                           letterSpacing: 0.5,
                         ),
                         children: [
                           TextSpan(
                             text: 'Terms of Service',
-                            style: TextStyle(color: Colors.grey.shade300),
+                            style: TextStyle(color: VoltAtelierColors.onSurface),
                           ),
                           const TextSpan(text: ' and '),
                           TextSpan(
                             text: 'Privacy Policy',
-                            style: TextStyle(color: Colors.grey.shade300),
+                            style: TextStyle(color: VoltAtelierColors.onSurface),
                           ),
                           const TextSpan(text: '.'),
                         ],
@@ -345,7 +346,7 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
           fontSize: 10,
           fontWeight: FontWeight.bold,
           letterSpacing: 2.0,
-          color: Colors.grey.shade500,
+          color: VoltAtelierColors.onSurfaceVariant,
         ),
       ),
     );
@@ -356,84 +357,64 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
     required String hint,
     bool isPassword = false,
   }) {
-    return ClipRRect(
+    return GlassContainer(
+      opacity: 0.1,
       borderRadius: BorderRadius.circular(12),
-      child: BackdropFilter(
-        filter: ImageFilter.blur(sigmaX: 12, sigmaY: 12),
-        child: Container(
-          decoration: BoxDecoration(
-            color: Colors.white.withOpacity(0.05),
+      child: TextField(
+        controller: controller,
+        obscureText: isPassword && _obscurePassword,
+        style: TextStyle(color: VoltAtelierColors.onSurface, fontFamily: GoogleFonts.manrope().fontFamily),
+        decoration: InputDecoration(
+          hintText: hint,
+          fillColor: Colors.transparent,
+          hintStyle: TextStyle(color: VoltAtelierColors.onSurfaceVariant, fontFamily: GoogleFonts.manrope().fontFamily),
+          contentPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
+          border: OutlineInputBorder(
             borderRadius: BorderRadius.circular(12),
-            border: Border.all(color: Colors.white.withOpacity(0.1)),
+            borderSide: BorderSide.none,
           ),
-          child: TextField(
-            controller: controller,
-            obscureText: isPassword && _obscurePassword,
-            style: const TextStyle(color: Colors.white),
-            decoration: InputDecoration(
-              hintText: hint,
-              hintStyle: const TextStyle(color: Color(0xFF52525B)),
-              contentPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
-              border: InputBorder.none,
-              suffixIcon: isPassword ? IconButton(
-                icon: Icon(
-                  _obscurePassword ? Icons.visibility : Icons.visibility_off, 
-                  color: Colors.grey.shade500,
-                ),
-                onPressed: () {
-                  setState(() {
-                    _obscurePassword = !_obscurePassword;
-                  });
-                },
-              ) : null,
+          enabledBorder: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(12),
+            borderSide: BorderSide.none,
+          ),
+          focusedBorder: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(12),
+            borderSide: const BorderSide(color: VoltAtelierColors.primaryContainer, width: 1.5),
+          ),
+          suffixIcon: isPassword ? IconButton(
+            icon: Icon(
+              _obscurePassword ? Icons.visibility : Icons.visibility_off, 
+              color: VoltAtelierColors.onSurfaceVariant,
             ),
-          ),
+            onPressed: () {
+              setState(() {
+                _obscurePassword = !_obscurePassword;
+              });
+            },
+          ) : null,
         ),
       ),
     );
   }
 
   Widget _buildSocialButton(IconData icon) {
-    return ClipRRect(
+    return GlassContainer(
+      opacity: 0.05,
+      padding: const EdgeInsets.symmetric(vertical: 12),
       borderRadius: BorderRadius.circular(12),
-      child: BackdropFilter(
-        filter: ImageFilter.blur(sigmaX: 12, sigmaY: 12),
-        child: Container(
-          padding: const EdgeInsets.symmetric(vertical: 12),
-          decoration: BoxDecoration(
-            color: Colors.white.withOpacity(0.05),
-            border: Border.all(color: Colors.white.withOpacity(0.1)),
-            borderRadius: BorderRadius.circular(12),
-          ),
-          child: Center(
-            child: Icon(icon, color: Colors.white, size: 24),
-          ),
-        ),
+      child: Center(
+        child: Icon(icon, color: VoltAtelierColors.onSurface, size: 24),
       ),
     );
   }
 
   Widget _buildGoogleButton() {
-    return ClipRRect(
+    return GlassContainer(
+      opacity: 0.05,
+      padding: const EdgeInsets.symmetric(vertical: 12),
       borderRadius: BorderRadius.circular(12),
-      child: BackdropFilter(
-        filter: ImageFilter.blur(sigmaX: 12, sigmaY: 12),
-        child: Container(
-          padding: const EdgeInsets.symmetric(vertical: 12),
-          decoration: BoxDecoration(
-            color: Colors.white.withOpacity(0.05),
-            border: Border.all(color: Colors.white.withOpacity(0.1)),
-            borderRadius: BorderRadius.circular(12),
-          ),
-          child: Center(
-            child: Image.network(
-              'https://lh3.googleusercontent.com/aida-public/AB6AXuAwORpqhSRveOB08vZ1ChrZGEa9zh3Ekg6vRgdEoagpXRnk7ZCnrnhEenScx-ErNEJABKOcROb2D6mi20IMhuYz7xLyTD4TIPROW4-2aI-GSoCQx3i-8y1R-zkAi-HUE78VwkUVfXECN6wiE83lezBZa8Do9H5rOreoSecnN6TM21tfoWNf_XH5dri8x8NEmG5YmrRnhEIRo9eYt7Ha9Xrh3SZ4-NfOscNk17BjtDRxqTFdfS_fiw31ESTkQ_TN49gbx8jCbONzoDIk',
-              width: 20,
-              height: 20,
-              color: Colors.white,
-            ),
-          ),
-        ),
+      child: Center(
+        child: Icon(Icons.g_mobiledata, color: VoltAtelierColors.onSurface, size: 28),
       ),
     );
   }
