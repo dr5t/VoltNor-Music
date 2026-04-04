@@ -1,9 +1,10 @@
+import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lucide_icons/lucide_icons.dart';
-import 'package:google_fonts/google_fonts.dart';
 import '../providers/providers.dart';
 import '../services/audio_service.dart';
+import '../theme/app_theme.dart';
 import '../widgets/add_to_playlist_sheet.dart';
 
 class HomeScreen extends ConsumerWidget {
@@ -13,91 +14,88 @@ class HomeScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final songsAsyncValue = ref.watch(songsProvider);
     final audioService = ref.watch(audioServiceProvider);
+    final theme = Theme.of(context);
+    final textTheme = theme.textTheme;
 
     return Scaffold(
-      backgroundColor: Theme.of(context).colorScheme.background,
+      backgroundColor: theme.colorScheme.surface,
       body: CustomScrollView(
         slivers: [
           SliverAppBar(
             expandedHeight: 80,
             floating: true,
             pinned: true,
-            backgroundColor: Theme.of(context).colorScheme.background.withOpacity(0.9),
+            backgroundColor: theme.colorScheme.surface.withOpacity(0.8),
+            surfaceTintColor: Colors.transparent,
             elevation: 0,
-            flexibleSpace: FlexibleSpaceBar(
-              titlePadding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
-              title: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Row(
+            flexibleSpace: ClipRRect(
+              child: BackdropFilter(
+                filter: ImageFilter.blur(sigmaX: 10, sigmaY: 10),
+                child: FlexibleSpaceBar(
+                  titlePadding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
+                  title: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    crossAxisAlignment: CrossAxisAlignment.center,
                     children: [
-                      Icon(LucideIcons.menu, color: Theme.of(context).colorScheme.primary),
-                      const SizedBox(width: 16),
-                      Text(
-                        'Volt Noir',
-                        style: GoogleFonts.plusJakartaSans(
-                          fontSize: 20,
-                          fontWeight: FontWeight.w800,
-                          fontStyle: FontStyle.italic,
-                          letterSpacing: -0.5,
-                          color: Theme.of(context).colorScheme.primary,
-                        ),
+                      Row(
+                        children: [
+                          Icon(LucideIcons.audioLines, color: theme.colorScheme.onSurface, size: 20),
+                          const SizedBox(width: 12),
+                          Text(
+                            'Volt.Atelier',
+                            style: textTheme.titleLarge?.copyWith(
+                              fontStyle: FontStyle.italic,
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
+                        ],
+                      ),
+                      CircleAvatar(
+                        radius: 14,
+                        backgroundImage: const NetworkImage('https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=200'),
                       ),
                     ],
                   ),
-                  CircleAvatar(
-                    radius: 16,
-                    backgroundImage: const NetworkImage('https://via.placeholder.com/150'),
-                  ),
-                ],
+                ),
               ),
             ),
           ),
           SliverPadding(
-            padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 16.0),
+            padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 24.0),
             sliver: SliverList(
               delegate: SliverChildListDelegate([
                 // Hero Section
                 Text(
-                  'Find your',
-                  style: GoogleFonts.plusJakartaSans(
-                    fontSize: 48,
-                    fontWeight: FontWeight.w800,
-                    letterSpacing: -1.5,
-                    height: 1.1,
-                    color: Colors.white,
+                  'A sonic boutique,',
+                  style: textTheme.displayMedium?.copyWith(
+                    color: theme.colorScheme.onSurfaceVariant,
                   ),
                 ),
                 Text(
-                  'frequency.',
-                  style: GoogleFonts.plusJakartaSans(
-                    fontSize: 48,
-                    fontWeight: FontWeight.w800,
+                  'Curated for you.',
+                  style: textTheme.displayMedium?.copyWith(
                     fontStyle: FontStyle.italic,
-                    letterSpacing: -1.5,
-                    height: 1.1,
-                    color: Theme.of(context).colorScheme.primary,
+                    color: theme.colorScheme.onSurface,
                   ),
                 ),
-                const SizedBox(height: 32),
+                const SizedBox(height: 40),
                 
                 // Search Bar
                 Container(
                   decoration: BoxDecoration(
-                    color: Theme.of(context).colorScheme.surfaceVariant.withOpacity(0.4),
-                    borderRadius: BorderRadius.circular(32),
+                    color: theme.colorScheme.surfaceContainerHighest.withOpacity(0.4),
+                    borderRadius: BorderRadius.circular(999),
+                    border: Border.all(color: theme.colorScheme.outlineVariant.withOpacity(0.5)),
                   ),
                   padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
                   child: Row(
                     children: [
-                      Icon(LucideIcons.search, color: Theme.of(context).colorScheme.onSurfaceVariant.withOpacity(0.5)),
+                      Icon(LucideIcons.search, size: 20, color: theme.colorScheme.onSurfaceVariant),
                       const SizedBox(width: 16),
                       Text(
-                        'Artists, tracks, or moods...',
-                        style: GoogleFonts.inter(
-                          fontSize: 16,
-                          fontWeight: FontWeight.w500,
-                          color: Theme.of(context).colorScheme.onSurfaceVariant.withOpacity(0.4),
+                        'Search artists, tracks, moods...',
+                        style: textTheme.bodyLarge?.copyWith(
+                          color: theme.colorScheme.onSurfaceVariant,
                         ),
                       ),
                     ],
@@ -105,7 +103,7 @@ class HomeScreen extends ConsumerWidget {
                 ),
                 const SizedBox(height: 48),
 
-                // Trending Now
+                // LATEST ARRIVALS
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   crossAxisAlignment: CrossAxisAlignment.end,
@@ -114,32 +112,26 @@ class HomeScreen extends ConsumerWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          'HOT RIGHT NOW',
-                          style: GoogleFonts.inter(
-                            fontSize: 10,
-                            fontWeight: FontWeight.w700,
-                            letterSpacing: 3,
-                            color: Theme.of(context).colorScheme.primary,
+                          'LATEST ARRIVALS',
+                          style: textTheme.labelSmall?.copyWith(
+                            letterSpacing: 2,
+                            color: theme.colorScheme.primaryContainer,
+                            fontWeight: FontWeight.bold,
                           ),
                         ),
                         const SizedBox(height: 4),
                         Text(
                           'Trending Now',
-                          style: GoogleFonts.plusJakartaSans(
-                            fontSize: 28,
-                            fontWeight: FontWeight.w800,
-                            letterSpacing: -0.5,
-                            color: Colors.white,
-                          ),
+                          style: textTheme.headlineMedium,
                         ),
                       ],
                     ),
                     Text(
                       'See all',
-                      style: GoogleFonts.inter(
-                        fontSize: 14,
-                        fontWeight: FontWeight.w600,
-                        color: Theme.of(context).colorScheme.onSurfaceVariant,
+                      style: textTheme.bodyMedium?.copyWith(
+                        color: theme.colorScheme.onSurfaceVariant,
+                        decoration: TextDecoration.underline,
+                        decorationColor: theme.colorScheme.onSurfaceVariant,
                       ),
                     ),
                   ],
@@ -149,17 +141,22 @@ class HomeScreen extends ConsumerWidget {
             ),
           ),
           
-          // Trending Now List (Actual Songs)
+          // Trending Now List
           songsAsyncValue.when(
             data: (songs) {
               if (songs.isEmpty) {
-                return const SliverToBoxAdapter(
-                  child: Center(child: Text('No songs found')),
+                return SliverToBoxAdapter(
+                  child: SizedBox(
+                    height: 200,
+                    child: Center(
+                      child: Text('No tracks available', style: textTheme.bodyLarge),
+                    ),
+                  ),
                 );
               }
               return SliverToBoxAdapter(
                 child: SizedBox(
-                  height: 320,
+                  height: 340,
                   child: ListView.builder(
                     scrollDirection: Axis.horizontal,
                     padding: const EdgeInsets.symmetric(horizontal: 24),
@@ -172,68 +169,83 @@ class HomeScreen extends ConsumerWidget {
                           width: 260,
                           margin: const EdgeInsets.only(right: 24),
                           decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(16),
+                            borderRadius: BorderRadius.circular(12),
                             image: DecorationImage(
-                              image: NetworkImage(song.coverImage ?? 'https://via.placeholder.com/400'),
+                              image: NetworkImage(song.coverImage ?? 'https://images.unsplash.com/photo-1614680376573-df3480f0c6ff?auto=format&fit=crop&q=80&w=400'),
                               fit: BoxFit.cover,
                             ),
-                          ),
-                          child: Container(
-                            decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(16),
-                              gradient: LinearGradient(
-                                begin: Alignment.bottomCenter,
-                                end: Alignment.topCenter,
-                                colors: [
-                                  Colors.black.withOpacity(0.9),
-                                  Colors.black.withOpacity(0.0),
-                                ],
+                            boxShadow: [
+                              BoxShadow(
+                                color: Colors.black.withOpacity(0.3),
+                                blurRadius: 20,
+                                offset: const Offset(0, 10),
                               ),
-                            ),
-                            padding: const EdgeInsets.all(24),
-                            child: Column(
-                              mainAxisAlignment: MainAxisAlignment.end,
-                              crossAxisAlignment: CrossAxisAlignment.start,
+                            ],
+                          ),
+                          child: ClipRRect(
+                            borderRadius: BorderRadius.circular(12),
+                            child: Stack(
                               children: [
-                                Container(
-                                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
-                                  decoration: BoxDecoration(
-                                    color: Theme.of(context).colorScheme.primary,
-                                    borderRadius: BorderRadius.circular(24),
-                                  ),
-                                  child: Text(
-                                    'RELEASE',
-                                    style: GoogleFonts.inter(
-                                      fontSize: 10,
-                                      fontWeight: FontWeight.w800,
-                                      letterSpacing: 2,
-                                      color: Theme.of(context).colorScheme.onPrimary,
+                                // Gradient for text readability
+                                Positioned.fill(
+                                  child: DecoratedBox(
+                                    decoration: BoxDecoration(
+                                      gradient: LinearGradient(
+                                        begin: Alignment.bottomCenter,
+                                        end: Alignment.topCenter,
+                                        colors: [
+                                          Colors.black.withOpacity(0.9),
+                                          Colors.black.withOpacity(0.0),
+                                        ],
+                                      ),
                                     ),
                                   ),
                                 ),
-                                const SizedBox(height: 12),
-                                Text(
-                                  song.title,
-                                  style: GoogleFonts.plusJakartaSans(
-                                    fontSize: 24,
-                                    fontWeight: FontWeight.w800,
-                                    color: Colors.white,
-                                    height: 1.1,
+                                Padding(
+                                  padding: const EdgeInsets.all(24),
+                                  child: Column(
+                                    mainAxisAlignment: MainAxisAlignment.end,
+                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    children: [
+                                      Container(
+                                        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                                        decoration: BoxDecoration(
+                                          color: theme.colorScheme.surface.withOpacity(0.8),
+                                          borderRadius: BorderRadius.circular(4),
+                                          border: Border.all(color: theme.colorScheme.outlineVariant.withOpacity(0.3)),
+                                        ),
+                                        child: Text(
+                                          'NEW ARRIVAL',
+                                          style: textTheme.labelSmall?.copyWith(
+                                            fontSize: 9,
+                                            fontWeight: FontWeight.w800,
+                                            letterSpacing: 2,
+                                            color: theme.colorScheme.onSurface,
+                                          ),
+                                        ),
+                                      ),
+                                      const SizedBox(height: 16),
+                                      Text(
+                                        song.title,
+                                        style: textTheme.headlineSmall?.copyWith(
+                                          color: Colors.white,
+                                          fontWeight: FontWeight.w700,
+                                        ),
+                                        maxLines: 2,
+                                        overflow: TextOverflow.ellipsis,
+                                      ),
+                                      const SizedBox(height: 4),
+                                      Text(
+                                        song.artist,
+                                        style: textTheme.bodyMedium?.copyWith(
+                                          color: Colors.white70,
+                                          fontStyle: FontStyle.italic,
+                                        ),
+                                        maxLines: 1,
+                                        overflow: TextOverflow.ellipsis,
+                                      ),
+                                    ],
                                   ),
-                                  maxLines: 2,
-                                  overflow: TextOverflow.ellipsis,
-                                ),
-                                const SizedBox(height: 4),
-                                Text(
-                                  song.artist,
-                                  style: GoogleFonts.inter(
-                                    fontSize: 14,
-                                    fontWeight: FontWeight.w500,
-                                    color: Theme.of(context).colorScheme.onSurfaceVariant,
-                                    fontStyle: FontStyle.italic,
-                                  ),
-                                  maxLines: 1,
-                                  overflow: TextOverflow.ellipsis,
                                 ),
                               ],
                             ),
@@ -246,7 +258,7 @@ class HomeScreen extends ConsumerWidget {
               );
             },
             loading: () => const SliverToBoxAdapter(
-              child: SizedBox(height: 320, child: Center(child: CircularProgressIndicator())),
+              child: SizedBox(height: 340, child: Center(child: CircularProgressIndicator())),
             ),
             error: (e, st) => SliverToBoxAdapter(
               child: Center(child: Text('Error: $e')),
@@ -259,58 +271,51 @@ class HomeScreen extends ConsumerWidget {
               delegate: SliverChildListDelegate([
                 // Browse All Header
                 Text(
-                  'Browse All',
-                  style: GoogleFonts.plusJakartaSans(
-                    fontSize: 28,
-                    fontWeight: FontWeight.w800,
-                    letterSpacing: -0.5,
-                    color: Colors.white,
-                  ),
+                  'The Collections',
+                  style: textTheme.headlineMedium,
                 ),
-                const SizedBox(height: 4),
+                const SizedBox(height: 8),
                 Text(
                   'Explore the sonic spectrum by category',
-                  style: GoogleFonts.inter(
-                    fontSize: 16,
-                    fontWeight: FontWeight.w500,
-                    color: Theme.of(context).colorScheme.onSurfaceVariant,
+                  style: textTheme.bodyLarge?.copyWith(
+                    color: theme.colorScheme.onSurfaceVariant,
                   ),
                 ),
-                const SizedBox(height: 24),
+                const SizedBox(height: 32),
                 
-                // Bento Grid
+                // Categories
                 GridView.count(
                   crossAxisCount: 2,
                   shrinkWrap: true,
                   physics: const NeverScrollableScrollPhysics(),
                   mainAxisSpacing: 16,
                   crossAxisSpacing: 16,
-                  childAspectRatio: 1.5,
+                  childAspectRatio: 1.2,
                   children: [
                     _buildCategoryCard(
                       context,
-                      'Ambient Chill',
-                      const Color(0xFF2A3000),
-                      LucideIcons.leaf,
+                      'Ambient',
+                      VoltAtelierColors.surfaceContainerHigh,
+                      LucideIcons.wind,
                     ),
                     _buildCategoryCard(
                       context,
-                      'Rhythm & Poetry',
-                      Theme.of(context).colorScheme.surfaceVariant,
+                      'Rhythm',
+                      VoltAtelierColors.surfaceContainerHigh,
                       LucideIcons.mic2,
                     ),
                     _buildCategoryCard(
                       context,
                       'Orchestral',
-                      Theme.of(context).colorScheme.surface,
+                      VoltAtelierColors.surfaceContainerHigh,
                       LucideIcons.music4,
                     ),
                     _buildCategoryCard(
                       context,
-                      'Classic Rock',
-                      Theme.of(context).colorScheme.primaryContainer,
+                      'Acoustic',
+                      VoltAtelierColors.surfaceContainerHigh,
                       LucideIcons.guitar,
-                      textColor: Theme.of(context).colorScheme.onPrimaryContainer,
+                      accentColor: theme.colorScheme.primaryContainer,
                     ),
                   ],
                 ),
@@ -319,70 +324,57 @@ class HomeScreen extends ConsumerWidget {
                 // Personalized Radio
                 Container(
                   decoration: BoxDecoration(
-                    color: Theme.of(context).colorScheme.surfaceContainerHighest,
-                    borderRadius: BorderRadius.circular(24),
+                    color: theme.colorScheme.surfaceContainer,
+                    borderRadius: BorderRadius.circular(16),
+                    border: Border.all(color: theme.colorScheme.outlineVariant.withOpacity(0.3)),
                   ),
                   padding: const EdgeInsets.all(32),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        'BASED ON YOUR SOUL',
-                        style: GoogleFonts.inter(
-                          fontSize: 10,
-                          fontWeight: FontWeight.w800,
-                          letterSpacing: 3,
-                          color: Theme.of(context).colorScheme.primary,
+                        'BASED ON YOUR PREFERENCES',
+                        style: textTheme.labelSmall?.copyWith(
+                          letterSpacing: 2,
+                          color: theme.colorScheme.primaryContainer,
+                          fontWeight: FontWeight.bold,
                         ),
                       ),
                       const SizedBox(height: 16),
                       Text(
-                        'Personalized Radio',
-                        style: GoogleFonts.plusJakartaSans(
-                          fontSize: 32,
-                          fontWeight: FontWeight.w800,
-                          letterSpacing: -1,
-                          color: Colors.white,
-                          height: 1.1,
+                        'Atelier Radio',
+                        style: textTheme.headlineMedium?.copyWith(
+                          fontStyle: FontStyle.italic,
                         ),
                       ),
-                      const SizedBox(height: 16),
+                      const SizedBox(height: 12),
                       Text(
                         'Stations generated from the artists you love. No repeats, no fillers. Just pure curated flow tailored to your current vibration.',
-                        style: GoogleFonts.inter(
-                          fontSize: 16,
-                          fontWeight: FontWeight.w400,
-                          color: Theme.of(context).colorScheme.onSurfaceVariant,
-                          height: 1.5,
+                        style: textTheme.bodyMedium?.copyWith(
+                          color: theme.colorScheme.onSurfaceVariant,
+                          height: 1.6,
                         ),
                       ),
                       const SizedBox(height: 32),
-                      Row(
-                        children: [
-                          ElevatedButton.icon(
-                            onPressed: () {},
-                            icon: const Icon(LucideIcons.play),
-                            label: const Text('START LISTENING'),
-                            style: ElevatedButton.styleFrom(
-                              backgroundColor: Theme.of(context).colorScheme.primary,
-                              foregroundColor: Theme.of(context).colorScheme.onPrimary,
-                              padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
-                              shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(32),
-                              ),
-                              textStyle: GoogleFonts.inter(
-                                fontSize: 12,
-                                fontWeight: FontWeight.w800,
-                                letterSpacing: 2,
-                              ),
+                      Align(
+                        alignment: Alignment.centerLeft,
+                        child: ElevatedButton.icon(
+                          onPressed: () {},
+                          icon: const Icon(LucideIcons.play, size: 18),
+                          label: const Text('START LISTENING'),
+                          style: ElevatedButton.styleFrom(
+                            padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
+                            textStyle: textTheme.labelLarge?.copyWith(
+                              fontWeight: FontWeight.bold,
+                              letterSpacing: 1,
                             ),
                           ),
-                        ],
+                        ),
                       ),
                     ],
                   ),
                 ),
-                const SizedBox(height: 120), // Bottom padding for nav bar and player
+                const SizedBox(height: 120), // Bottom padding for player
               ]),
             ),
           ),
@@ -391,32 +383,45 @@ class HomeScreen extends ConsumerWidget {
     );
   }
 
-  Widget _buildCategoryCard(BuildContext context, String title, Color bgColor, IconData icon, {Color? textColor}) {
+  Widget _buildCategoryCard(BuildContext context, String title, Color bgColor, IconData icon, {Color? accentColor}) {
+    final theme = Theme.of(context);
+    final textTheme = theme.textTheme;
+    
     return Container(
       decoration: BoxDecoration(
         color: bgColor,
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: theme.colorScheme.outlineVariant.withOpacity(0.2)),
       ),
       padding: const EdgeInsets.all(20),
       child: Stack(
         children: [
           Positioned(
-            right: -16,
-            bottom: -16,
+            right: -12,
+            bottom: -12,
             child: Icon(
               icon,
-              size: 80,
-              color: Colors.white.withOpacity(0.1),
+              size: 64,
+              color: (accentColor ?? Colors.white).withOpacity(0.05),
             ),
           ),
-          Text(
-            title,
-            style: GoogleFonts.plusJakartaSans(
-              fontSize: 20,
-              fontWeight: FontWeight.w800,
-              color: textColor ?? Colors.white,
-              height: 1.2,
-            ),
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Icon(
+                icon,
+                size: 24,
+                color: accentColor ?? theme.colorScheme.onSurfaceVariant,
+              ),
+              Text(
+                title,
+                style: textTheme.titleMedium?.copyWith(
+                  fontWeight: FontWeight.w600,
+                  color: theme.colorScheme.onSurface,
+                ),
+              ),
+            ],
           ),
         ],
       ),
