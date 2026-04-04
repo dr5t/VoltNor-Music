@@ -1,6 +1,5 @@
 import 'package:dio/dio.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
-import '../models/user.dart';
 import '../models/song.dart';
 import '../models/playlist.dart';
 

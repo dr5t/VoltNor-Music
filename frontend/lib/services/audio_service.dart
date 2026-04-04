@@ -56,7 +56,7 @@ final audioServiceProvider = Provider<AudioService>((ref) {
 final currentSongProvider = StreamProvider<Song?>((ref) {
   final player = ref.watch(audioPlayerProvider);
   return player.sequenceStateStream.map((state) {
-    if (state == null || state.sequence.isEmpty) return null;
+    if (state.sequence.isEmpty) return null;
     return state.currentSource?.tag as Song?;
   });
 });
