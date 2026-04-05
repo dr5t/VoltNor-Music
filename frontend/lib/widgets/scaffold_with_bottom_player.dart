@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lucide_icons/lucide_icons.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'dart:ui';
 import 'mini_player.dart';
 import '../theme/app_theme.dart';
@@ -120,7 +119,8 @@ class ScaffoldWithBottomPlayer extends StatelessWidget {
                           const SizedBox(height: 4),
                           Text(
                             labels[index].toUpperCase(),
-                            style: GoogleFonts.inter(
+                            style: TextStyle(
+                              fontFamily: 'Inter',
                               fontSize: 10,
                               fontWeight: FontWeight.w600,
                               letterSpacing: 1.2,
