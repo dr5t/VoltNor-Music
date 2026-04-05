@@ -8,22 +8,27 @@ class LocalAudioService {
 
   Future<bool> checkAndRequestPermissions() async {
     if (Platform.isIOS) {
-      return await Permission.mediaLibrary.request().isGranted;
+      final status = await Permission.mediaLibrary.request();
+      return status.isGranted;
     }
 
     if (Platform.isAndroid) {
       final deviceInfo = await DeviceInfoPlugin().androidInfo;
       
-      // Android 13 (API 33) and above use READ_MEDIA_AUDIO
       if (deviceInfo.version.sdkInt >= 33) {
-        return await Permission.audio.request().isGranted;
+        final status = await Permission.audio.request();
+        return status.isGranted;
       } else {
-        // Older versions use READ_EXTERNAL_STORAGE
-        return await Permission.storage.request().isGranted;
+        final status = await Permission.storage.request();
+        return status.isGranted;
       }
     }
     
     return false;
+  }
+
+  Future<void> openSettings() async {
+    await openAppSettings();
   }
 
   Future<List<SongModel>> fetchLocalSongs() async {

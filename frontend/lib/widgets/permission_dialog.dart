@@ -6,11 +6,13 @@ import 'package:lucide_icons/lucide_icons.dart';
 class PermissionDialog extends StatelessWidget {
   final VoidCallback onAllow;
   final VoidCallback onDeny;
+  final bool isPermanent;
 
   const PermissionDialog({
     super.key,
     required this.onAllow,
     required this.onDeny,
+    this.isPermanent = false,
   });
 
   @override
@@ -49,7 +51,7 @@ class PermissionDialog extends StatelessWidget {
               ),
               const SizedBox(height: 24),
               Text(
-                'Permission Required',
+                isPermanent ? 'Permission Denied Permanently' : 'Permission Required',
                 textAlign: TextAlign.center,
                 style: VoltAtelierTextStyles.brandTitleSmall.copyWith(
                   fontStyle: FontStyle.italic,
@@ -59,7 +61,9 @@ class PermissionDialog extends StatelessWidget {
               ),
               const SizedBox(height: 12),
               Text(
-                'Volt Atelier needs permission to access your local audio storage to find and play your .mp3 and .wav files.',
+                isPermanent 
+                  ? 'Access to storage has been permanently denied. Please enable it in your device settings to access your local music vault.'
+                  : 'Volt Atelier needs permission to access your local audio storage to find and play your .mp3 and .wav files.',
                 textAlign: TextAlign.center,
                 style: VoltAtelierTextStyles.bodyLarge.copyWith(height: 1.5, color: VoltAtelierColors.onSurfaceVariant),
               ),
@@ -73,7 +77,7 @@ class PermissionDialog extends StatelessWidget {
                     foregroundColor: VoltAtelierColors.onPrimaryContainer,
                   ),
                   child: Text(
-                    'Allow Access',
+                    isPermanent ? 'Open Settings' : 'Allow Access',
                     style: VoltAtelierTextStyles.buttonPrimary,
                   ),
                 ),
