@@ -65,6 +65,20 @@ class LocalAudioService {
       }
     }
     
+  Future<bool> hasPermissions() async {
+    if (Platform.isIOS) {
+      return await Permission.mediaLibrary.isGranted;
+    }
+    
+    if (Platform.isAndroid) {
+      final deviceInfo = await DeviceInfoPlugin().androidInfo;
+      if (deviceInfo.version.sdkInt >= 33) {
+        return await Permission.audio.isGranted;
+      } else {
+        return await Permission.storage.isGranted;
+      }
+    }
+    
     return false;
   }
 }

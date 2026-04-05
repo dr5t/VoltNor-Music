@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lucide_icons/lucide_icons.dart';
+import 'package:on_audio_query/on_audio_query.dart';
 import '../services/audio_service.dart';
 
 class MiniPlayer extends ConsumerWidget {
@@ -41,18 +42,32 @@ class MiniPlayer extends ConsumerWidget {
                 topLeft: Radius.circular(12),
                 bottomLeft: Radius.circular(12),
               ),
-              child: Image.network(
-                currentSong.coverImage ?? 'https://via.placeholder.com/64',
-                width: 64,
-                height: 64,
-                fit: BoxFit.cover,
-                errorBuilder: (context, error, stackTrace) => Container(
-                  width: 64,
-                  height: 64,
-                  color: Colors.grey[800],
-                  child: const Icon(LucideIcons.music, color: Colors.white54),
-                ),
-              ),
+              child: currentSong.isLocal 
+                ? QueryArtworkWidget(
+                    id: int.parse(currentSong.id),
+                    type: ArtworkType.AUDIO,
+                    artworkWidth: 64,
+                    artworkHeight: 64,
+                    artworkBorder: BorderRadius.zero,
+                    nullItemWidget: Container(
+                      width: 64,
+                      height: 64,
+                      color: Colors.grey[800],
+                      child: const Icon(LucideIcons.music, color: Colors.white54),
+                    ),
+                  )
+                : Image.network(
+                    currentSong.coverImage ?? 'https://via.placeholder.com/64',
+                    width: 64,
+                    height: 64,
+                    fit: BoxFit.cover,
+                    errorBuilder: (context, error, stackTrace) => Container(
+                      width: 64,
+                      height: 64,
+                      color: Colors.grey[800],
+                      child: const Icon(LucideIcons.music, color: Colors.white54),
+                    ),
+                  ),
             ),
             const SizedBox(width: 12),
             Expanded(

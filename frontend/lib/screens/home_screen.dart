@@ -2,6 +2,7 @@ import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lucide_icons/lucide_icons.dart';
+import 'package:on_audio_query/on_audio_query.dart';
 import '../providers/providers.dart';
 import '../services/audio_service.dart';
 import '../services/local_audio_service.dart';
@@ -25,6 +26,24 @@ class HomeScreen extends ConsumerWidget {
 
     // Helper to show permission dialog
     void requestLocalAccess() async {
+      final isPermanent = await localAudioService.isPermanentlyDenied();
+      
+      if (isPermanent) {
+        if (!context.mounted) return;
+        showDialog(
+          context: context,
+          builder: (context) => PermissionDialog(
+            isPermanent: true,
+            onAllow: () {
+              Navigator.pop(context);
+              localAudioService.openSettings();
+            },
+            onDeny: () => Navigator.pop(context),
+          ),
+        );
+        return;
+      }
+
       final granted = await localAudioService.checkAndRequestPermissions();
       if (granted) {
         ref.invalidate(permissionStateProvider);
@@ -408,14 +427,21 @@ class HomeScreen extends ConsumerWidget {
                           ),
                           child: ListTile(
                             contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-                            leading: Container(
-                              width: 48,
-                              height: 48,
-                              decoration: BoxDecoration(
-                                color: VoltAtelierColors.primaryContainer.withOpacity(0.1),
-                                borderRadius: BorderRadius.circular(8),
+                            leading: ClipRRect(
+                              borderRadius: BorderRadius.circular(8),
+                              child: QueryArtworkWidget(
+                                id: localSongs[index].id,
+                                type: ArtworkType.AUDIO,
+                                artworkWidth: 48,
+                                artworkHeight: 48,
+                                artworkBorder: BorderRadius.zero,
+                                nullItemWidget: Container(
+                                  width: 48,
+                                  height: 48,
+                                  color: VoltAtelierColors.primaryContainer.withOpacity(0.1),
+                                  child: const Icon(LucideIcons.music, color: VoltAtelierColors.primaryContainer),
+                                ),
                               ),
-                              child: const Icon(LucideIcons.music, color: VoltAtelierColors.primaryContainer),
                             ),
                             title: Text(
                               song.title,
