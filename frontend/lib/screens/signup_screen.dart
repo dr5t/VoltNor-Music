@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'dart:ui';
 import '../providers/providers.dart';
 import '../theme/app_theme.dart';
@@ -60,11 +59,7 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
         ),
         title: Text(
           'Volt Atelier',
-          style: GoogleFonts.newsreader(
-            fontSize: 24,
-            fontStyle: FontStyle.italic,
-            color: VoltAtelierColors.onSurface,
-          ),
+          style: VoltAtelierTextStyles.brandTitleMedium,
         ),
         actions: [
           Padding(
@@ -157,30 +152,17 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
                   children: [
                     Text(
                       'MEMBERS ONLY',
-                      style: GoogleFonts.manrope(
-                        fontSize: 10,
-                        fontWeight: FontWeight.bold,
-                        letterSpacing: 3.0,
-                        color: VoltAtelierColors.primaryContainer,
-                      ),
+                      style: VoltAtelierTextStyles.labelWide,
                     ),
                     const SizedBox(height: 16),
                     Text.rich(
                       TextSpan(
                         text: 'Join the\n',
-                        style: GoogleFonts.newsreader(
-                          fontSize: 48,
-                          fontWeight: FontWeight.w200,
-                          color: VoltAtelierColors.onSurface,
-                          height: 1.1,
-                          letterSpacing: -1,
-                        ),
+                        style: VoltAtelierTextStyles.brandTitleLight,
                         children: [
                           TextSpan(
                             text: 'Collective',
-                            style: GoogleFonts.newsreader(
-                              fontStyle: FontStyle.italic,
-                            ),
+                            style: VoltAtelierTextStyles.collectiveItalic,
                           ),
                         ],
                       ),
@@ -188,10 +170,7 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
                     const SizedBox(height: 16),
                     Text(
                       'Access the curated sonic experience crafted for the auditory purist.',
-                      style: GoogleFonts.manrope(
-                        fontSize: 16,
-                        color: VoltAtelierColors.onSurfaceVariant,
-                      ),
+                      style: VoltAtelierTextStyles.bodyLarge,
                     ),
                     const SizedBox(height: 48),
                     _buildLabel('Full Name'),
@@ -241,10 +220,7 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
                               children: [
                                 Text(
                                   'Create Account',
-                                  style: GoogleFonts.newsreader(
-                                    fontSize: 20,
-                                    fontWeight: FontWeight.w600,
-                                  ),
+                                  style: VoltAtelierTextStyles.buttonSecondary,
                                 ),
                                 const SizedBox(width: 8),
                                 const Icon(Icons.east, size: 20),
@@ -258,18 +234,11 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
                         child: Text.rich(
                           TextSpan(
                             text: 'Already have an account? ',
-                            style: GoogleFonts.manrope(
-                              fontSize: 12,
-                              color: VoltAtelierColors.onSurfaceVariant,
-                            ),
+                            style: VoltAtelierTextStyles.bodySmall,
                             children: [
                               TextSpan(
                                 text: 'Login',
-                                style: GoogleFonts.manrope(
-                                  fontSize: 12,
-                                  fontWeight: FontWeight.bold,
-                                  color: VoltAtelierColors.primaryContainer,
-                                ),
+                                style: VoltAtelierTextStyles.bodySmallPrimary,
                               ),
                             ],
                           ),
@@ -284,11 +253,7 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
                           padding: const EdgeInsets.symmetric(horizontal: 16),
                           child: Text(
                             'OR CONNECT WITH',
-                            style: GoogleFonts.manrope(
-                              fontSize: 10,
-                              letterSpacing: 2.0,
-                              color: VoltAtelierColors.onSurfaceVariant,
-                            ),
+                            style: VoltAtelierTextStyles.caption,
                           ),
                         ),
                         const Expanded(child: Divider(color: VoltAtelierColors.surfaceContainerHigh)),
@@ -306,21 +271,16 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
                     Text.rich(
                       TextSpan(
                         text: 'By creating an account, you agree to Volt Atelier\'s ',
-                        style: GoogleFonts.manrope(
-                          fontSize: 10,
-                          color: VoltAtelierColors.onSurfaceVariant,
-                          height: 1.5,
-                          letterSpacing: 0.5,
-                        ),
+                        style: VoltAtelierTextStyles.legal,
                         children: [
                           TextSpan(
                             text: 'Terms of Service',
-                            style: TextStyle(color: VoltAtelierColors.onSurface),
+                            style: VoltAtelierTextStyles.legalLink,
                           ),
                           const TextSpan(text: ' and '),
                           TextSpan(
                             text: 'Privacy Policy',
-                            style: TextStyle(color: VoltAtelierColors.onSurface),
+                            style: VoltAtelierTextStyles.legalLink,
                           ),
                           const TextSpan(text: '.'),
                         ],
@@ -342,12 +302,7 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
       padding: const EdgeInsets.only(left: 16.0),
       child: Text(
         text.toUpperCase(),
-        style: GoogleFonts.manrope(
-          fontSize: 10,
-          fontWeight: FontWeight.bold,
-          letterSpacing: 2.0,
-          color: VoltAtelierColors.onSurfaceVariant,
-        ),
+        style: VoltAtelierTextStyles.label,
       ),
     );
   }
@@ -363,11 +318,11 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
       child: TextField(
         controller: controller,
         obscureText: isPassword && _obscurePassword,
-        style: TextStyle(color: VoltAtelierColors.onSurface, fontFamily: GoogleFonts.manrope().fontFamily),
+        style: VoltAtelierTextStyles.input,
         decoration: InputDecoration(
           hintText: hint,
           fillColor: Colors.transparent,
-          hintStyle: TextStyle(color: VoltAtelierColors.onSurfaceVariant, fontFamily: GoogleFonts.manrope().fontFamily),
+          hintStyle: VoltAtelierTextStyles.inputHint,
           contentPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
           border: OutlineInputBorder(
             borderRadius: BorderRadius.circular(12),
