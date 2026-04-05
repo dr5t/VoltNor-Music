@@ -4,8 +4,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lucide_icons/lucide_icons.dart';
 import '../providers/providers.dart';
 import '../services/audio_service.dart';
+import '../services/local_audio_service.dart';
 import '../theme/app_theme.dart';
 import '../widgets/add_to_playlist_sheet.dart';
+import '../widgets/permission_dialog.dart';
+import '../models/song.dart';
 
 class HomeScreen extends ConsumerWidget {
   const HomeScreen({super.key});
@@ -14,8 +17,20 @@ class HomeScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final songsAsyncValue = ref.watch(songsProvider);
     final audioService = ref.watch(audioServiceProvider);
+    final localSongsAsync = ref.watch(localSongsProvider);
+    final permissionAsync = ref.watch(permissionStateProvider);
+    final localAudioService = ref.watch(localAudioServiceProvider);
     final theme = Theme.of(context);
     final textTheme = theme.textTheme;
+
+    // Helper to show permission dialog
+    void requestLocalAccess() async {
+      final granted = await localAudioService.checkAndRequestPermissions();
+      if (granted) {
+        ref.invalidate(permissionStateProvider);
+        ref.invalidate(localSongsProvider);
+      }
+    }
 
     return Scaffold(
       backgroundColor: theme.colorScheme.surface,
@@ -263,6 +278,179 @@ class HomeScreen extends ConsumerWidget {
             error: (e, st) => SliverToBoxAdapter(
               child: Center(child: Text('Error: $e')),
             ),
+          ),
+
+          // LOCAL VAULT SECTION
+          SliverPadding(
+            padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 24.0),
+            sliver: SliverToBoxAdapter(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const SizedBox(height: 24),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            'LOCAL VAULT',
+                            style: textTheme.labelSmall?.copyWith(
+                              letterSpacing: 2,
+                              color: VoltAtelierColors.primaryVariant,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                          const SizedBox(height: 4),
+                          Text(
+                            'Your Device Library',
+                            style: textTheme.headlineMedium,
+                          ),
+                        ],
+                      ),
+                      permissionAsync.when(
+                        data: (granted) => granted 
+                          ? IconButton(
+                              icon: const Icon(LucideIcons.refreshCw, size: 18),
+                              onPressed: () => ref.invalidate(localSongsProvider),
+                            )
+                          : const SizedBox.shrink(),
+                        loading: () => const SizedBox.shrink(),
+                        error: (_, __) => const SizedBox.shrink(),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 24),
+                ],
+              ),
+            ),
+          ),
+
+          permissionAsync.when(
+            data: (granted) {
+              if (!granted) {
+                return SliverToBoxAdapter(
+                  child: Container(
+                    margin: const EdgeInsets.symmetric(horizontal: 24),
+                    padding: const EdgeInsets.all(32),
+                    decoration: BoxDecoration(
+                      color: VoltAtelierColors.surfaceContainerHigh.withOpacity(0.3),
+                      borderRadius: BorderRadius.circular(24),
+                      border: Border.all(color: VoltAtelierColors.primaryVariant.withOpacity(0.1)),
+                    ),
+                    child: Column(
+                      children: [
+                        const Icon(LucideIcons.lock, size: 32, color: VoltAtelierColors.onSurfaceVariant),
+                        const SizedBox(height: 16),
+                        Text(
+                          'Access Restricted',
+                          style: VoltAtelierTextStyles.titleLarge,
+                        ),
+                        const SizedBox(height: 8),
+                        Text(
+                          'Allow access to your local storage to play your own .mp3 and .wav files.',
+                          textAlign: TextAlign.center,
+                          style: textTheme.bodyMedium?.copyWith(color: VoltAtelierColors.onSurfaceVariant),
+                        ),
+                        const SizedBox(height: 24),
+                        ElevatedButton(
+                          onPressed: () {
+                            showDialog(
+                              context: context,
+                              barrierDismissible: false,
+                              builder: (context) => PermissionDialog(
+                                onAllow: () {
+                                  Navigator.pop(context);
+                                  requestLocalAccess();
+                                },
+                                onDeny: () => Navigator.pop(context),
+                              ),
+                            );
+                          },
+                          child: const Text('Grant Access'),
+                        ),
+                      ],
+                    ),
+                  ),
+                );
+              }
+
+              return localSongsAsync.when(
+                data: (localSongs) {
+                  if (localSongs.isEmpty) {
+                    return SliverToBoxAdapter(
+                      child: Padding(
+                        padding: const EdgeInsets.all(40.0),
+                        child: Center(
+                          child: Text(
+                            'No .mp3 or .wav files found on device.',
+                            style: textTheme.bodyLarge?.copyWith(color: VoltAtelierColors.onSurfaceVariant),
+                          ),
+                        ),
+                      ),
+                    );
+                  }
+                  
+                  // Wrap local SongModel into our Song class
+                  final wrappedSongs = localSongs.map((s) => Song.fromSongModel(s)).toList();
+
+                  return SliverList(
+                    delegate: SliverChildBuilderDelegate(
+                      (context, index) {
+                        final song = wrappedSongs[index];
+                        return Container(
+                          margin: const EdgeInsets.symmetric(horizontal: 24, vertical: 8),
+                          decoration: BoxDecoration(
+                            color: theme.colorScheme.surfaceContainer.withOpacity(0.3),
+                            borderRadius: BorderRadius.circular(12),
+                            border: Border.all(color: theme.colorScheme.outlineVariant.withOpacity(0.1)),
+                          ),
+                          child: ListTile(
+                            contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                            leading: Container(
+                              width: 48,
+                              height: 48,
+                              decoration: BoxDecoration(
+                                color: VoltAtelierColors.primaryContainer.withOpacity(0.1),
+                                borderRadius: BorderRadius.circular(8),
+                              ),
+                              child: const Icon(LucideIcons.music, color: VoltAtelierColors.primaryContainer),
+                            ),
+                            title: Text(
+                              song.title,
+                              style: textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                            subtitle: Text(
+                              song.artist,
+                              style: textTheme.bodySmall?.copyWith(fontStyle: FontStyle.italic),
+                            ),
+                            trailing: IconButton(
+                              icon: const Icon(LucideIcons.playCircle, color: VoltAtelierColors.primaryContainer),
+                              onPressed: () => audioService.playQueue(wrappedSongs, initialIndex: index),
+                            ),
+                          ),
+                        );
+                      },
+                      childCount: wrappedSongs.length,
+                    ),
+                  );
+                },
+                loading: () => const SliverToBoxAdapter(
+                  child: Center(child: Padding(
+                    padding: EdgeInsets.all(32.0),
+                    child: CircularProgressIndicator(),
+                  )),
+                ),
+                error: (e, _) => SliverToBoxAdapter(
+                  child: Center(child: Text('Error loading local music: $e')),
+                ),
+              );
+            },
+            loading: () => const SliverToBoxAdapter(child: SizedBox.shrink()),
+            error: (e, _) => SliverToBoxAdapter(child: Center(child: Text('Permission Error: $e'))),
           ),
           
           SliverPadding(

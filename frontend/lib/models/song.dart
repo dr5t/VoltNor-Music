@@ -6,6 +6,7 @@ class Song {
   final int? duration;
   final String fileUrl;
   final String? coverImage;
+  final bool isLocal;
 
   Song({
     required this.id,
@@ -15,6 +16,7 @@ class Song {
     this.duration,
     required this.fileUrl,
     this.coverImage,
+    this.isLocal = false,
   });
 
   factory Song.fromJson(Map<String, dynamic> json) {
@@ -26,6 +28,18 @@ class Song {
       duration: json['duration'],
       fileUrl: json['file_url'] ?? '',
       coverImage: json['cover_image'],
+    );
+  factory Song.fromSongModel(dynamic songModel) {
+    // songModel is expected to be on_audio_query's SongModel
+    return Song(
+      id: songModel.id.toString(),
+      title: songModel.title,
+      artist: songModel.artist ?? 'Unknown Artist',
+      album: songModel.album,
+      duration: songModel.duration,
+      fileUrl: songModel.data, // This is the file path on device
+      isLocal: true,
+      coverImage: null, // We'll handle artwork separately if needed
     );
   }
 }

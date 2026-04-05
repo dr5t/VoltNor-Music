@@ -24,12 +24,15 @@ class AudioService {
     currentQueue = songs;
     currentSong = songs[initialIndex];
     
-    // Create an AudioSource from the URL. Note we use AudioSource.uri
+    // Create an AudioSource from the URL.
     final playlist = ConcatenatingAudioSource(
-      children: songs.map((s) => AudioSource.uri(
-        Uri.parse(s.fileUrl),
-        tag: s,
-      )).toList(),
+      children: songs.map((s) {
+        final uri = s.isLocal ? Uri.file(s.fileUrl) : Uri.parse(s.fileUrl);
+        return AudioSource.uri(
+          uri,
+          tag: s,
+        );
+      }).toList(),
     );
 
     await _player.setAudioSource(playlist, initialIndex: initialIndex, initialPosition: Duration.zero);
