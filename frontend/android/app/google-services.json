@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "603940790514",
+    "project_id": "volt-music-qr-212af4f0",
+    "storage_bucket": "volt-music-qr-212af4f0.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:603940790514:android:b76bec5294677c54dbb06b",
+        "android_client_info": {
+          "package_name": "com.example.frontend"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBPG9WkuSD6jm4gsPL9RVb2P-3T9lmoRbI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
