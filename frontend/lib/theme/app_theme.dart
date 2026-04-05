@@ -21,6 +21,41 @@ class VoltAtelierColors {
   static const Color onSurfaceVariant = Color(0xFFA1A1AA); // zinc-400
 }
 
+class VoltAtelierTextStyles {
+  // Brand / Display
+  static TextStyle get brandTitle => GoogleFonts.newsreader(fontSize: 32, fontStyle: FontStyle.italic, color: VoltAtelierColors.onSurface);
+  static TextStyle get brandTitleLarge => GoogleFonts.newsreader(fontSize: 48, color: VoltAtelierColors.onSurface, height: 1.1);
+  static TextStyle get brandTitleLight => GoogleFonts.newsreader(fontSize: 48, fontWeight: FontWeight.w200, color: VoltAtelierColors.onSurface, height: 1.1, letterSpacing: -1);
+  static TextStyle get brandTitleMedium => GoogleFonts.newsreader(fontSize: 24, fontStyle: FontStyle.italic, color: VoltAtelierColors.onSurface);
+  static TextStyle get collectiveItalic => GoogleFonts.newsreader(fontStyle: FontStyle.italic);
+  
+  // Body
+  static TextStyle get body => GoogleFonts.manrope(fontSize: 14, color: VoltAtelierColors.onSurfaceVariant);
+  static TextStyle get bodyLarge => GoogleFonts.manrope(fontSize: 16, color: VoltAtelierColors.onSurfaceVariant);
+  static TextStyle get bodySmall => GoogleFonts.manrope(fontSize: 12, color: VoltAtelierColors.onSurfaceVariant);
+  static TextStyle get bodySmallLinked => GoogleFonts.manrope(fontSize: 12, fontWeight: FontWeight.bold, color: VoltAtelierColors.onSurface, decoration: TextDecoration.underline, decorationColor: VoltAtelierColors.primaryContainer.withOpacity(0.5));
+  static TextStyle get bodySmallPrimary => GoogleFonts.manrope(fontSize: 12, fontWeight: FontWeight.bold, color: VoltAtelierColors.primaryContainer);
+  static TextStyle get socialButton => GoogleFonts.manrope(fontSize: 12, color: VoltAtelierColors.onSurface);
+  
+  // Labels
+  static TextStyle get label => GoogleFonts.manrope(fontSize: 10, fontWeight: FontWeight.bold, letterSpacing: 2.0, color: VoltAtelierColors.onSurfaceVariant);
+  static TextStyle get labelPrimary => GoogleFonts.manrope(fontSize: 10, fontWeight: FontWeight.bold, letterSpacing: 2.0, color: VoltAtelierColors.primaryContainer);
+  static TextStyle get labelWide => GoogleFonts.manrope(fontSize: 10, fontWeight: FontWeight.bold, letterSpacing: 3.0, color: VoltAtelierColors.primaryContainer);
+  static TextStyle get caption => GoogleFonts.manrope(fontSize: 10, letterSpacing: 2.0, color: VoltAtelierColors.onSurfaceVariant);
+  static TextStyle get legal => GoogleFonts.manrope(fontSize: 10, color: VoltAtelierColors.onSurfaceVariant, height: 1.5, letterSpacing: 0.5);
+  static TextStyle get legalLink => TextStyle(color: VoltAtelierColors.onSurface);
+  
+  // Buttons
+  static TextStyle get buttonPrimary => GoogleFonts.newsreader(fontSize: 20, fontStyle: FontStyle.italic, fontWeight: FontWeight.w600, color: VoltAtelierColors.onPrimaryContainer);
+  static TextStyle get buttonSecondary => GoogleFonts.newsreader(fontSize: 20, fontWeight: FontWeight.w600);
+  
+  // Extra
+  static String? get inputFontFamily => GoogleFonts.manrope().fontFamily;
+  static TextStyle get input => TextStyle(color: VoltAtelierColors.onSurface, fontFamily: inputFontFamily);
+  static TextStyle get inputHint => TextStyle(color: VoltAtelierColors.onSurfaceVariant, fontFamily: inputFontFamily);
+  static TextStyle get bottomNav => GoogleFonts.inter(fontSize: 10, fontWeight: FontWeight.w600, letterSpacing: 1.2);
+}
+
 class AppTheme {
   static ThemeData get darkTheme {
     final base = ThemeData.dark();
