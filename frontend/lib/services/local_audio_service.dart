@@ -51,17 +51,17 @@ class LocalAudioService {
     }).toList();
   }
 
-  Future<bool> hasPermissions() async {
+  Future<bool> isPermanentlyDenied() async {
     if (Platform.isIOS) {
-      return await Permission.mediaLibrary.isGranted;
+      return await Permission.mediaLibrary.isPermanentlyDenied;
     }
     
     if (Platform.isAndroid) {
       final deviceInfo = await DeviceInfoPlugin().androidInfo;
       if (deviceInfo.version.sdkInt >= 33) {
-        return await Permission.audio.isGranted;
+        return await Permission.audio.isPermanentlyDenied;
       } else {
-        return await Permission.storage.isGranted;
+        return await Permission.storage.isPermanentlyDenied;
       }
     }
     
