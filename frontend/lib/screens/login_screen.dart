@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'dart:ui';
 import '../providers/providers.dart';
 import '../theme/app_theme.dart';
@@ -76,28 +75,17 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                   const SizedBox(height: 48),
                   Text(
                     'Volt Atelier',
-                    style: GoogleFonts.newsreader(
-                      fontSize: 32,
-                      fontStyle: FontStyle.italic,
-                      color: VoltAtelierColors.onSurface,
-                    ),
+                    style: VoltAtelierTextStyles.brandTitle,
                   ),
                   const SizedBox(height: 64),
                   Text(
                     'Welcome Back',
-                    style: GoogleFonts.newsreader(
-                      fontSize: 48,
-                      color: VoltAtelierColors.onSurface,
-                      height: 1.1,
-                    ),
+                    style: VoltAtelierTextStyles.brandTitleLarge,
                   ),
                   const SizedBox(height: 8),
                   Text(
                     'Enter your credentials to access your library.',
-                    style: GoogleFonts.manrope(
-                      fontSize: 14,
-                      color: VoltAtelierColors.onSurfaceVariant,
-                    ),
+                    style: VoltAtelierTextStyles.body,
                   ),
                   const SizedBox(height: 48),
                   _buildLabel('Email Address'),
@@ -121,12 +109,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                         ),
                         child: Text(
                           'FORGOT?',
-                          style: GoogleFonts.manrope(
-                            fontSize: 10,
-                            fontWeight: FontWeight.bold,
-                            letterSpacing: 2.0,
-                            color: VoltAtelierColors.primaryContainer,
-                          ),
+                          style: VoltAtelierTextStyles.labelPrimary,
                         ),
                       ),
                     ],
@@ -164,12 +147,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                             children: [
                               Text(
                                 'Login',
-                                style: GoogleFonts.newsreader(
-                                  fontSize: 20,
-                                  fontStyle: FontStyle.italic,
-                                  fontWeight: FontWeight.w600,
-                                  color: VoltAtelierColors.onPrimaryContainer,
-                                ),
+                                style: VoltAtelierTextStyles.buttonPrimary,
                               ),
                               const SizedBox(width: 8),
                               const Icon(Icons.arrow_forward, size: 20, color: VoltAtelierColors.onPrimaryContainer,),
@@ -184,11 +162,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                         padding: const EdgeInsets.symmetric(horizontal: 16),
                         child: Text(
                           'OR CONTINUE WITH',
-                          style: GoogleFonts.manrope(
-                            fontSize: 10,
-                            letterSpacing: 2.0,
-                            color: VoltAtelierColors.onSurfaceVariant,
-                          ),
+                          style: VoltAtelierTextStyles.caption,
                         ),
                       ),
                       const Expanded(child: Divider(color: VoltAtelierColors.surfaceContainerHigh)),
@@ -213,20 +187,11 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                       child: Text.rich(
                         TextSpan(
                           text: 'New to the atelier? ',
-                          style: GoogleFonts.manrope(
-                            fontSize: 12,
-                            color: VoltAtelierColors.onSurfaceVariant,
-                          ),
+                          style: VoltAtelierTextStyles.bodySmall,
                           children: [
                             TextSpan(
                               text: 'Join the collective',
-                              style: GoogleFonts.manrope(
-                                fontSize: 12,
-                                fontWeight: FontWeight.bold,
-                                color: VoltAtelierColors.onSurface,
-                                decoration: TextDecoration.underline,
-                                decorationColor: VoltAtelierColors.primaryContainer.withOpacity(0.5),
-                              ),
+                              style: VoltAtelierTextStyles.bodySmallLinked,
                             ),
                           ],
                         ),
@@ -248,12 +213,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
       padding: const EdgeInsets.only(left: 4.0),
       child: Text(
         text.toUpperCase(),
-        style: GoogleFonts.manrope(
-          fontSize: 10,
-          fontWeight: FontWeight.bold,
-          letterSpacing: 2.0,
-          color: VoltAtelierColors.onSurfaceVariant,
-        ),
+        style: VoltAtelierTextStyles.label,
       ),
     );
   }
@@ -270,11 +230,11 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
       child: TextField(
         controller: controller,
         obscureText: isPassword,
-        style: TextStyle(color: VoltAtelierColors.onSurface, fontFamily: GoogleFonts.manrope().fontFamily),
+        style: VoltAtelierTextStyles.input,
         decoration: InputDecoration(
           hintText: hint,
           fillColor: Colors.transparent, // Disable theme's fill, we're using GlassContainer
-          hintStyle: TextStyle(color: VoltAtelierColors.onSurfaceVariant, fontFamily: GoogleFonts.manrope().fontFamily),
+          hintStyle: VoltAtelierTextStyles.inputHint,
           suffixIcon: Icon(icon, color: VoltAtelierColors.onSurfaceVariant),
           contentPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
           border: OutlineInputBorder(
@@ -306,10 +266,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
           const SizedBox(width: 8),
           Text(
             label,
-            style: GoogleFonts.manrope(
-              fontSize: 12,
-              color: VoltAtelierColors.onSurface,
-            ),
+            style: VoltAtelierTextStyles.socialButton,
           ),
         ],
       ),
