@@ -314,7 +314,7 @@ class HomeScreen extends ConsumerWidget {
                       context,
                       'Acoustic',
                       VoltAtelierColors.surfaceContainerHigh,
-                      LucideIcons.guitar,
+                      LucideIcons.music,
                       accentColor: theme.colorScheme.primaryContainer,
                     ),
                   ],
