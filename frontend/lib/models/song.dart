@@ -27,8 +27,9 @@ class Song {
       album: json['album'],
       duration: json['duration'],
       fileUrl: json['file_url'] ?? '',
-      coverImage: json['cover_image'],
     );
+  }
+
   factory Song.fromSongModel(dynamic songModel) {
     // songModel is expected to be on_audio_query's SongModel
     return Song(
