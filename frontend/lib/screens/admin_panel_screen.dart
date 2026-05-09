@@ -70,6 +70,26 @@ class _AdminPanelScreenState extends ConsumerState<AdminPanelScreen>
     }
   }
 
+  Future<void> _promoteUser() async {
+    final email = _promoteEmailController.text.trim();
+    if (email.isEmpty) {
+      _showStatus('❌ Please enter an email.', isError: true);
+      return;
+    }
+
+    setState(() => _isAdding = true);
+    try {
+      final api = ref.read(apiServiceProvider);
+      await api.promoteUser(email);
+      _showStatus('✅ User "$email" promoted to admin.');
+      _promoteEmailController.clear();
+    } catch (e) {
+      _showStatus('❌ Promotion failed: $e', isError: true);
+    } finally {
+      if (mounted) setState(() => _isAdding = false);
+    }
+  }
+
   Future<void> _addSingle() async {
     final title = _titleController.text.trim();
     final artist = _artistController.text.trim();
