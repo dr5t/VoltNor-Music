@@ -30,6 +30,7 @@ class _AdminPanelScreenState extends ConsumerState<AdminPanelScreen>
 
   // Bulk import controller
   final _bulkController = TextEditingController();
+  final _promoteEmailController = TextEditingController();
 
   List<Map<String, dynamic>> _pendingImports = [];
   bool _isAdding = false;
@@ -40,7 +41,7 @@ class _AdminPanelScreenState extends ConsumerState<AdminPanelScreen>
   @override
   void initState() {
     super.initState();
-    _tabController = TabController(length: 2, vsync: this);
+    _tabController = TabController(length: 3, vsync: this);
     _loadStats();
   }
 
@@ -55,6 +56,7 @@ class _AdminPanelScreenState extends ConsumerState<AdminPanelScreen>
     _genreController.dispose();
     _durationController.dispose();
     _bulkController.dispose();
+    _promoteEmailController.dispose();
     super.dispose();
   }
 
@@ -241,6 +243,7 @@ class _AdminPanelScreenState extends ConsumerState<AdminPanelScreen>
                     tabs: const [
                       Tab(text: 'Single Track'),
                       Tab(text: 'Studio Import'),
+                      Tab(text: 'User Access'),
                     ],
                   ),
                 ),
@@ -252,6 +255,7 @@ class _AdminPanelScreenState extends ConsumerState<AdminPanelScreen>
                     children: [
                       _buildSingleTab(),
                       _buildBulkTab(),
+                      _buildUserTab(),
                     ],
                   ),
                 ),

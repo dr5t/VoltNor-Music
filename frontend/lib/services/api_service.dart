@@ -106,6 +106,11 @@ class ApiService {
     await _storage.delete(key: 'user');
   }
 
+  Future<Map<String, dynamic>> promoteUser(String email) async {
+    final response = await _dio.post('/auth/promote-test-user', data: {'email': email});
+    return response.data;
+  }
+
   // Songs Methods
   Future<List<Song>> fetchSongs() async {
     final response = await _dio.get('/songs');
