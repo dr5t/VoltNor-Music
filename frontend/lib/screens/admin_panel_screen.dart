@@ -810,52 +810,84 @@ class _AdminPanelScreenState extends ConsumerState<AdminPanelScreen>
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('Studio Import', style: VoltAtelierTextStyles.titleLarge),
-          const SizedBox(height: 4),
-          Text('Paste multiple audio links to auto-import.', style: VoltAtelierTextStyles.bodySmall),
-          const SizedBox(height: 24),
+          Row(
+            children: [
+              Container(
+                padding: const EdgeInsets.all(12),
+                decoration: BoxDecoration(
+                  color: VoltAtelierColors.primary.withOpacity(0.1),
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: const Icon(LucideIcons.hardDriveDownload, color: VoltAtelierColors.primary, size: 24),
+              ),
+              const SizedBox(width: 16),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text('Studio Import', style: VoltAtelierTextStyles.titleLarge),
+                    Text('Mass-ingest audio tracks via direct links.', style: VoltAtelierTextStyles.bodySmall),
+                  ],
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 32),
           GlassContainer(
-            padding: const EdgeInsets.all(20),
+            padding: const EdgeInsets.all(24),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Row(
                   children: [
-                    const Icon(LucideIcons.info, size: 16, color: VoltAtelierColors.primary),
-                    const SizedBox(width: 8),
-                    Expanded(
-                      child: Text(
-                        'Each line should be a direct link to an MP3 or audio file.',
-                        style: VoltAtelierTextStyles.bodySmall.copyWith(color: VoltAtelierColors.primary),
-                      ),
-                    ),
+                    const Icon(LucideIcons.listPlus, size: 18, color: VoltAtelierColors.primary),
+                    const SizedBox(width: 12),
+                    Text('Paste Media Links', style: VoltAtelierTextStyles.bodyMediumBold),
                   ],
                 ),
-                const SizedBox(height: 20),
+                const SizedBox(height: 16),
                 TextField(
                   controller: _bulkController,
-                  maxLines: 12,
-                  style: VoltAtelierTextStyles.input.copyWith(fontSize: 13),
+                  maxLines: 10,
+                  style: VoltAtelierTextStyles.input.copyWith(fontSize: 13, fontFamily: 'monospace'),
                   decoration: InputDecoration(
-                    hintText: 'https://example.com/song1.mp3\nhttps://example.com/song2.mp3',
-                    hintStyle: VoltAtelierTextStyles.inputHint,
+                    hintText: 'https://cdn.example.com/audio/chill_vibes.mp3\nhttps://storage.googleapis.com/music-vault/track2.m4a',
+                    hintStyle: VoltAtelierTextStyles.inputHint.copyWith(color: VoltAtelierColors.onSurfaceVariant.withOpacity(0.3)),
                     filled: true,
-                    fillColor: VoltAtelierColors.background.withOpacity(0.3),
+                    fillColor: VoltAtelierColors.background.withOpacity(0.5),
+                    contentPadding: const EdgeInsets.all(16),
                     border: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(16),
                       borderSide: const BorderSide(color: VoltAtelierColors.outlineVariant),
                     ),
-                  ),
+                    focusedBorder: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(16),
+                      borderSide: const BorderSide(color: VoltAtelierColors.primary, width: 1.5),
+                    ),
+                  ],
                 ),
-                const SizedBox(height: 20),
+                const SizedBox(height: 24),
                 SizedBox(
                   width: double.infinity,
-                  height: 56,
+                  height: 60,
                   child: ElevatedButton(
                     onPressed: _isBulkImporting ? null : _processLinkImport,
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: VoltAtelierColors.primary,
+                      foregroundColor: Colors.black,
+                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+                      elevation: 0,
+                    ),
                     child: _isBulkImporting
                         ? const SizedBox(width: 24, height: 24, child: CircularProgressIndicator(strokeWidth: 2.5, color: Colors.black))
-                        : const Text('Scan Links'),
+                        : Row(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              const Icon(LucideIcons.sparkles, size: 18),
+                              const SizedBox(width: 12),
+                              Text('Scan & Extract Metadata', style: VoltAtelierTextStyles.buttonPrimary),
+                            ],
+                          ),
                   ),
                 ),
               ],
@@ -872,21 +904,25 @@ class _AdminPanelScreenState extends ConsumerState<AdminPanelScreen>
     return Column(
       children: [
         Padding(
-          padding: const EdgeInsets.all(24.0),
+          padding: const EdgeInsets.fromLTRB(24, 24, 24, 16),
           child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text('Import Preview', style: VoltAtelierTextStyles.titleLarge),
-                  Text('${_pendingImports.length} tracks detected', style: VoltAtelierTextStyles.bodySmall),
-                ],
-              ),
-              TextButton(
+              IconButton(
                 onPressed: () => setState(() => _pendingImports = []),
-                child: const Text('Cancel', style: TextStyle(color: Colors.redAccent)),
+                icon: const Icon(LucideIcons.arrowLeft),
+                color: VoltAtelierColors.onSurfaceVariant,
               ),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text('Import Preview', style: VoltAtelierTextStyles.titleLarge),
+                    Text('${_pendingImports.length} tracks detected and parsed', style: VoltAtelierTextStyles.bodySmall),
+                  ],
+                ),
+              ),
+              _buildBatchStatusChip(),
             ],
           ),
         ),
@@ -894,43 +930,51 @@ class _AdminPanelScreenState extends ConsumerState<AdminPanelScreen>
         // Bulk Edit Section
         Container(
           margin: const EdgeInsets.symmetric(horizontal: 24),
-          padding: const EdgeInsets.all(16),
+          padding: const EdgeInsets.all(20),
           decoration: BoxDecoration(
-            color: VoltAtelierColors.primary.withOpacity(0.05),
-            borderRadius: BorderRadius.circular(16),
-            border: Border.all(color: VoltAtelierColors.primary.withOpacity(0.1)),
+            color: VoltAtelierColors.primary.withOpacity(0.08),
+            borderRadius: BorderRadius.circular(20),
+            border: Border.all(color: VoltAtelierColors.primary.withOpacity(0.2)),
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text('Bulk Edit Attributes', style: VoltAtelierTextStyles.bodyMediumBold.copyWith(color: VoltAtelierColors.primary)),
-              const SizedBox(height: 12),
+              Row(
+                children: [
+                  const Icon(LucideIcons.edit3, size: 16, color: VoltAtelierColors.primary),
+                  const SizedBox(width: 8),
+                  Text('Batch Edit Fields', style: VoltAtelierTextStyles.bodyMediumBold.copyWith(color: VoltAtelierColors.primary)),
+                ],
+              ),
+              const SizedBox(height: 16),
               Row(
                 children: [
                   Expanded(child: _field(_bulkArtistController, 'Default Artist', LucideIcons.user, dense: true)),
-                  const SizedBox(width: 8),
+                  const SizedBox(width: 12),
                   Expanded(child: _field(_bulkGenreController, 'Default Genre', LucideIcons.tag, dense: true)),
                 ],
               ),
-              const SizedBox(height: 8),
+              const SizedBox(height: 4),
               Row(
                 children: [
                   Expanded(child: _field(_bulkCoverController, 'Default Cover URL', LucideIcons.image, dense: true)),
-                  const SizedBox(width: 8),
+                  const SizedBox(width: 12),
                   ElevatedButton(
                     onPressed: _applyBulkToAll,
                     style: ElevatedButton.styleFrom(
                       backgroundColor: VoltAtelierColors.primary,
                       foregroundColor: Colors.black,
-                      padding: const EdgeInsets.symmetric(horizontal: 16),
+                      padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
+                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                     ),
-                    child: const Text('Apply'),
+                    child: const Text('Apply All'),
                   ),
                 ],
               ),
             ],
           ),
         ),
+        const SizedBox(height: 24),
         const SizedBox(height: 16),
 
         Expanded(
@@ -1142,15 +1186,56 @@ class _AdminPanelScreenState extends ConsumerState<AdminPanelScreen>
 
   Future<bool> _checkLinkValidity(String url) async {
     try {
-      // Simulation of a check
-      await Future.delayed(const Duration(milliseconds: 300));
       final uri = Uri.parse(url);
-      return uri.path.toLowerCase().endsWith('.mp3') || 
-             uri.path.toLowerCase().endsWith('.m4a') ||
-             url.contains('googleusercontent');
+      if (!uri.hasScheme || !uri.hasAuthority) return false;
+      
+      final lowerPath = uri.path.toLowerCase();
+      final isAudioFile = lowerPath.endsWith('.mp3') || 
+                         lowerPath.endsWith('.m4a') || 
+                         lowerPath.endsWith('.wav') ||
+                         lowerPath.endsWith('.ogg');
+      
+      final isKnownSource = url.contains('googleusercontent.com') || 
+                           url.contains('firebasestorage.googleapis.com') ||
+                           url.contains('dropbox.com') ||
+                           url.contains('cloudinary.com');
+
+      // If it's a known source or has an audio extension, we consider it "likely valid"
+      // In a real app, we'd do a HEAD request here.
+      return isAudioFile || isKnownSource;
     } catch (_) {
       return false;
     }
+  }
+
+  Widget _buildBatchStatusChip() {
+    int valid = _pendingImports.where((s) => s['status'] == 'valid').length;
+    int invalid = _pendingImports.where((s) => s['status'] == 'invalid').length;
+    
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+      decoration: BoxDecoration(
+        color: VoltAtelierColors.surfaceContainer,
+        borderRadius: BorderRadius.circular(20),
+        border: Border.all(color: VoltAtelierColors.outlineVariant),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          if (valid > 0) ...[
+            const Icon(LucideIcons.checkCircle2, color: Colors.greenAccent, size: 14),
+            const SizedBox(width: 4),
+            Text('$valid', style: VoltAtelierTextStyles.bodySmall.copyWith(color: Colors.greenAccent, fontWeight: FontWeight.bold)),
+          ],
+          if (valid > 0 && invalid > 0) const SizedBox(width: 8),
+          if (invalid > 0) ...[
+            const Icon(LucideIcons.alertCircle, color: Colors.redAccent, size: 14),
+            const SizedBox(width: 4),
+            Text('$invalid', style: VoltAtelierTextStyles.bodySmall.copyWith(color: Colors.redAccent, fontWeight: FontWeight.bold)),
+          ],
+        ],
+      ),
+    );
   }
 
   void _applyBulkToAll() {
