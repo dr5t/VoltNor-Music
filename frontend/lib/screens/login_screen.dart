@@ -288,7 +288,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen>
                           ),
                         ),
                       ),
-                      const SizedBox(height: 32),Box(height: 32),
+                      const SizedBox(height: 32),
                     ],
                   ),
                 ),

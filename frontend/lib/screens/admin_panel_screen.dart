@@ -808,10 +808,3 @@ class _AdminPanelScreenState extends ConsumerState<AdminPanelScreen>
     );
   }
 }
-      ),
-      ),
-    );
-  }
-}
-
-}
