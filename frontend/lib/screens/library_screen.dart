@@ -606,3 +606,119 @@ class _DownloadedSongTile extends StatelessWidget {
     );
   }
 }
+
+class _RecentlyPlayedSection extends ConsumerWidget {
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final recentlyPlayed = ref.watch(recentlyPlayedProvider);
+    final audioService = ref.watch(audioServiceProvider);
+
+    return recentlyPlayed.when(
+      data: (songs) {
+        if (songs.isEmpty) return const SizedBox.shrink();
+        
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const Padding(
+              padding: EdgeInsets.symmetric(horizontal: 24.0),
+              child: Text(
+                'Recently Played',
+                style: TextStyle(
+                  fontFamily: 'Plus Jakarta Sans',
+                  fontWeight: FontWeight.w800,
+                  fontSize: 24,
+                ),
+              ),
+            ),
+            const SizedBox(height: 16),
+            SizedBox(
+              height: 180,
+              child: ListView.separated(
+                padding: const EdgeInsets.symmetric(horizontal: 24.0),
+                scrollDirection: Axis.horizontal,
+                itemCount: songs.length,
+                separatorBuilder: (context, index) => const SizedBox(width: 20),
+                itemBuilder: (context, index) {
+                  final song = songs[index];
+                  return _RecentlyPlayedCard(
+                    song: song,
+                    onTap: () => audioService.playQueue(songs, initialIndex: index),
+                  );
+                },
+              ),
+            ),
+          ],
+        );
+      },
+      loading: () => const SizedBox.shrink(),
+      error: (e, _) => const SizedBox.shrink(),
+    );
+  }
+}
+
+class _RecentlyPlayedCard extends StatelessWidget {
+  final Song song;
+  final VoidCallback onTap;
+
+  const _RecentlyPlayedCard({required this.song, required this.onTap});
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      onTap: onTap,
+      child: SizedBox(
+        width: 120,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            ClipRRect(
+              borderRadius: BorderRadius.circular(16),
+              child: song.coverImage != null && song.coverImage!.isNotEmpty
+                  ? Image.network(
+                      song.coverImage!,
+                      width: 120,
+                      height: 120,
+                      fit: BoxFit.cover,
+                      errorBuilder: (_, __, ___) => _placeholderArt(),
+                    )
+                  : _placeholderArt(),
+            ),
+            const SizedBox(height: 8),
+            Text(
+              song.title,
+              style: const TextStyle(
+                fontFamily: 'Plus Jakarta Sans',
+                fontWeight: FontWeight.bold,
+                fontSize: 14,
+              ),
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+            ),
+            Text(
+              song.artist,
+              style: const TextStyle(
+                color: Color(0xFFADAAAA),
+                fontSize: 12,
+              ),
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _placeholderArt() {
+    return Container(
+      width: 120,
+      height: 120,
+      decoration: BoxDecoration(
+        color: const Color(0xFF262626),
+        borderRadius: BorderRadius.circular(16),
+      ),
+      child: const Icon(LucideIcons.music, color: Colors.white24, size: 40),
+    );
+  }
+}
