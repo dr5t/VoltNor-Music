@@ -177,6 +177,11 @@ class ApiService {
     await _dio.delete('/songs/$id');
   }
 
+  Future<Song> updateSong(String id, Map<String, dynamic> data) async {
+    final response = await _dio.put('/songs/$id', data: data);
+    return Song.fromJson(response.data);
+  }
+
   Future<Map<String, dynamic>> fetchStats() async {
     final response = await _dio.get('/songs/stats');
     return response.data;
