@@ -207,7 +207,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen>
                               activeColor: VoltAtelierColors.primaryContainer,
                               checkColor: Colors.black,
                               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(4)),
-                              side: BorderSide(color: VoltAtelierColors.onSurfaceVariant.withValues(alpha: 0.5)),
+                              side: BorderSide(color: VoltAtelierColors.onSurfaceVariant.withOpacity(0.5)),
                             ),
                           ),
                           const SizedBox(width: 12),

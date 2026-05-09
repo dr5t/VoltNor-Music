@@ -50,7 +50,7 @@ class ProfileScreen extends ConsumerWidget {
                   trailing: Container(
                     padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                     decoration: BoxDecoration(
-                      color: Colors.greenAccent.withValues(alpha: 0.1),
+                      color: Colors.greenAccent.withOpacity(0.1),
                       borderRadius: BorderRadius.circular(4),
                     ),
                     child: const Text('ADMIN', style: TextStyle(color: Colors.greenAccent, fontSize: 10, fontWeight: FontWeight.bold)),
@@ -107,7 +107,7 @@ class ProfileScreen extends ConsumerWidget {
       decoration: BoxDecoration(
         gradient: LinearGradient(
           colors: [
-            VoltAtelierColors.primaryContainer.withValues(alpha: 0.8),
+            VoltAtelierColors.primaryContainer.withOpacity(0.8),
             VoltAtelierColors.primaryContainer,
           ],
           begin: Alignment.topLeft,
@@ -116,7 +116,7 @@ class ProfileScreen extends ConsumerWidget {
         borderRadius: BorderRadius.circular(24),
         boxShadow: [
           BoxShadow(
-            color: VoltAtelierColors.primaryContainer.withValues(alpha: 0.3),
+            color: VoltAtelierColors.primaryContainer.withOpacity(0.3),
             blurRadius: 20,
             offset: const Offset(0, 10),
           ),
@@ -162,7 +162,7 @@ class ProfileScreen extends ConsumerWidget {
             user?.email ?? 'shaurya@example.com',
             style: TextStyle(
               fontSize: 14,
-              color: Colors.white.withValues(alpha: 0.7),
+              color: Colors.white.withOpacity(0.7),
               fontFamily: 'Manrope',
             ),
           ),
@@ -170,7 +170,7 @@ class ProfileScreen extends ConsumerWidget {
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
             decoration: BoxDecoration(
-              color: Colors.white.withValues(alpha: 0.15),
+              color: Colors.white.withOpacity(0.15),
               borderRadius: BorderRadius.circular(20),
             ),
             child: Row(
@@ -213,7 +213,7 @@ class ProfileScreen extends ConsumerWidget {
                     leading: Container(
                       padding: const EdgeInsets.all(8),
                       decoration: BoxDecoration(
-                        color: VoltAtelierColors.primaryContainer.withValues(alpha: 0.1),
+                        color: VoltAtelierColors.primaryContainer.withOpacity(0.1),
                         borderRadius: BorderRadius.circular(10),
                       ),
                       child: Icon(item.icon, color: VoltAtelierColors.primaryContainer, size: 18),
@@ -225,7 +225,7 @@ class ProfileScreen extends ConsumerWidget {
                     trailing: item.trailing ?? const Icon(LucideIcons.chevronRight, color: Colors.white24, size: 18),
                     onTap: item.onTap,
                   ),
-                  if (!isLast) Divider(color: Colors.white.withValues(alpha: 0.05), height: 1, indent: 56),
+                  if (!isLast) Divider(color: Colors.white.withOpacity(0.05), height: 1, indent: 56),
                 ],
               );
             }).toList(),
