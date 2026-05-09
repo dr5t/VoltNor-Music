@@ -97,6 +97,35 @@ final downloadedSongsProvider = FutureProvider<List<Song>>((ref) async {
   return downloadService.getDownloadedSongs();
 });
 
+/// Provides the list of all cached (auto-cached) songs.
+final cachedSongsProvider = FutureProvider<List<Song>>((ref) async {
+  final cacheService = ref.watch(cacheServiceProvider);
+  final b = await cacheService.box;
+  // We don't watch the box here because it's a FutureProvider, 
+  // but we could use a StreamProvider to watch the box.
+  final songs = <Song>[];
+  for (var key in b.keys) {
+    final data = b.get(key);
+    if (data != null) {
+      final meta = CachedSongMeta.fromMap(Map<String, dynamic>.from(data));
+      if (!meta.isExplicitDownload) {
+        songs.add(Song(
+          id: meta.songId,
+          title: meta.title,
+          artist: meta.artist,
+          album: meta.album ?? '',
+          genre: '',
+          fileUrl: meta.originalUrl,
+          coverImage: meta.coverImage ?? '',
+          duration: 0,
+          isLocal: false,
+        ));
+      }
+    }
+  }
+  return songs;
+});
+
 /// Provides a stream of connectivity status.
 final connectivityProvider = StreamProvider<List<ConnectivityResult>>((ref) {
   return Connectivity().onConnectivityChanged;
@@ -106,7 +135,7 @@ final connectivityProvider = StreamProvider<List<ConnectivityResult>>((ref) {
 final isOfflineProvider = Provider<bool>((ref) {
   final connectivity = ref.watch(connectivityProvider);
   return connectivity.when(
-    data: (results) => results.every((r) => r == ConnectivityResult.none),
+    data: (results) => results.isEmpty || results.every((r) => r == ConnectivityResult.none),
     loading: () => false,
     error: (_, _) => false,
   );
@@ -125,7 +154,7 @@ final isSongCachedProvider = FutureProvider.family<bool, String>((ref, songId) a
   return path != null;
 });
 
-/// Check if a specific song is currently being cached in the background.
+/// Check if a specific song is currently being caching in the background.
 final isSongCachingProvider = StreamProvider.family<bool, String>((ref, songId) {
   final cacheService = ref.watch(cacheServiceProvider);
   return cacheService.cachingStream.map((set) => set.contains(songId));
