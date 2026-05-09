@@ -2,6 +2,8 @@ const express = require('express');
 const jwt = require('jsonwebtoken');
 const User = require('../models/User');
 const authMiddleware = require('../middleware/authMiddleware');
+const adminMiddleware = require('../middleware/adminMiddleware');
+
 
 const router = express.Router();
 
@@ -72,9 +74,8 @@ router.get('/me', authMiddleware, async (req, res) => {
   }
 });
 
-// DEV-ONLY: Promote a user to admin for testing
-router.post('/promote-test-user', async (req, res) => {
-  // In a real app, this should be heavily restricted or removed in production
+// Promote a user to admin
+router.post('/promote', authMiddleware, adminMiddleware, async (req, res) => {
   try {
     const { email } = req.body;
     if (!email) return res.status(400).json({ message: 'Email is required' });

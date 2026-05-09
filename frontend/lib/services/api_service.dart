@@ -107,7 +107,7 @@ class ApiService {
   }
 
   Future<Map<String, dynamic>> promoteUser(String email) async {
-    final response = await dio.post('/auth/promote-test-user', data: {'email': email});
+    final response = await dio.post('/auth/promote', data: {'email': email});
     return response.data;
   }
 
