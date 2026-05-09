@@ -512,13 +512,21 @@ class _SignupScreenState extends ConsumerState<SignupScreen>
     );
   }
 
-  Widget _buildSocialButton(IconData icon) {
+  Widget _buildSocialButton(String label, IconData icon) {
     return GlassContainer(
       opacity: 0.05,
       padding: const EdgeInsets.symmetric(vertical: 12),
       borderRadius: BorderRadius.circular(12),
-      child: Center(
-        child: Icon(icon, color: VoltAtelierColors.onSurface, size: 24),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Icon(icon, color: VoltAtelierColors.onSurface, size: 20),
+          const SizedBox(width: 8),
+          Text(
+            label,
+            style: VoltAtelierTextStyles.socialButton,
+          ),
+        ],
       ),
     );
   }

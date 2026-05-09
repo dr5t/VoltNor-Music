@@ -116,19 +116,27 @@ class _LoginScreenState extends ConsumerState<LoginScreen>
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
                       const SizedBox(height: 48),
-                      Text(
-                        'Volt Atelier',
-                        style: VoltAtelierTextStyles.brandTitle,
+                      Row(
+                        children: [
+                          Container(
+                            padding: const EdgeInsets.all(8),
+                            decoration: BoxDecoration(
+                              color: VoltAtelierColors.primaryContainer,
+                              borderRadius: BorderRadius.circular(12),
+                            ),
+                            child: const Icon(Icons.bolt, color: Colors.black, size: 32),
+                          ),
+                          const SizedBox(width: 16),
+                          Text(
+                            'Volt Atelier',
+                            style: VoltAtelierTextStyles.brandTitle,
+                          ),
+                        ],
                       ),
                       const SizedBox(height: 64),
                       Text(
-                        'Welcome Back',
+                        'Log in to your\ncreative space',
                         style: VoltAtelierTextStyles.brandTitleLarge,
-                      ),
-                      const SizedBox(height: 8),
-                      Text(
-                        'Enter your credentials to access your library.',
-                        style: VoltAtelierTextStyles.body,
                       ),
                       const SizedBox(height: 48),
 
@@ -161,7 +169,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen>
                         const SizedBox(height: 20),
                       ],
 
-                      _buildLabel('Email Address'),
+                      _buildLabel('Email or Username'),
                       const SizedBox(height: 8),
                       _buildTextField(
                         controller: _emailController,
@@ -174,24 +182,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen>
                         },
                       ),
                       const SizedBox(height: 24),
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          _buildLabel('Password'),
-                          TextButton(
-                            onPressed: () {},
-                            style: TextButton.styleFrom(
-                              padding: EdgeInsets.zero,
-                              minimumSize: Size.zero,
-                              tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                            ),
-                            child: Text(
-                              'FORGOT?',
-                              style: VoltAtelierTextStyles.labelPrimary,
-                            ),
-                          ),
-                        ],
-                      ),
+                      _buildLabel('Password'),
                       const SizedBox(height: 8),
                       _buildTextField(
                         controller: _passwordController,
@@ -204,37 +195,61 @@ class _LoginScreenState extends ConsumerState<LoginScreen>
                           return null;
                         },
                       ),
-                      const SizedBox(height: 48),
+                      const SizedBox(height: 16),
+                      Row(
+                        children: [
+                          SizedBox(
+                            height: 24,
+                            width: 24,
+                            child: Checkbox(
+                              value: true,
+                              onChanged: (v) {},
+                              activeColor: VoltAtelierColors.primaryContainer,
+                              checkColor: Colors.black,
+                              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(4)),
+                              side: BorderSide(color: VoltAtelierColors.onSurfaceVariant.withValues(alpha: 0.5)),
+                            ),
+                          ),
+                          const SizedBox(width: 12),
+                          Text('Remember me', style: VoltAtelierTextStyles.bodySmall),
+                          const Spacer(),
+                          TextButton(
+                            onPressed: () {},
+                            style: TextButton.styleFrom(
+                              padding: EdgeInsets.zero,
+                              minimumSize: Size.zero,
+                              tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                            ),
+                            child: Text(
+                              'Forgot password?',
+                              style: VoltAtelierTextStyles.bodySmallLinked,
+                            ),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 40),
                       ElevatedButton(
                         onPressed: _isLoading ? null : _submit,
                         style: ElevatedButton.styleFrom(
                           backgroundColor: VoltAtelierColors.primaryContainer,
-                          foregroundColor: VoltAtelierColors.onPrimaryContainer,
-                          padding: const EdgeInsets.symmetric(vertical: 20),
+                          foregroundColor: Colors.black,
+                          padding: const EdgeInsets.symmetric(vertical: 18),
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(9999),
                           ),
-                          elevation: 0,
                         ),
                         child: _isLoading
                             ? const SizedBox(
                                 height: 24,
                                 width: 24,
                                 child: CircularProgressIndicator(
-                                  color: VoltAtelierColors.onPrimaryContainer,
+                                  color: Colors.black,
                                   strokeWidth: 2,
                                 ),
                               )
-                            : Row(
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                children: [
-                                  Text(
-                                    'Login',
-                                    style: VoltAtelierTextStyles.buttonPrimary,
-                                  ),
-                                  const SizedBox(width: 8),
-                                  const Icon(Icons.arrow_forward, size: 20, color: VoltAtelierColors.onPrimaryContainer,),
-                                ],
+                            : Text(
+                                'Log In',
+                                style: VoltAtelierTextStyles.buttonPrimary,
                               ),
                       ),
                       const SizedBox(height: 32),
@@ -244,7 +259,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen>
                           Padding(
                             padding: const EdgeInsets.symmetric(horizontal: 16),
                             child: Text(
-                              'OR CONTINUE WITH',
+                              'OR',
                               style: VoltAtelierTextStyles.caption,
                             ),
                           ),
@@ -252,28 +267,20 @@ class _LoginScreenState extends ConsumerState<LoginScreen>
                         ],
                       ),
                       const SizedBox(height: 24),
-                      Row(
-                        children: [
-                          Expanded(
-                            child: _buildSocialButton('Google', Icons.g_mobiledata),
-                          ),
-                          const SizedBox(width: 16),
-                          Expanded(
-                             child: _buildSocialButton('Apple', Icons.apple),
-                          ),
-                        ],
-                      ),
+                      _buildSocialButton('Continue with Google', Icons.g_mobiledata),
+                      const SizedBox(height: 12),
+                      _buildSocialButton('Continue with Apple', Icons.apple),
                       const SizedBox(height: 64),
                       Center(
                         child: GestureDetector(
                           onTap: () => context.push('/signup'),
                           child: Text.rich(
                             TextSpan(
-                              text: 'New to the atelier? ',
+                              text: 'Don\'t have an account? ',
                               style: VoltAtelierTextStyles.bodySmall,
                               children: [
                                 TextSpan(
-                                  text: 'Join the collective',
+                                  text: 'Sign up for Volt Atelier',
                                   style: VoltAtelierTextStyles.bodySmallLinked,
                                 ),
                               ],
@@ -281,7 +288,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen>
                           ),
                         ),
                       ),
-                      const SizedBox(height: 32),
+                      const SizedBox(height: 32),Box(height: 32),
                     ],
                   ),
                 ),
