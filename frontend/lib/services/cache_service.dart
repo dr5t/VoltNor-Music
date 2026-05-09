@@ -39,9 +39,9 @@ class CacheService {
       meta.lastPlayed = DateTime.now();
       await b.put(song.id, meta.toMap());
       
-      // If it's already in the database but the file is missing for some reason, re-cache
+      // Trigger background caching if threshold reached (3 listens)
       final file = File(meta.filePath);
-      if (!file.existsSync() && meta.playCount >= 2) {
+      if (!file.existsSync() && meta.playCount >= 3) {
         _cacheInBackground(song);
       }
     } else {
