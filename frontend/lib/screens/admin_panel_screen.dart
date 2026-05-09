@@ -455,15 +455,23 @@ class _AdminPanelScreenState extends ConsumerState<AdminPanelScreen>
             onChanged: (val) => _searchLibrary(val),
             style: VoltAtelierTextStyles.input,
             decoration: InputDecoration(
-              hintText: 'Search the entire sonic library...',
+              hintText: 'Search title, artist, or genre...',
               hintStyle: VoltAtelierTextStyles.inputHint,
               prefixIcon: const Icon(LucideIcons.search, size: 20, color: VoltAtelierColors.primary),
-              suffixIcon: _isSearchingLibrary 
-                ? const Padding(
-                    padding: EdgeInsets.all(12),
-                    child: SizedBox(width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 2)),
+              suffixIcon: _librarySearchController.text.isNotEmpty 
+                ? IconButton(
+                    icon: const Icon(LucideIcons.x, size: 16),
+                    onPressed: () {
+                      _librarySearchController.clear();
+                      _searchLibrary('');
+                    },
                   )
-                : null,
+                : (_isSearchingLibrary 
+                  ? const Padding(
+                      padding: EdgeInsets.all(12),
+                      child: SizedBox(width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 2)),
+                    )
+                  : null),
               filled: true,
               fillColor: VoltAtelierColors.background.withOpacity(0.3),
               border: OutlineInputBorder(
@@ -533,10 +541,35 @@ class _AdminPanelScreenState extends ConsumerState<AdminPanelScreen>
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(song.title, style: VoltAtelierTextStyles.cardTitle, maxLines: 1, overflow: TextOverflow.ellipsis),
-                Text(song.artist, style: VoltAtelierTextStyles.cardSubtitle, maxLines: 1, overflow: TextOverflow.ellipsis),
+                const SizedBox(height: 2),
+                Row(
+                  children: [
+                    Text(song.artist, style: VoltAtelierTextStyles.cardSubtitle),
+                    const SizedBox(width: 8),
+                    Container(
+                      width: 3,
+                      height: 3,
+                      decoration: const BoxDecoration(color: VoltAtelierColors.onSurfaceVariant, shape: BoxShape.circle),
+                    ),
+                    const SizedBox(width: 8),
+                    Text(song.genre ?? 'General', style: VoltAtelierTextStyles.bodySmall.copyWith(color: VoltAtelierColors.primary, fontSize: 10)),
+                  ],
+                ),
               ],
             ),
           ),
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+            decoration: BoxDecoration(
+              color: VoltAtelierColors.surfaceContainerHigh,
+              borderRadius: BorderRadius.circular(6),
+            ),
+            child: Text(
+              song.id.length > 4 ? song.id.substring(song.id.length - 4).toUpperCase() : song.id.toUpperCase(),
+              style: VoltAtelierTextStyles.bodySmall.copyWith(fontFamily: 'monospace', fontSize: 9, color: VoltAtelierColors.onSurfaceVariant),
+            ),
+          ),
+          const SizedBox(width: 8),
           Row(
             mainAxisSize: MainAxisSize.min,
             children: [
