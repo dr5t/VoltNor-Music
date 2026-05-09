@@ -193,29 +193,35 @@ class _SignupScreenState extends ConsumerState<SignupScreen>
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
-                        Text(
-                          'MEMBERS ONLY',
-                          style: VoltAtelierTextStyles.labelWide,
-                        ),
-                        const SizedBox(height: 16),
-                        Text.rich(
-                          TextSpan(
-                            text: 'Join the\n',
-                            style: VoltAtelierTextStyles.brandTitleLight,
-                            children: [
-                              TextSpan(
-                                text: 'Collective',
-                                style: VoltAtelierTextStyles.collectiveItalic,
-                              ),
-                            ],
+                      const SizedBox(height: 16),
+                      Row(
+                        children: [
+                          Container(
+                            padding: const EdgeInsets.all(8),
+                            decoration: BoxDecoration(
+                              color: VoltAtelierColors.primaryContainer,
+                              borderRadius: BorderRadius.circular(12),
+                            ),
+                            child: const Icon(Icons.bolt, color: Colors.black, size: 24),
                           ),
-                        ),
-                        const SizedBox(height: 16),
-                        Text(
-                          'Access the curated sonic experience crafted for the auditory purist.',
-                          style: VoltAtelierTextStyles.bodyLarge,
-                        ),
-                        const SizedBox(height: 36),
+                          const SizedBox(width: 12),
+                          Text(
+                            'Volt Atelier',
+                            style: VoltAtelierTextStyles.brandTitleMedium,
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 48),
+                      Text(
+                        'Join the\nCollective',
+                        style: VoltAtelierTextStyles.brandTitleLarge,
+                      ),
+                      const SizedBox(height: 16),
+                      Text(
+                        'Create an account to save your favorite sonic experiences.',
+                        style: VoltAtelierTextStyles.bodyLarge,
+                      ),
+                      const SizedBox(height: 48),
 
                         // Error message
                         if (_errorMessage != null) ...[
@@ -326,78 +332,67 @@ class _SignupScreenState extends ConsumerState<SignupScreen>
                           },
                         ),
                         const SizedBox(height: 40),
-                        ElevatedButton(
-                          onPressed: _isLoading ? null : _submit,
-                          style: ElevatedButton.styleFrom(
-                            backgroundColor: VoltAtelierColors.primaryContainer,
-                            foregroundColor: VoltAtelierColors.onPrimaryContainer,
-                            padding: const EdgeInsets.symmetric(vertical: 20),
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(9999),
-                            ),
-                            elevation: 0,
+                      const SizedBox(height: 48),
+                      ElevatedButton(
+                        onPressed: _isLoading ? null : _submit,
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: VoltAtelierColors.primaryContainer,
+                          foregroundColor: Colors.black,
+                          padding: const EdgeInsets.symmetric(vertical: 18),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(9999),
                           ),
-                          child: _isLoading
-                              ? const SizedBox(
-                                  height: 24,
-                                  width: 24,
-                                  child: CircularProgressIndicator(
-                                    color: VoltAtelierColors.onPrimaryContainer,
-                                    strokeWidth: 2,
-                                  ),
-                                )
-                              : Row(
-                                  mainAxisAlignment: MainAxisAlignment.center,
-                                  children: [
-                                    Text(
-                                      'Create Account',
-                                      style: VoltAtelierTextStyles.buttonSecondary,
-                                    ),
-                                    const SizedBox(width: 8),
-                                    const Icon(Icons.east, size: 20),
-                                  ],
+                        ),
+                        child: _isLoading
+                            ? const SizedBox(
+                                height: 24,
+                                width: 24,
+                                child: CircularProgressIndicator(
+                                  color: Colors.black,
+                                  strokeWidth: 2,
                                 ),
-                        ),
-                        const SizedBox(height: 32),
-                        Center(
-                          child: GestureDetector(
-                            onTap: () => context.pop(),
-                            child: Text.rich(
-                              TextSpan(
-                                text: 'Already have an account? ',
-                                style: VoltAtelierTextStyles.bodySmall,
-                                children: [
-                                  TextSpan(
-                                    text: 'Login',
-                                    style: VoltAtelierTextStyles.bodySmallPrimary,
-                                  ),
-                                ],
+                              )
+                            : Text(
+                                'Create Account',
+                                style: VoltAtelierTextStyles.buttonPrimary,
                               ),
+                      ),
+                      const SizedBox(height: 32),
+                      Row(
+                        children: [
+                          const Expanded(child: Divider(color: VoltAtelierColors.surfaceContainerHigh)),
+                          Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: 16),
+                            child: Text(
+                              'OR',
+                              style: VoltAtelierTextStyles.caption,
+                            ),
+                          ),
+                          const Expanded(child: Divider(color: VoltAtelierColors.surfaceContainerHigh)),
+                        ],
+                      ),
+                      const SizedBox(height: 24),
+                      _buildSocialButton('Sign up with Google', Icons.g_mobiledata),
+                      const SizedBox(height: 12),
+                      _buildSocialButton('Sign up with Apple', Icons.apple),
+                      const SizedBox(height: 48),
+                      Center(
+                        child: GestureDetector(
+                          onTap: () => context.pop(),
+                          child: Text.rich(
+                            TextSpan(
+                              text: 'Already have an account? ',
+                              style: VoltAtelierTextStyles.bodySmall,
+                              children: [
+                                TextSpan(
+                                  text: 'Log in',
+                                  style: VoltAtelierTextStyles.bodySmallLinked,
+                                ),
+                              ],
                             ),
                           ),
                         ),
-                        const SizedBox(height: 24),
-                        Row(
-                          children: [
-                            const Expanded(child: Divider(color: VoltAtelierColors.surfaceContainerHigh)),
-                            Padding(
-                              padding: const EdgeInsets.symmetric(horizontal: 16),
-                              child: Text(
-                                'OR CONNECT WITH',
-                                style: VoltAtelierTextStyles.caption,
-                              ),
-                            ),
-                            const Expanded(child: Divider(color: VoltAtelierColors.surfaceContainerHigh)),
-                          ],
-                        ),
-                        const SizedBox(height: 24),
-                        Row(
-                          children: [
-                            Expanded(child: _buildSocialButton(Icons.g_mobiledata)),
-                            const SizedBox(width: 16),
-                            Expanded(child: _buildSocialButton(Icons.apple)),
-                          ],
-                        ),
+                      ),
                         const SizedBox(height: 48),
                         Text.rich(
                           TextSpan(
