@@ -72,4 +72,24 @@ router.get('/me', authMiddleware, async (req, res) => {
   }
 });
 
+// DEV-ONLY: Promote a user to admin for testing
+router.post('/promote-test-user', async (req, res) => {
+  // In a real app, this should be heavily restricted or removed in production
+  try {
+    const { email } = req.body;
+    if (!email) return res.status(400).json({ message: 'Email is required' });
+
+    const user = await User.findOneAndUpdate({ email }, { role: 'admin' }, { new: true });
+    if (!user) return res.status(404).json({ message: 'User not found' });
+    
+    res.json({ 
+      message: `User ${email} promoted to admin successfully.`,
+      user: { id: user._id, name: user.name, email: user.email, role: user.role }
+    });
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ message: 'Server error' });
+  }
+});
+
 module.exports = router;
