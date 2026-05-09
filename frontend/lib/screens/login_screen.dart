@@ -97,7 +97,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen>
               height: MediaQuery.of(context).size.width * 1.5,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                color: VoltAtelierColors.primaryContainer.withOpacity(0.08),
+                color: VoltAtelierColors.primaryContainer.withValues(alpha: 0.08),
               ),
               child: BackdropFilter(
                 filter: ImageFilter.blur(sigmaX: 120, sigmaY: 120),
@@ -137,9 +137,9 @@ class _LoginScreenState extends ConsumerState<LoginScreen>
                         Container(
                           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
                           decoration: BoxDecoration(
-                            color: Colors.redAccent.withOpacity(0.12),
+                            color: Colors.redAccent.withValues(alpha: 0.12),
                             borderRadius: BorderRadius.circular(12),
-                            border: Border.all(color: Colors.redAccent.withOpacity(0.3)),
+                            border: Border.all(color: Colors.redAccent.withValues(alpha: 0.3)),
                           ),
                           child: Row(
                             children: [

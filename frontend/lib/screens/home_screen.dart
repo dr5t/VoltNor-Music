@@ -63,7 +63,7 @@ class HomeScreen extends ConsumerWidget {
             expandedHeight: 80,
             floating: true,
             pinned: true,
-            backgroundColor: theme.colorScheme.surface.withOpacity(0.8),
+            backgroundColor: theme.colorScheme.surface.withValues(alpha: 0.8),
             surfaceTintColor: Colors.transparent,
             elevation: 0,
             flexibleSpace: ClipRRect(
@@ -136,9 +136,9 @@ class HomeScreen extends ConsumerWidget {
                 // Search Bar
                 Container(
                   decoration: BoxDecoration(
-                    color: theme.colorScheme.surfaceContainerHighest.withOpacity(0.4),
+                    color: theme.colorScheme.surfaceContainerHighest.withValues(alpha: 0.4),
                     borderRadius: BorderRadius.circular(999),
-                    border: Border.all(color: theme.colorScheme.outlineVariant.withOpacity(0.5)),
+                    border: Border.all(color: theme.colorScheme.outlineVariant.withValues(alpha: 0.5)),
                   ),
                   padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
                   child: Row(
@@ -229,7 +229,7 @@ class HomeScreen extends ConsumerWidget {
                             ),
                             boxShadow: [
                               BoxShadow(
-                                color: Colors.black.withOpacity(0.3),
+                                color: Colors.black.withValues(alpha: 0.3),
                                 blurRadius: 20,
                                 offset: const Offset(0, 10),
                               ),
@@ -247,8 +247,8 @@ class HomeScreen extends ConsumerWidget {
                                         begin: Alignment.bottomCenter,
                                         end: Alignment.topCenter,
                                         colors: [
-                                          Colors.black.withOpacity(0.9),
-                                          Colors.black.withOpacity(0.0),
+                                          Colors.black.withValues(alpha: 0.9),
+                                          Colors.black.withValues(alpha: 0.0),
                                         ],
                                       ),
                                     ),
@@ -269,9 +269,9 @@ class HomeScreen extends ConsumerWidget {
                                       Container(
                                         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                                         decoration: BoxDecoration(
-                                          color: theme.colorScheme.surface.withOpacity(0.8),
+                                          color: theme.colorScheme.surface.withValues(alpha: 0.8),
                                           borderRadius: BorderRadius.circular(4),
-                                          border: Border.all(color: theme.colorScheme.outlineVariant.withOpacity(0.3)),
+                                          border: Border.all(color: theme.colorScheme.outlineVariant.withValues(alpha: 0.3)),
                                         ),
                                         child: Text(
                                           'NEW ARRIVAL',
@@ -379,9 +379,9 @@ class HomeScreen extends ConsumerWidget {
                     margin: const EdgeInsets.symmetric(horizontal: 24),
                     padding: const EdgeInsets.all(32),
                     decoration: BoxDecoration(
-                      color: VoltAtelierColors.surfaceContainerHigh.withOpacity(0.3),
+                      color: VoltAtelierColors.surfaceContainerHigh.withValues(alpha: 0.3),
                       borderRadius: BorderRadius.circular(24),
-                      border: Border.all(color: VoltAtelierColors.primaryVariant.withOpacity(0.1)),
+                      border: Border.all(color: VoltAtelierColors.primaryVariant.withValues(alpha: 0.1)),
                     ),
                     child: Column(
                       children: [
@@ -446,9 +446,9 @@ class HomeScreen extends ConsumerWidget {
                         return Container(
                           margin: const EdgeInsets.symmetric(horizontal: 24, vertical: 8),
                           decoration: BoxDecoration(
-                            color: theme.colorScheme.surfaceContainer.withOpacity(0.3),
+                            color: theme.colorScheme.surfaceContainer.withValues(alpha: 0.3),
                             borderRadius: BorderRadius.circular(12),
-                            border: Border.all(color: theme.colorScheme.outlineVariant.withOpacity(0.1)),
+                            border: Border.all(color: theme.colorScheme.outlineVariant.withValues(alpha: 0.1)),
                           ),
                           child: ListTile(
                             contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
@@ -460,10 +460,10 @@ class HomeScreen extends ConsumerWidget {
                                 artworkWidth: 48,
                                 artworkHeight: 48,
                                 artworkBorder: BorderRadius.zero,
-                                nullWidget: Container(
+                                nullArtworkWidget: Container(
                                   width: 48,
                                   height: 48,
-                                  color: VoltAtelierColors.primaryContainer.withOpacity(0.1),
+                                  color: VoltAtelierColors.primaryContainer.withValues(alpha: 0.1),
                                   child: const Icon(LucideIcons.music, color: VoltAtelierColors.primaryContainer),
                                 ),
                               ),
@@ -565,7 +565,7 @@ class HomeScreen extends ConsumerWidget {
                   decoration: BoxDecoration(
                     color: theme.colorScheme.surfaceContainer,
                     borderRadius: BorderRadius.circular(16),
-                    border: Border.all(color: theme.colorScheme.outlineVariant.withOpacity(0.3)),
+                    border: Border.all(color: theme.colorScheme.outlineVariant.withValues(alpha: 0.3)),
                   ),
                   padding: const EdgeInsets.all(32),
                   child: Column(
@@ -630,7 +630,7 @@ class HomeScreen extends ConsumerWidget {
       decoration: BoxDecoration(
         color: bgColor,
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: theme.colorScheme.outlineVariant.withOpacity(0.2)),
+        border: Border.all(color: theme.colorScheme.outlineVariant.withValues(alpha: 0.2)),
       ),
       padding: const EdgeInsets.all(20),
       child: Stack(
@@ -641,7 +641,7 @@ class HomeScreen extends ConsumerWidget {
             child: Icon(
               icon,
               size: 64,
-              color: (accentColor ?? Colors.white).withOpacity(0.05),
+              color: (accentColor ?? Colors.white).withValues(alpha: 0.05),
             ),
           ),
           Column(

@@ -24,10 +24,10 @@ class PermissionDialog extends StatelessWidget {
           width: MediaQuery.of(context).size.width * 0.85,
           margin: const EdgeInsets.symmetric(horizontal: 24),
           decoration: BoxDecoration(
-            color: Colors.white.withOpacity(0.04), // glass color
+            color: Colors.white.withValues(alpha: 0.04), // glass color
             borderRadius: BorderRadius.circular(32),
             border: Border.all(
-              color: Colors.white.withOpacity(0.08),
+              color: Colors.white.withValues(alpha: 0.08),
               width: 1.2,
             ),
           ),
@@ -40,7 +40,7 @@ class PermissionDialog extends StatelessWidget {
                 width: 64,
                 height: 64,
                 decoration: BoxDecoration(
-                  color: VoltAtelierColors.primaryContainer.withOpacity(0.1),
+                  color: VoltAtelierColors.primaryContainer.withValues(alpha: 0.1),
                   shape: BoxShape.circle,
                 ),
                 child: const Icon(

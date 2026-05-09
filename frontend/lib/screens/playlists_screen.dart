@@ -48,7 +48,7 @@ class PlaylistsScreen extends ConsumerWidget {
                     width: 50,
                     height: 50,
                     decoration: BoxDecoration(
-                      color: const Color(0xFF7A5AF8).withOpacity(0.2),
+                      color: const Color(0xFF7A5AF8).withValues(alpha: 0.2),
                       borderRadius: BorderRadius.circular(8),
                     ),
                     child: const Icon(LucideIcons.listMusic, color: Color(0xFF7A5AF8)),
@@ -83,7 +83,7 @@ class PlaylistsScreen extends ConsumerWidget {
             decoration: InputDecoration(
               hintText: 'Playlist Name',
               filled: true,
-              fillColor: Colors.white.withOpacity(0.05),
+              fillColor: Colors.white.withValues(alpha: 0.05),
               border: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(12),
                 borderSide: BorderSide.none,

@@ -146,7 +146,7 @@ class _AdminPanelScreenState extends ConsumerState<AdminPanelScreen>
   @override
   Widget build(BuildContext context) {
     final authState = ref.watch(authStateProvider);
-    final user = authState.valueOrNull;
+    final user = authState.asData?.value;
 
     if (user == null || !user.isAdmin) {
       return Scaffold(
