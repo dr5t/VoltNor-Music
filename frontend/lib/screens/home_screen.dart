@@ -6,6 +6,7 @@ import 'package:on_audio_query/on_audio_query.dart';
 import '../providers/providers.dart';
 import '../services/audio_service.dart';
 import '../services/local_audio_service.dart';
+import '../services/download_service.dart';
 import '../theme/app_theme.dart';
 import '../widgets/add_to_playlist_sheet.dart';
 import '../widgets/permission_dialog.dart';
@@ -645,6 +646,71 @@ class HomeScreen extends ConsumerWidget {
           ),
         ],
       ),
+    );
+  }
+}
+
+class _SongDownloadChip extends ConsumerStatefulWidget {
+  final Song song;
+  const _SongDownloadChip({required this.song});
+
+  @override
+  ConsumerState<_SongDownloadChip> createState() => _SongDownloadChipState();
+}
+
+class _SongDownloadChipState extends ConsumerState<_SongDownloadChip> {
+  bool _downloading = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final isDownloaded = ref.watch(isSongDownloadedProvider(widget.song.id));
+    return isDownloaded.when(
+      data: (downloaded) {
+        if (downloaded) {
+          return Container(
+            padding: const EdgeInsets.all(6),
+            decoration: BoxDecoration(
+              color: Colors.black54,
+              borderRadius: BorderRadius.circular(20),
+            ),
+            child: const Icon(LucideIcons.checkCircle, size: 18, color: Colors.greenAccent),
+          );
+        }
+        if (_downloading) {
+          return Container(
+            padding: const EdgeInsets.all(6),
+            decoration: BoxDecoration(
+              color: Colors.black54,
+              borderRadius: BorderRadius.circular(20),
+            ),
+            child: const SizedBox(
+              width: 18,
+              height: 18,
+              child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white),
+            ),
+          );
+        }
+        return GestureDetector(
+          onTap: () async {
+            setState(() => _downloading = true);
+            final downloadService = ref.read(downloadServiceProvider);
+            await downloadService.downloadSong(widget.song);
+            ref.invalidate(isSongDownloadedProvider(widget.song.id));
+            ref.invalidate(downloadedSongsProvider);
+            if (mounted) setState(() => _downloading = false);
+          },
+          child: Container(
+            padding: const EdgeInsets.all(6),
+            decoration: BoxDecoration(
+              color: Colors.black54,
+              borderRadius: BorderRadius.circular(20),
+            ),
+            child: const Icon(LucideIcons.arrowDownCircle, size: 18, color: Colors.white70),
+          ),
+        );
+      },
+      loading: () => const SizedBox.shrink(),
+      error: (_, __) => const SizedBox.shrink(),
     );
   }
 }
