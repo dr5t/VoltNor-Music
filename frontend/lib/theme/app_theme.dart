@@ -47,14 +47,19 @@ class VoltAtelierTextStyles {
   static TextStyle get legalLink => TextStyle(color: VoltAtelierColors.onSurface);
   
   // Buttons
-  static TextStyle get buttonPrimary => TextStyle(fontFamily: 'Plus Jakarta Sans', fontSize: 16, fontWeight: FontWeight.bold, color: VoltAtelierColors.onPrimaryContainer);
-  static TextStyle get buttonSecondary => TextStyle(fontFamily: 'Plus Jakarta Sans', fontSize: 16, fontWeight: FontWeight.bold);
+  static TextStyle get buttonPrimary => TextStyle(fontFamily: 'Plus Jakarta Sans', fontSize: 16, fontWeight: FontWeight.bold, color: VoltAtelierColors.onPrimaryContainer, letterSpacing: 0.5);
+  static TextStyle get buttonSecondary => TextStyle(fontFamily: 'Plus Jakarta Sans', fontSize: 16, fontWeight: FontWeight.bold, letterSpacing: 0.5);
   
   // Extra
   static String? get inputFontFamily => 'Manrope';
   static TextStyle get input => TextStyle(color: VoltAtelierColors.onSurface, fontFamily: inputFontFamily);
   static TextStyle get inputHint => TextStyle(color: VoltAtelierColors.onSurfaceVariant, fontFamily: inputFontFamily);
-  static TextStyle get bottomNav => TextStyle(fontFamily: 'Inter', fontSize: 10, fontWeight: FontWeight.w600, letterSpacing: 1.2);
+  static TextStyle get bottomNav => TextStyle(fontFamily: 'Inter', fontSize: 10, fontWeight: FontWeight.w700, letterSpacing: 0.5);
+
+  // Spotify-specific headings
+  static TextStyle get sectionHeader => TextStyle(fontFamily: 'Plus Jakarta Sans', fontSize: 24, fontWeight: FontWeight.bold, color: VoltAtelierColors.onSurface, letterSpacing: -0.5);
+  static TextStyle get cardTitle => TextStyle(fontFamily: 'Manrope', fontSize: 14, fontWeight: FontWeight.w700, color: VoltAtelierColors.onSurface);
+  static TextStyle get cardSubtitle => TextStyle(fontFamily: 'Manrope', fontSize: 12, fontWeight: FontWeight.w500, color: VoltAtelierColors.onSurfaceVariant);
 }
 
 class AppTheme {
@@ -101,10 +106,12 @@ class AppTheme {
           fontWeight: FontWeight.w600,
         ),
       ),
-      bottomNavigationBarTheme: const BottomNavigationBarThemeData(
-        backgroundColor: VoltAtelierColors.surface,
-        selectedItemColor: VoltAtelierColors.primaryContainer,
+      bottomNavigationBarTheme: BottomNavigationBarThemeData(
+        backgroundColor: VoltAtelierColors.surface.withValues(alpha: 0.95),
+        selectedItemColor: VoltAtelierColors.onSurface,
         unselectedItemColor: VoltAtelierColors.onSurfaceVariant,
+        selectedLabelStyle: VoltAtelierTextStyles.bottomNav,
+        unselectedLabelStyle: VoltAtelierTextStyles.bottomNav,
         showUnselectedLabels: true,
         type: BottomNavigationBarType.fixed,
         elevation: 0,
