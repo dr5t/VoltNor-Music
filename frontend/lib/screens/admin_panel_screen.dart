@@ -556,7 +556,91 @@ class _AdminPanelScreenState extends ConsumerState<AdminPanelScreen>
   }
 
   void _editSong(Song song) {
-     _showStatus('Edit functionality for "${song.title}" coming soon!');
+    final titleC = TextEditingController(text: song.title);
+    final artistC = TextEditingController(text: song.artist);
+    final urlC = TextEditingController(text: song.fileUrl);
+    final coverC = TextEditingController(text: song.coverImage);
+    final albumC = TextEditingController(text: song.album);
+    final genreC = TextEditingController(text: song.genre);
+    final durationC = TextEditingController(text: song.duration?.toString() ?? '');
+
+    bool isUpdating = false;
+
+    showDialog(
+      context: context,
+      builder: (context) => StatefulBuilder(
+        builder: (context, setDialogState) => Dialog(
+          backgroundColor: Colors.transparent,
+          insetPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 40),
+          child: GlassContainer(
+            padding: const EdgeInsets.all(24),
+            child: SingleChildScrollView(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Text('Edit Track', style: VoltAtelierTextStyles.titleLarge),
+                      IconButton(
+                        icon: const Icon(LucideIcons.x, color: VoltAtelierColors.onSurfaceVariant, size: 20),
+                        onPressed: () => Navigator.pop(context),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 24),
+                  _field(titleC, 'Song Title', LucideIcons.music),
+                  _field(artistC, 'Artist', LucideIcons.user),
+                  _field(urlC, 'MP3 URL', LucideIcons.link, keyboard: TextInputType.url),
+                  _field(coverC, 'Cover Image URL', LucideIcons.image),
+                  _field(albumC, 'Album', LucideIcons.disc),
+                  Row(
+                    children: [
+                      Expanded(child: _field(genreC, 'Genre', LucideIcons.tag)),
+                      const SizedBox(width: 12),
+                      Expanded(child: _field(durationC, 'Duration (sec)', LucideIcons.clock, keyboard: TextInputType.number)),
+                    ],
+                  ),
+                  const SizedBox(height: 24),
+                  SizedBox(
+                    width: double.infinity,
+                    height: 56,
+                    child: ElevatedButton(
+                      onPressed: isUpdating ? null : () async {
+                        setDialogState(() => isUpdating = true);
+                        try {
+                          final api = ref.read(apiServiceProvider);
+                          await api.updateSong(song.id, {
+                            'title': titleC.text,
+                            'artist': artistC.text,
+                            'file_url': urlC.text,
+                            'cover_image': coverC.text,
+                            'album': albumC.text,
+                            'genre': genreC.text,
+                            'duration': int.tryParse(durationC.text),
+                          });
+                          if (mounted) Navigator.pop(context);
+                          _showStatus('✅ Updated "${titleC.text}"');
+                          ref.invalidate(songsProvider);
+                          _searchLibrary(_librarySearchController.text);
+                        } catch (e) {
+                          if (mounted) setDialogState(() => isUpdating = false);
+                          _showStatus('❌ Update failed: $e', isError: true);
+                        }
+                      },
+                      child: isUpdating
+                          ? const SizedBox(width: 24, height: 24, child: CircularProgressIndicator(strokeWidth: 2.5, color: Colors.black))
+                          : const Text('Save Changes'),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
   }
 
   Widget _buildSingleTab() {
