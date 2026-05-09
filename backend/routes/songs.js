@@ -1,5 +1,7 @@
 const express = require('express');
 const Song = require('../models/Song');
+const authMiddleware = require('../middleware/authMiddleware');
+const adminMiddleware = require('../middleware/adminMiddleware');
 
 const router = express.Router();
 
@@ -64,7 +66,7 @@ router.get('/:id', async (req, res) => {
 });
 
 // POST /songs/add - Add a single song by link
-router.post('/add', async (req, res) => {
+router.post('/add', authMiddleware, adminMiddleware, async (req, res) => {
   try {
     const { title, artist, file_url, cover_image, album, genre, duration } = req.body;
 
@@ -93,7 +95,7 @@ router.post('/add', async (req, res) => {
 });
 
 // POST /songs/add-bulk - Add multiple songs at once
-router.post('/add-bulk', async (req, res) => {
+router.post('/add-bulk', authMiddleware, adminMiddleware, async (req, res) => {
   try {
     const { songs } = req.body;
 
@@ -138,7 +140,7 @@ router.post('/add-bulk', async (req, res) => {
 });
 
 // DELETE /songs/:id - Delete a song
-router.delete('/:id', async (req, res) => {
+router.delete('/:id', authMiddleware, adminMiddleware, async (req, res) => {
   try {
     const song = await Song.findByIdAndDelete(req.params.id);
     if (!song) return res.status(404).json({ message: 'Song not found' });

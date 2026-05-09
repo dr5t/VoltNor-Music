@@ -1,7 +1,9 @@
+import 'dart:convert';
 import 'package:dio/dio.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import '../models/song.dart';
 import '../models/playlist.dart';
+import '../models/user.dart';
 
 class ApiService {
   final Dio _dio;
@@ -9,7 +11,7 @@ class ApiService {
 
   ApiService()
       : _dio = Dio(BaseOptions(
-          baseUrl: 'http://localhost:5000', // Update according to actual backend URL
+          baseUrl: 'http://localhost:5000',
           connectTimeout: const Duration(seconds: 10),
           receiveTimeout: const Duration(seconds: 10),
         )),
@@ -29,33 +31,79 @@ class ApiService {
   }
 
   // Auth Methods
-  Future<Map<String, dynamic>> login(String email, String password) async {
+  Future<User> login(String email, String password) async {
     final response = await _dio.post('/auth/login', data: {
       'email': email,
       'password': password,
     });
-    
-    if (response.data['token'] != null) {
-      await _storage.write(key: 'token', value: response.data['token']);
+
+    final token = response.data['token'];
+    final userData = response.data['user'];
+
+    if (token != null) {
+      await _storage.write(key: 'token', value: token);
     }
-    return response.data;
+    if (userData != null) {
+      await _storage.write(key: 'user', value: jsonEncode(userData));
+    }
+
+    return User.fromJson(userData);
   }
 
-  Future<Map<String, dynamic>> signup(String name, String email, String password) async {
+  Future<User> signup(String name, String email, String password) async {
     final response = await _dio.post('/auth/signup', data: {
       'name': name,
       'email': email,
       'password': password,
     });
-    
-    if (response.data['token'] != null) {
-      await _storage.write(key: 'token', value: response.data['token']);
+
+    final token = response.data['token'];
+    final userData = response.data['user'];
+
+    if (token != null) {
+      await _storage.write(key: 'token', value: token);
     }
-    return response.data;
+    if (userData != null) {
+      await _storage.write(key: 'user', value: jsonEncode(userData));
+    }
+
+    return User.fromJson(userData);
+  }
+
+  Future<User?> fetchMe() async {
+    try {
+      final response = await _dio.get('/auth/me');
+      final userData = response.data['user'];
+      if (userData != null) {
+        await _storage.write(key: 'user', value: jsonEncode(userData));
+        return User.fromJson(userData);
+      }
+      return null;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  Future<User?> getStoredUser() async {
+    final userJson = await _storage.read(key: 'user');
+    if (userJson != null) {
+      try {
+        return User.fromJson(jsonDecode(userJson));
+      } catch (_) {
+        return null;
+      }
+    }
+    return null;
+  }
+
+  Future<bool> isLoggedIn() async {
+    final token = await _storage.read(key: 'token');
+    return token != null && token.isNotEmpty;
   }
 
   Future<void> logout() async {
     await _storage.delete(key: 'token');
+    await _storage.delete(key: 'user');
   }
 
   // Songs Methods

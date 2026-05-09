@@ -57,13 +57,34 @@ final searchResultsProvider = FutureProvider<List<Song>>((ref) async {
   return apiService.searchSongs(query);
 });
 
-class AuthState extends Notifier<User?> {
+class AuthState extends AsyncNotifier<User?> {
   @override
-  User? build() => null;
-  void update(User? user) => state = user;
+  Future<User?> build() async {
+    final api = ref.read(apiServiceProvider);
+    final stored = await api.getStoredUser();
+    if (stored != null) {
+      final fresh = await api.fetchMe();
+      return fresh ?? stored;
+    }
+    return null;
+  }
+
+  void setUser(User user) {
+    state = AsyncValue.data(user);
+  }
+
+  Future<void> logout() async {
+    final api = ref.read(apiServiceProvider);
+    await api.logout();
+    state = const AsyncValue.data(null);
+  }
+
+  bool get isAdmin {
+    return state.valueOrNull?.isAdmin ?? false;
+  }
 }
 
-final authStateProvider = NotifierProvider<AuthState, User?>(AuthState.new);
+final authStateProvider = AsyncNotifierProvider<AuthState, User?>(AuthState.new);
 
 // -- Offline & Download Providers --
 

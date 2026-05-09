@@ -1,6 +1,7 @@
 require("dotenv").config();
 const mongoose = require("mongoose");
 const Song = require("./models/Song");
+const User = require("./models/User");
 
 const songs = [
   { title: "SoundHelix Song 1", artist: "T. Schürger", album: "SoundHelix", genre: "Electronic", duration: 372, file_url: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3", cover_image: "https://picsum.photos/seed/sh1/400/400" },
@@ -60,6 +61,23 @@ async function seedDatabase() {
 
     const total = await Song.countDocuments();
     console.log(`Total songs in database: ${total}`);
+
+    // Seed users
+    const adminExists = await User.findOne({ email: 'admin@shaurya.com' });
+    if (!adminExists) {
+      await User.create({ name: 'Shaurya Admin', email: 'admin@shaurya.com', password: 'admin123', role: 'admin' });
+      console.log('Admin user created: admin@shaurya.com / admin123');
+    } else {
+      console.log('Admin user already exists');
+    }
+
+    const userExists = await User.findOne({ email: 'user@shaurya.com' });
+    if (!userExists) {
+      await User.create({ name: 'Test User', email: 'user@shaurya.com', password: 'user123', role: 'user' });
+      console.log('Test user created: user@shaurya.com / user123');
+    } else {
+      console.log('Test user already exists');
+    }
 
     mongoose.disconnect();
   } catch (error) {

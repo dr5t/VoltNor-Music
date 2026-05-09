@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'screens/login_screen.dart';
 import 'screens/signup_screen.dart';
 import 'screens/home_screen.dart';
@@ -14,9 +15,24 @@ import 'widgets/scaffold_with_bottom_player.dart';
 final GlobalKey<NavigatorState> _rootNavigatorKey = GlobalKey<NavigatorState>(debugLabel: 'root');
 final GlobalKey<NavigatorState> _shellNavigatorKey = GlobalKey<NavigatorState>(debugLabel: 'shell');
 
+const _storage = FlutterSecureStorage();
+
 final goRouter = GoRouter(
   navigatorKey: _rootNavigatorKey,
-  initialLocation: '/login', // Adjust logic depending on token presence
+  initialLocation: '/login',
+  redirect: (context, state) async {
+    final token = await _storage.read(key: 'token');
+    final isLoggedIn = token != null && token.isNotEmpty;
+    final isAuthRoute = state.matchedLocation == '/login' || state.matchedLocation == '/signup';
+
+    if (!isLoggedIn && !isAuthRoute) {
+      return '/login';
+    }
+    if (isLoggedIn && isAuthRoute) {
+      return '/';
+    }
+    return null;
+  },
   routes: [
     GoRoute(
       path: '/login',

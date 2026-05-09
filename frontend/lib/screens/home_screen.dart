@@ -74,7 +74,17 @@ class HomeScreen extends ConsumerWidget {
                     crossAxisAlignment: CrossAxisAlignment.center,
                     children: [
                       GestureDetector(
-                        onLongPress: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const AdminPanelScreen())),
+                        onLongPress: () {
+                          final authAsync = ref.read(authStateProvider);
+                          final user = authAsync.valueOrNull;
+                          if (user != null && user.isAdmin) {
+                            Navigator.push(context, MaterialPageRoute(builder: (_) => const AdminPanelScreen()));
+                          } else {
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              const SnackBar(content: Text('Admin access only'), duration: Duration(seconds: 2)),
+                            );
+                          }
+                        },
                         child: Row(
                           children: [
                             Icon(LucideIcons.audioLines, color: theme.colorScheme.onSurface, size: 20),
