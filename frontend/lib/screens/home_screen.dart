@@ -23,6 +23,8 @@ class HomeScreen extends ConsumerWidget {
     final localSongsAsync = ref.watch(localSongsProvider);
     final permissionAsync = ref.watch(permissionStateProvider);
     final localAudioService = ref.watch(localAudioServiceProvider);
+    final authState = ref.watch(authStateProvider);
+    final user = authState.valueOrNull;
     final theme = Theme.of(context);
     final textTheme = theme.textTheme;
 
@@ -101,7 +103,9 @@ class HomeScreen extends ConsumerWidget {
                       ),
                       CircleAvatar(
                         radius: 14,
-                        backgroundImage: const NetworkImage('https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=200'),
+                        backgroundImage: (user?.avatar != null && user!.avatar.isNotEmpty)
+                            ? NetworkImage(user.avatar)
+                            : const NetworkImage('https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=200'),
                       ),
                     ],
                   ),

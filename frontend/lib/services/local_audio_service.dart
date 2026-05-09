@@ -65,6 +65,9 @@ class LocalAudioService {
       }
     }
     
+    return false;
+  }
+
   Future<bool> hasPermissions() async {
     if (Platform.isIOS) {
       return await Permission.mediaLibrary.isGranted;

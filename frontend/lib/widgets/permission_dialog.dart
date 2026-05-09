@@ -53,7 +53,7 @@ class PermissionDialog extends StatelessWidget {
               Text(
                 isPermanent ? 'Permission Denied Permanently' : 'Permission Required',
                 textAlign: TextAlign.center,
-                style: VoltAtelierTextStyles.brandTitleSmall.copyWith(
+                style: VoltAtelierTextStyles.brandTitleMedium.copyWith(
                   fontStyle: FontStyle.italic,
                   fontWeight: FontWeight.bold,
                   fontSize: 24,
