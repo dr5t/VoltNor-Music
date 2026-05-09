@@ -5,6 +5,7 @@ import '../services/api_service.dart';
 import '../services/local_audio_service.dart';
 import '../services/download_service.dart';
 import '../services/audio_service.dart';
+import '../services/cache_service.dart';
 import '../models/song.dart';
 import '../models/playlist.dart';
 import '../models/user.dart';
@@ -18,6 +19,8 @@ final downloadServiceProvider = Provider<DownloadService>((ref) {
   ref.onDispose(() => service.dispose());
   return service;
 });
+
+final cacheServiceProvider = Provider((ref) => CacheService());
 
 final songsProvider = FutureProvider<List<Song>>((ref) async {
   final apiService = ref.watch(apiServiceProvider);
