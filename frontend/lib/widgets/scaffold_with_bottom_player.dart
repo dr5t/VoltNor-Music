@@ -67,73 +67,63 @@ class ScaffoldWithBottomPlayer extends StatelessWidget {
           ),
         ],
       ),
-      bottomNavigationBar: Container(
-        margin: const EdgeInsets.only(top: 0),
-        decoration: const BoxDecoration(
-          borderRadius: BorderRadius.only(
-            topLeft: Radius.circular(48),
-            topRight: Radius.circular(48),
-          ),
-          boxShadow: [
-            BoxShadow(
-              color: Colors.black54,
-              blurRadius: 20,
-              spreadRadius: 5,
-            )
-          ]
+      bottomNavigationBar: Theme(
+        data: Theme.of(context).copyWith(
+          splashColor: Colors.transparent,
+          highlightColor: Colors.transparent,
         ),
-        child: ClipRRect(
-          borderRadius: const BorderRadius.only(
-            topLeft: Radius.circular(48),
-            topRight: Radius.circular(48),
-          ),
-          child: BackdropFilter(
-            filter: ImageFilter.blur(sigmaX: 20, sigmaY: 20),
-            child: Container(
-              color: const Color(0xFF171717).withOpacity(0.6),
-              padding: const EdgeInsets.only(top: 12, bottom: 24, left: 16, right: 16),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceAround,
-                children: List.generate(4, (index) {
-                  final isSelected = selectedIndex == index;
-                  return GestureDetector(
-                    onTap: () => _onItemTapped(context, index),
-                    behavior: HitTestBehavior.opaque,
-                    child: AnimatedContainer(
-                      duration: const Duration(milliseconds: 200),
-                      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
-                      decoration: isSelected 
-                        ? BoxDecoration(
-                            color: const Color(0xFF262626).withOpacity(0.8),
-                            borderRadius: BorderRadius.circular(9999),
-                          )
-                        : const BoxDecoration(),
-                      child: Column(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Icon(
-                            icons[index],
-                            color: isSelected ? VoltAtelierColors.primary : Colors.grey.shade500,
-                            size: 24,
-                          ),
-                          const SizedBox(height: 4),
-                          Text(
-                            labels[index].toUpperCase(),
-                            style: TextStyle(
-                              fontFamily: 'Inter',
-                              fontSize: 10,
-                              fontWeight: FontWeight.w600,
-                              letterSpacing: 1.2,
-                              color: isSelected ? VoltAtelierColors.primary : Colors.grey.shade500,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  );
-                }),
-              ),
+        child: Container(
+          decoration: BoxDecoration(
+            gradient: LinearGradient(
+              begin: Alignment.bottomCenter,
+              end: Alignment.topCenter,
+              colors: [
+                Colors.black,
+                Colors.black.withOpacity(0.9),
+                Colors.transparent,
+              ],
             ),
+          ),
+          child: BottomNavigationBar(
+            backgroundColor: Colors.transparent,
+            elevation: 0,
+            type: BottomNavigationBarType.fixed,
+            currentIndex: selectedIndex,
+            onTap: (index) => _onItemTapped(context, index),
+            selectedItemColor: Colors.white,
+            unselectedItemColor: Colors.grey.shade500,
+            selectedFontSize: 10,
+            unselectedFontSize: 10,
+            items: [
+              BottomNavigationBarItem(
+                icon: Padding(
+                  padding: const EdgeInsets.only(bottom: 4.0),
+                  child: Icon(selectedIndex == 0 ? LucideIcons.home : LucideIcons.home), // Could use solid vs outline if available
+                ),
+                label: 'Home',
+              ),
+              BottomNavigationBarItem(
+                icon: Padding(
+                  padding: const EdgeInsets.only(bottom: 4.0),
+                  child: Icon(LucideIcons.search),
+                ),
+                label: 'Search',
+              ),
+              BottomNavigationBarItem(
+                icon: Padding(
+                  padding: const EdgeInsets.only(bottom: 4.0),
+                  child: Icon(LucideIcons.library),
+                ),
+                label: 'Your Library',
+              ),
+              BottomNavigationBarItem(
+                icon: Padding(
+                  padding: const EdgeInsets.only(bottom: 4.0),
+                  child: Icon(LucideIcons.crown), // Use something resembling premium
+                ),
+                label: 'Premium',
+              ),
+            ],
           ),
         ),
       ),
