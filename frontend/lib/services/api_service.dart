@@ -141,8 +141,17 @@ class ApiService {
     return Playlist.fromJson(response.data);
   }
 
+  Future<void> deletePlaylist(String id) async {
+    await dio.delete('/playlist/$id');
+  }
+
   Future<Playlist> addSongToPlaylist(String playlistId, String songId) async {
     final response = await dio.post('/playlist/$playlistId/add-song', data: {'song_id': songId});
+    return Playlist.fromJson(response.data);
+  }
+
+  Future<Playlist> removeSongFromPlaylist(String playlistId, String songId) async {
+    final response = await dio.post('/playlist/$playlistId/remove-song', data: {'song_id': songId});
     return Playlist.fromJson(response.data);
   }
 
