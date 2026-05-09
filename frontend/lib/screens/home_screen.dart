@@ -78,7 +78,7 @@ class HomeScreen extends ConsumerWidget {
                       GestureDetector(
                         onLongPress: () {
                           final authAsync = ref.read(authStateProvider);
-                          final user = authAsync.valueOrNull;
+                          final user = authAsync.asData?.value;
                           if (user != null && user.isAdmin) {
                             Navigator.push(context, MaterialPageRoute(builder: (_) => const AdminPanelScreen()));
                           } else {
@@ -89,7 +89,7 @@ class HomeScreen extends ConsumerWidget {
                         },
                         child: Row(
                           children: [
-                            Icon(LucideIcons.audioLines, color: theme.colorScheme.onSurface, size: 20),
+                            Icon(LucideIcons.music, color: theme.colorScheme.onSurface, size: 20),
                             const SizedBox(width: 12),
                             Text(
                               'Volt.Atelier',
@@ -460,7 +460,7 @@ class HomeScreen extends ConsumerWidget {
                                 artworkWidth: 48,
                                 artworkHeight: 48,
                                 artworkBorder: BorderRadius.zero,
-                                nullItemWidget: Container(
+                                nullWidget: Container(
                                   width: 48,
                                   height: 48,
                                   color: VoltAtelierColors.primaryContainer.withOpacity(0.1),

@@ -13,6 +13,7 @@ class VoltAtelierColors {
   static const Color surfaceContainerHigh = Color(0xFF201F1F);
   static const Color surfaceContainerHighest = Color(0xFF262626);
   static const Color surfaceVariant = Color(0xFF262626); // often used with opacity/blur
+  static const Color primaryVariant = Color(0xFF3B4400); // Darker version of primary
   static const Color outlineVariant = Color(0xFF484847); // ghost border
   
   static const Color onPrimary = Color(0xFFFFFFFF);
@@ -27,6 +28,7 @@ class VoltAtelierTextStyles {
   static TextStyle get brandTitleLight => TextStyle(fontFamily: 'Newsreader', fontSize: 48, fontWeight: FontWeight.w200, color: VoltAtelierColors.onSurface, height: 1.1, letterSpacing: -1);
   static TextStyle get brandTitleMedium => TextStyle(fontFamily: 'Newsreader', fontSize: 24, fontStyle: FontStyle.italic, color: VoltAtelierColors.onSurface);
   static TextStyle get collectiveItalic => TextStyle(fontFamily: 'Newsreader', fontStyle: FontStyle.italic);
+  static TextStyle get titleLarge => TextStyle(fontFamily: 'Newsreader', fontSize: 22, fontWeight: FontWeight.bold, color: VoltAtelierColors.onSurface);
   
   // Body
   static TextStyle get body => TextStyle(fontFamily: 'Manrope', fontSize: 14, color: VoltAtelierColors.onSurfaceVariant);
