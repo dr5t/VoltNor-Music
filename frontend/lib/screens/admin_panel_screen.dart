@@ -28,8 +28,10 @@ class _AdminPanelScreenState extends ConsumerState<AdminPanelScreen>
   final _genreController = TextEditingController();
   final _durationController = TextEditingController();
 
-  // Bulk import controller
   final _bulkController = TextEditingController();
+  final _bulkArtistController = TextEditingController();
+  final _bulkGenreController = TextEditingController();
+  final _bulkCoverController = TextEditingController();
   final _promoteEmailController = TextEditingController();
 
   List<Map<String, dynamic>> _pendingImports = [];
@@ -56,6 +58,9 @@ class _AdminPanelScreenState extends ConsumerState<AdminPanelScreen>
     _genreController.dispose();
     _durationController.dispose();
     _bulkController.dispose();
+    _bulkArtistController.dispose();
+    _bulkGenreController.dispose();
+    _bulkCoverController.dispose();
     _promoteEmailController.dispose();
     super.dispose();
   }
@@ -747,7 +752,6 @@ class _AdminPanelScreenState extends ConsumerState<AdminPanelScreen>
       final songsToImport = <Map<String, dynamic>>[];
       
       for (final link in links) {
-        // Extract basic title from URL
         String title = 'New Track';
         try {
           final uri = Uri.parse(link);
@@ -761,18 +765,81 @@ class _AdminPanelScreenState extends ConsumerState<AdminPanelScreen>
         songsToImport.add({
           'title': title,
           'artist': 'Various Artists',
+          'genre': 'Unknown',
           'file_url': link,
+          'status': 'unchecked', // unchecked, valid, invalid, checking
         });
       }
 
       setState(() {
         _pendingImports = songsToImport;
       });
+      
+      // Auto-validate after scanning
+      _validatePendingLinks();
     } catch (e) {
       _showStatus('❌ Scan failed: $e', isError: true);
     } finally {
       if (mounted) setState(() => _isBulkImporting = false);
     }
+  }
+
+  Future<void> _validatePendingLinks() async {
+    for (int i = 0; i < _pendingImports.length; i++) {
+      if (!mounted) return;
+      
+      setState(() {
+        _pendingImports[i]['status'] = 'checking';
+      });
+
+      try {
+        final url = _pendingImports[i]['file_url'];
+        final isValid = await _checkLinkValidity(url);
+        
+        if (mounted) {
+          setState(() {
+            _pendingImports[i]['status'] = isValid ? 'valid' : 'invalid';
+          });
+        }
+      } catch (_) {
+        if (mounted) {
+          setState(() {
+            _pendingImports[i]['status'] = 'invalid';
+          });
+        }
+      }
+    }
+  }
+
+  Future<bool> _checkLinkValidity(String url) async {
+    try {
+      // Simulation of a check
+      await Future.delayed(const Duration(milliseconds: 300));
+      final uri = Uri.parse(url);
+      return uri.path.toLowerCase().endsWith('.mp3') || 
+             uri.path.toLowerCase().endsWith('.m4a') ||
+             url.contains('googleusercontent');
+    } catch (_) {
+      return false;
+    }
+  }
+
+  void _applyBulkToAll() {
+    final artist = _bulkArtistController.text.trim();
+    final genre = _bulkGenreController.text.trim();
+    final cover = _bulkCoverController.text.trim();
+
+    if (artist.isEmpty && genre.isEmpty && cover.isEmpty) return;
+
+    setState(() {
+      for (var song in _pendingImports) {
+        if (artist.isNotEmpty) song['artist'] = artist;
+        if (genre.isNotEmpty) song['genre'] = genre;
+        if (cover.isNotEmpty) song['cover_image'] = cover;
+      }
+    });
+    
+    _showStatus('✅ Applied bulk changes to ${_pendingImports.length} tracks.');
   }
 
   Widget _buildImportTips() {
