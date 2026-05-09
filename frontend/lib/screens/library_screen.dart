@@ -1,10 +1,16 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:lucide_icons/lucide_icons.dart';
+import '../providers/providers.dart';
+import '../services/audio_service.dart';
+import '../services/download_service.dart';
+import '../models/song.dart';
 
-class LibraryScreen extends StatelessWidget {
+class LibraryScreen extends ConsumerWidget {
   const LibraryScreen({super.key});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     return Scaffold(
       backgroundColor: Theme.of(context).colorScheme.surface,
       appBar: AppBar(
@@ -16,7 +22,7 @@ class LibraryScreen extends StatelessWidget {
           child: Container(
             decoration: const BoxDecoration(
               shape: BoxShape.circle,
-              color: Color(0xFF262626), // surface-container-highest
+              color: Color(0xFF262626),
             ),
             clipBehavior: Clip.antiAlias,
             child: Image.network(
@@ -52,7 +58,7 @@ class LibraryScreen extends StatelessWidget {
             const SizedBox(height: 32),
             _buildYourArtistsSection(context),
             const SizedBox(height: 32),
-            _buildRecentDownloadsSection(context),
+            _DownloadsSection(),
           ],
         ),
       ),
@@ -60,7 +66,6 @@ class LibraryScreen extends StatelessWidget {
   }
 
   Widget _buildPlaylistsSection(BuildContext context) {
-    // Data list matching the Figma HTML
     final playlists = [
       {
         'title': 'After Hours Mix',
@@ -185,7 +190,7 @@ class LibraryScreen extends StatelessWidget {
                   Text(
                     subtitle,
                     style: const TextStyle(
-                      color: Color(0xFFADAAAA), // on-surface-variant
+                      color: Color(0xFFADAAAA),
                       fontSize: 12,
                     ),
                   ),
@@ -234,7 +239,7 @@ class LibraryScreen extends StatelessWidget {
         ),
         const SizedBox(height: 16),
         SizedBox(
-          height: 130, // 96 for avatar + spacing + text
+          height: 130,
           child: ListView.separated(
             padding: const EdgeInsets.symmetric(horizontal: 24.0),
             scrollDirection: Axis.horizontal,
@@ -286,30 +291,14 @@ class LibraryScreen extends StatelessWidget {
       ],
     );
   }
+}
 
-  Widget _buildRecentDownloadsSection(BuildContext context) {
-    final downloads = [
-      {
-        'title': 'MELTDOWN (feat. Drake)',
-        'subtitle': 'Travis Scott • UTOPIA',
-        'image': 'https://lh3.googleusercontent.com/aida-public/AB6AXuBdMd3YKMGCp6Su2h8KMGek5SvyjWALvxGffaaLKPeyArxWZGkf9MIIkzhG90F7ZcIPku21PtoalpxBf6HGUWqh09Cds-I1ZCHPgxkhHFjWfvsVOsZMu5QLEFixaYVKaOJdOX4lO53K7YCemnDkquuxnUKLiLseR6YfPQw584MB06hh1eNIuzIH8KDbzDzAzpmbe52Y9PDhfNPtVCg4N-9k-FuaE-LVaSqY9Bylq85IDCIkUN1If2RaUP-W4uu8Kn2Zai-0JtpWd3iL'
-      },
-      {
-        'title': 'Spin Bout U',
-        'subtitle': 'Drake, 21 Savage • Her Loss',
-        'image': 'https://lh3.googleusercontent.com/aida-public/AB6AXuB7WS_A21ufnzTSoUBIowi_CjcXSYfXBVTC4cxTPAoTBKaMzcirZjKOPl9f_a6lhJqs5ab7r3dWc9davCsCF6aNEhuCi0wm9wjp97c4Ft_wvlOz1jmEKHfHjcDFYSCN3PQG_rKvaAfJmmnITSQ8rmRvYpux4HfN_aZILrxpMqgcAaZNC7SP7Y5d-BKZ0ataCtvjpFDIif9NHQ1h4omJ-e7qnmHgyTSqSIiVdmu6hpi_fSrNeRlijmXk7Y0eyR_HI7euk4MjBS336ajg'
-      },
-      {
-        'title': 'Trance',
-        'subtitle': 'Metro Boomin, Travis Scott, Young Thug',
-        'image': 'https://lh3.googleusercontent.com/aida-public/AB6AXuCOOMqNLr6PBQxHjS6wZAUjKg-sYNGoddI-VwsgvSe4k-MRBO_SpW9-MiFcQytcIou3Gc2jdev2veXvEXdfDDZml4CpVg8gvkkuTH_vrVLuGnOvA8FzlV3SGuAN6dNO0VlChiC94iqJeeuLHu0evJhls89dsJLvM5L1oGFXQ6miJc37m-ymTV5-Smt0kWwkQz-9B0onNnno-rjCIcTPLCLeGMCWi4DvjXXHZQQ32D1cMxhF-u-n4z8DqZlUoRZW07upEUnJ28SdpHwJ'
-      },
-      {
-        'title': 'Surround Sound',
-        'subtitle': 'JID, 21 Savage, Baby Tate',
-        'image': 'https://lh3.googleusercontent.com/aida-public/AB6AXuC_BKZl28t4LGxz7aBZwg2Nb8EhZ2N7McJ13Gmtsy1sJIzXZe50qKmy0N5JT88-Mp0CPINW-seELFfr7597xi3vlLJw-TEGyC_hJkgRPmgNOaPJjgay23D5LhMxSffh3YfoQAhEjETh4m3AN66B6ps0Ej6j0a5pf5Ibt0W6F7Bt7fwn95p3pEi67ktvDIpGI4iAUs_dAuocykq7VQx2io84_MYT4Ro1_bYBNZouLeV74GTf673OuOh0HOpCFhYJdc0x_MMyKriGJfA3'
-      },
-    ];
+/// Downloads section that uses real data from the DownloadService.
+class _DownloadsSection extends ConsumerWidget {
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final downloadedSongs = ref.watch(downloadedSongsProvider);
+    final audioService = ref.watch(audioServiceProvider);
 
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 24.0),
@@ -320,94 +309,202 @@ class LibraryScreen extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             crossAxisAlignment: CrossAxisAlignment.end,
             children: [
-              const Text(
-                'Recent Downloads',
-                style: TextStyle(
-                  fontFamily: 'Plus Jakarta Sans',
-                  fontWeight: FontWeight.w800,
-                  fontSize: 24,
-                ),
+              Row(
+                children: [
+                  const Icon(LucideIcons.arrowDownCircle, size: 22, color: Colors.greenAccent),
+                  const SizedBox(width: 10),
+                  const Text(
+                    'Downloads',
+                    style: TextStyle(
+                      fontFamily: 'Plus Jakarta Sans',
+                      fontWeight: FontWeight.w800,
+                      fontSize: 24,
+                    ),
+                  ),
+                ],
               ),
-              Text(
-                'SEE ALL',
-                style: TextStyle(
-                  color: Theme.of(context).colorScheme.primary,
-                  fontWeight: FontWeight.bold,
-                  fontSize: 12,
-                  letterSpacing: 1.5,
+              downloadedSongs.when(
+                data: (songs) => Text(
+                  '${songs.length} songs',
+                  style: TextStyle(
+                    color: Theme.of(context).colorScheme.primary,
+                    fontWeight: FontWeight.bold,
+                    fontSize: 12,
+                    letterSpacing: 1.5,
+                  ),
                 ),
+                loading: () => const SizedBox.shrink(),
+                error: (_, __) => const SizedBox.shrink(),
               ),
             ],
           ),
           const SizedBox(height: 16),
-          ...downloads.map((download) => _buildDownloadItem(
-            title: download['title']!,
-            subtitle: download['subtitle']!,
-            imageUrl: download['image']!,
-            context: context,
-          )),
+          downloadedSongs.when(
+            data: (songs) {
+              if (songs.isEmpty) {
+                return Container(
+                  padding: const EdgeInsets.symmetric(vertical: 48),
+                  width: double.infinity,
+                  decoration: BoxDecoration(
+                    color: const Color(0xFF1A1A1A),
+                    borderRadius: BorderRadius.circular(16),
+                    border: Border.all(color: Colors.white10),
+                  ),
+                  child: Column(
+                    children: [
+                      Icon(LucideIcons.download, size: 40, color: Colors.white.withOpacity(0.2)),
+                      const SizedBox(height: 16),
+                      Text(
+                        'No downloads yet',
+                        style: TextStyle(
+                          fontFamily: 'Plus Jakarta Sans',
+                          fontWeight: FontWeight.w600,
+                          fontSize: 18,
+                          color: Colors.white.withOpacity(0.5),
+                        ),
+                      ),
+                      const SizedBox(height: 8),
+                      Text(
+                        'Tap the download icon on any song\nto save it for offline listening.',
+                        textAlign: TextAlign.center,
+                        style: TextStyle(
+                          fontSize: 13,
+                          color: Colors.white.withOpacity(0.3),
+                        ),
+                      ),
+                    ],
+                  ),
+                );
+              }
+              return Column(
+                children: songs.asMap().entries.map((entry) {
+                  final index = entry.key;
+                  final song = entry.value;
+                  return _DownloadedSongTile(
+                    song: song,
+                    onPlay: () => audioService.playQueue(songs, initialIndex: index),
+                    onDelete: () async {
+                      final downloadService = ref.read(downloadServiceProvider);
+                      await downloadService.deleteDownload(song.id);
+                      ref.invalidate(downloadedSongsProvider);
+                    },
+                  );
+                }).toList(),
+              );
+            },
+            loading: () => const Center(
+              child: Padding(
+                padding: EdgeInsets.all(32.0),
+                child: CircularProgressIndicator(),
+              ),
+            ),
+            error: (e, _) => Center(child: Text('Error: $e')),
+          ),
         ],
       ),
     );
   }
+}
 
-  Widget _buildDownloadItem({required String title, required String subtitle, required String imageUrl, required BuildContext context}) {
+class _DownloadedSongTile extends StatelessWidget {
+  final Song song;
+  final VoidCallback onPlay;
+  final VoidCallback onDelete;
+
+  const _DownloadedSongTile({
+    required this.song,
+    required this.onPlay,
+    required this.onDelete,
+  });
+
+  @override
+  Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.only(bottom: 16.0),
-      child: Row(
-        children: [
-          Container(
-            width: 64,
-            height: 64,
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(8),
-              color: const Color(0xFF262626), // surface-container-highest
-            ),
-            clipBehavior: Clip.antiAlias,
-            child: Image.network(imageUrl, fit: BoxFit.cover),
+      padding: const EdgeInsets.only(bottom: 12.0),
+      child: GestureDetector(
+        onTap: onPlay,
+        child: Container(
+          padding: const EdgeInsets.all(12),
+          decoration: BoxDecoration(
+            color: const Color(0xFF1A1A1A),
+            borderRadius: BorderRadius.circular(12),
+            border: Border.all(color: Colors.white10),
           ),
-          const SizedBox(width: 16),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  title,
-                  style: const TextStyle(
-                    fontFamily: 'Plus Jakarta Sans',
-                    fontWeight: FontWeight.bold,
-                    fontSize: 16,
-                  ),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
+          child: Row(
+            children: [
+              ClipRRect(
+                borderRadius: BorderRadius.circular(8),
+                child: song.coverImage != null
+                    ? Image.network(
+                        song.coverImage!,
+                        width: 52,
+                        height: 52,
+                        fit: BoxFit.cover,
+                        errorBuilder: (_, __, ___) => _placeholderArt(),
+                      )
+                    : _placeholderArt(),
+              ),
+              const SizedBox(width: 14),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      song.title,
+                      style: const TextStyle(
+                        fontFamily: 'Plus Jakarta Sans',
+                        fontWeight: FontWeight.bold,
+                        fontSize: 15,
+                      ),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                    const SizedBox(height: 3),
+                    Text(
+                      song.artist,
+                      style: const TextStyle(
+                        color: Color(0xFFADAAAA),
+                        fontSize: 12,
+                      ),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ],
                 ),
-                const SizedBox(height: 4),
-                Text(
-                  subtitle,
-                  style: const TextStyle(
-                    color: Color(0xFFADAAAA), // on-surface-variant
-                    fontSize: 12,
+              ),
+              const SizedBox(width: 8),
+              const Icon(Icons.download_done, color: Colors.greenAccent, size: 20),
+              PopupMenuButton<String>(
+                icon: const Icon(Icons.more_vert, color: Color(0xFFADAAAA), size: 20),
+                onSelected: (value) {
+                  if (value == 'delete') onDelete();
+                },
+                itemBuilder: (context) => [
+                  const PopupMenuItem(
+                    value: 'delete',
+                    child: Row(
+                      children: [
+                        Icon(LucideIcons.trash2, size: 16, color: Colors.redAccent),
+                        SizedBox(width: 8),
+                        Text('Remove Download'),
+                      ],
+                    ),
                   ),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                ),
-              ],
-            ),
+                ],
+              ),
+            ],
           ),
-          const SizedBox(width: 8),
-          Icon(
-            Icons.download_done,
-            color: Theme.of(context).colorScheme.primary,
-            size: 24,
-          ),
-          IconButton(
-            padding: EdgeInsets.zero,
-            alignment: Alignment.centerRight,
-            icon: const Icon(Icons.more_vert, color: Color(0xFFADAAAA)),
-            onPressed: () {},
-          ),
-        ],
+        ),
       ),
+    );
+  }
+
+  Widget _placeholderArt() {
+    return Container(
+      width: 52,
+      height: 52,
+      color: const Color(0xFF262626),
+      child: const Icon(LucideIcons.music, color: Colors.white54, size: 24),
     );
   }
 }
