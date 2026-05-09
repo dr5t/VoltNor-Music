@@ -11,6 +11,7 @@ import '../theme/app_theme.dart';
 import '../widgets/add_to_playlist_sheet.dart';
 import '../widgets/permission_dialog.dart';
 import '../models/song.dart';
+import 'admin_panel_screen.dart';
 
 class HomeScreen extends ConsumerWidget {
   const HomeScreen({super.key});
@@ -72,18 +73,21 @@ class HomeScreen extends ConsumerWidget {
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     crossAxisAlignment: CrossAxisAlignment.center,
                     children: [
-                      Row(
-                        children: [
-                          Icon(LucideIcons.audioLines, color: theme.colorScheme.onSurface, size: 20),
-                          const SizedBox(width: 12),
-                          Text(
-                            'Volt.Atelier',
-                            style: textTheme.titleLarge?.copyWith(
-                              fontStyle: FontStyle.italic,
-                              fontWeight: FontWeight.w600,
+                      GestureDetector(
+                        onLongPress: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const AdminPanelScreen())),
+                        child: Row(
+                          children: [
+                            Icon(LucideIcons.audioLines, color: theme.colorScheme.onSurface, size: 20),
+                            const SizedBox(width: 12),
+                            Text(
+                              'Volt.Atelier',
+                              style: textTheme.titleLarge?.copyWith(
+                                fontStyle: FontStyle.italic,
+                                fontWeight: FontWeight.w600,
+                              ),
                             ),
-                          ),
-                        ],
+                          ],
+                        ),
                       ),
                       CircleAvatar(
                         radius: 14,
