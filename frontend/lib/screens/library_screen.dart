@@ -479,14 +479,34 @@ class _DownloadsSection extends ConsumerWidget {
                 children: songs.asMap().entries.map((entry) {
                   final index = entry.key;
                   final song = entry.value;
-                  return _DownloadedSongTile(
+                  return SongRow(
                     song: song,
                     onPlay: () => audioService.playQueue(songs, initialIndex: index),
-                    onDelete: () async {
-                      final downloadService = ref.read(downloadServiceProvider);
-                      await downloadService.deleteDownload(song.id);
-                      ref.invalidate(downloadedSongsProvider);
-                    },
+                    actions: [
+                      const Icon(Icons.download_done, color: Colors.greenAccent, size: 20),
+                      PopupMenuButton<String>(
+                        icon: const Icon(Icons.more_vert, color: Color(0xFFADAAAA), size: 20),
+                        onSelected: (value) async {
+                          if (value == 'delete') {
+                            final downloadService = ref.read(downloadServiceProvider);
+                            await downloadService.deleteDownload(song.id);
+                            ref.invalidate(downloadedSongsProvider);
+                          }
+                        },
+                        itemBuilder: (context) => [
+                          const PopupMenuItem(
+                            value: 'delete',
+                            child: Row(
+                              children: [
+                                Icon(LucideIcons.trash2, size: 16, color: Colors.redAccent),
+                                SizedBox(width: 8),
+                                Text('Remove Download'),
+                              ],
+                            ),
+                          ),
+                        ],
+                      ),
+                    ],
                   );
                 }).toList(),
               );
@@ -505,108 +525,6 @@ class _DownloadsSection extends ConsumerWidget {
   }
 }
 
-class _DownloadedSongTile extends StatelessWidget {
-  final Song song;
-  final VoidCallback onPlay;
-  final VoidCallback onDelete;
-
-  const _DownloadedSongTile({
-    required this.song,
-    required this.onPlay,
-    required this.onDelete,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 12.0),
-      child: GestureDetector(
-        onTap: onPlay,
-        child: Container(
-          padding: const EdgeInsets.all(12),
-          decoration: BoxDecoration(
-            color: const Color(0xFF1A1A1A),
-            borderRadius: BorderRadius.circular(12),
-            border: Border.all(color: Colors.white10),
-          ),
-          child: Row(
-            children: [
-              ClipRRect(
-                borderRadius: BorderRadius.circular(8),
-                child: song.coverImage != null
-                    ? Image.network(
-                        song.coverImage!,
-                        width: 52,
-                        height: 52,
-                        fit: BoxFit.cover,
-                        errorBuilder: (_, __, ___) => _placeholderArt(),
-                      )
-                    : _placeholderArt(),
-              ),
-              const SizedBox(width: 14),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      song.title,
-                      style: const TextStyle(
-                        fontFamily: 'Plus Jakarta Sans',
-                        fontWeight: FontWeight.bold,
-                        fontSize: 15,
-                      ),
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                    ),
-                    const SizedBox(height: 3),
-                    Text(
-                      song.artist,
-                      style: const TextStyle(
-                        color: Color(0xFFADAAAA),
-                        fontSize: 12,
-                      ),
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                    ),
-                  ],
-                ),
-              ),
-              const SizedBox(width: 8),
-              const Icon(Icons.download_done, color: Colors.greenAccent, size: 20),
-              PopupMenuButton<String>(
-                icon: const Icon(Icons.more_vert, color: Color(0xFFADAAAA), size: 20),
-                onSelected: (value) {
-                  if (value == 'delete') onDelete();
-                },
-                itemBuilder: (context) => [
-                  const PopupMenuItem(
-                    value: 'delete',
-                    child: Row(
-                      children: [
-                        Icon(LucideIcons.trash2, size: 16, color: Colors.redAccent),
-                        SizedBox(width: 8),
-                        Text('Remove Download'),
-                      ],
-                    ),
-                  ),
-                ],
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-
-  Widget _placeholderArt() {
-    return Container(
-      width: 52,
-      height: 52,
-      color: const Color(0xFF262626),
-      child: const Icon(LucideIcons.music, color: Colors.white54, size: 24),
-    );
-  }
-}
 
 class _RecentlyPlayedSection extends ConsumerWidget {
   @override
