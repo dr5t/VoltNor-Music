@@ -24,7 +24,8 @@ subprojects {
 }
 
 subprojects {
-    afterEvaluate {
+    val project = this
+    val fixNamespace = {
         if (project.extensions.findByName("android") != null) {
             project.extensions.configure<com.android.build.gradle.BaseExtension>("android") {
                 if (namespace == null) {
@@ -32,6 +33,11 @@ subprojects {
                 }
             }
         }
+    }
+    if (project.state.executed) {
+        fixNamespace()
+    } else {
+        project.afterEvaluate { fixNamespace() }
     }
 }
 
