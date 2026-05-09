@@ -156,7 +156,7 @@ class _SignupScreenState extends ConsumerState<SignupScreen>
                       end: Alignment.bottomCenter,
                       colors: [
                         Colors.transparent,
-                        VoltAtelierColors.background.withValues(alpha: 0.6),
+                        VoltAtelierColors.background.withOpacity(0.6),
                         VoltAtelierColors.background,
                       ],
                       stops: const [0.0, 0.5, 1.0],
@@ -174,7 +174,7 @@ class _SignupScreenState extends ConsumerState<SignupScreen>
               height: MediaQuery.of(context).size.width * 0.6,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                color: VoltAtelierColors.primaryContainer.withValues(alpha: 0.05),
+                color: VoltAtelierColors.primaryContainer.withOpacity(0.05),
               ),
               child: BackdropFilter(
                 filter: ImageFilter.blur(sigmaX: 120, sigmaY: 120),
@@ -228,9 +228,9 @@ class _SignupScreenState extends ConsumerState<SignupScreen>
                           Container(
                             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
                             decoration: BoxDecoration(
-                              color: Colors.redAccent.withValues(alpha: 0.12),
+                              color: Colors.redAccent.withOpacity(0.12),
                               borderRadius: BorderRadius.circular(12),
-                              border: Border.all(color: Colors.redAccent.withValues(alpha: 0.3)),
+                              border: Border.all(color: Colors.redAccent.withOpacity(0.3)),
                             ),
                             child: Row(
                               children: [

@@ -31,7 +31,7 @@ class SubscriptionScreen extends StatelessWidget {
               'Listen without limits on your terms.',
               style: TextStyle(
                 fontSize: 16,
-                color: Colors.white.withValues(alpha: 0.7),
+                color: Colors.white.withOpacity(0.7),
               ),
               textAlign: TextAlign.center,
             ),
@@ -94,7 +94,7 @@ class SubscriptionScreen extends StatelessWidget {
         border: isPopular ? Border.all(color: const Color(0xFF7A5AF8), width: 2) : null,
         boxShadow: isPopular ? [
           BoxShadow(
-            color: const Color(0xFF7A5AF8).withValues(alpha: 0.2),
+            color: const Color(0xFF7A5AF8).withOpacity(0.2),
             blurRadius: 20,
             offset: const Offset(0, 5),
           )
@@ -124,7 +124,7 @@ class SubscriptionScreen extends StatelessWidget {
               Text(price, style: const TextStyle(fontSize: 36, fontWeight: FontWeight.bold, color: Colors.white)),
               Padding(
                 padding: const EdgeInsets.only(bottom: 6, left: 4),
-                child: Text(period, style: TextStyle(color: Colors.white.withValues(alpha: 0.7))),
+                child: Text(period, style: TextStyle(color: Colors.white.withOpacity(0.7))),
               ),
             ],
           ),

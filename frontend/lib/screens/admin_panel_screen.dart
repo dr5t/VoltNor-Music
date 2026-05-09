@@ -306,9 +306,9 @@ class _AdminPanelScreenState extends ConsumerState<AdminPanelScreen>
                   Container(
                     padding: const EdgeInsets.all(32),
                     decoration: BoxDecoration(
-                      color: Colors.redAccent.withValues(alpha: 0.1),
+                      color: Colors.redAccent.withOpacity(0.1),
                       shape: BoxShape.circle,
-                      border: Border.all(color: Colors.redAccent.withValues(alpha: 0.2), width: 2),
+                      border: Border.all(color: Colors.redAccent.withOpacity(0.2), width: 2),
                     ),
                     child: const Icon(LucideIcons.shieldAlert, size: 48, color: Colors.redAccent),
                   ),
@@ -789,7 +789,7 @@ class _AdminPanelScreenState extends ConsumerState<AdminPanelScreen>
           labelStyle: VoltAtelierTextStyles.bodySmall,
           prefixIcon: Icon(icon, size: 18, color: VoltAtelierColors.onSurfaceVariant),
           filled: true,
-          fillColor: VoltAtelierColors.background.withValues(alpha: 0.3),
+          fillColor: VoltAtelierColors.background.withOpacity(0.3),
           contentPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
           border: OutlineInputBorder(
             borderRadius: BorderRadius.circular(16),

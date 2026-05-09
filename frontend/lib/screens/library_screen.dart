@@ -24,7 +24,7 @@ class LibraryScreen extends ConsumerWidget {
           child: Container(
             decoration: BoxDecoration(
               shape: BoxShape.circle,
-              border: Border.all(color: VoltAtelierColors.primary.withValues(alpha: 0.3), width: 1.5),
+              border: Border.all(color: VoltAtelierColors.primary.withOpacity(0.3), width: 1.5),
             ),
             padding: const EdgeInsets.all(2),
             child: CircleAvatar(
@@ -273,7 +273,7 @@ class LibraryScreen extends ConsumerWidget {
           decoration: BoxDecoration(
             shape: BoxShape.circle,
             border: Border.all(
-              color: Theme.of(context).colorScheme.primary.withValues(alpha: 0.2),
+              color: Theme.of(context).colorScheme.primary.withOpacity(0.2),
               width: 2,
             ),
           ),
@@ -355,7 +355,7 @@ class _DownloadsSection extends ConsumerWidget {
                   ),
                   child: Column(
                     children: [
-                      Icon(LucideIcons.download, size: 40, color: Colors.white.withValues(alpha: 0.2)),
+                      Icon(LucideIcons.download, size: 40, color: Colors.white.withOpacity(0.2)),
                       const SizedBox(height: 16),
                       Text(
                         'No downloads yet',
@@ -363,7 +363,7 @@ class _DownloadsSection extends ConsumerWidget {
                           fontFamily: 'Plus Jakarta Sans',
                           fontWeight: FontWeight.w600,
                           fontSize: 18,
-                          color: Colors.white.withValues(alpha: 0.5),
+                          color: Colors.white.withOpacity(0.5),
                         ),
                       ),
                       const SizedBox(height: 8),
@@ -372,7 +372,7 @@ class _DownloadsSection extends ConsumerWidget {
                         textAlign: TextAlign.center,
                         style: TextStyle(
                           fontSize: 13,
-                          color: Colors.white.withValues(alpha: 0.3),
+                          color: Colors.white.withOpacity(0.3),
                         ),
                       ),
                     ],

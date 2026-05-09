@@ -79,7 +79,7 @@ class ScaffoldWithBottomPlayer extends StatelessWidget {
               end: Alignment.topCenter,
               colors: [
                 Colors.black,
-                Colors.black.withValues(alpha: 0.9),
+                Colors.black.withOpacity(0.9),
                 Colors.transparent,
               ],
             ),

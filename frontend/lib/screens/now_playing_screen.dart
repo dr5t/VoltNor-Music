@@ -79,8 +79,8 @@ class NowPlayingScreen extends ConsumerWidget {
                 begin: Alignment.topCenter,
                 end: Alignment.bottomCenter,
                 colors: [
-                  Colors.black.withValues(alpha: 0.5),
-                  Colors.black.withValues(alpha: 0.8),
+                  Colors.black.withOpacity(0.5),
+                  Colors.black.withOpacity(0.8),
                   Colors.black,
                 ],
               ),
@@ -103,7 +103,7 @@ class NowPlayingScreen extends ConsumerWidget {
                         borderRadius: BorderRadius.circular(20),
                         boxShadow: [
                           BoxShadow(
-                            color: Colors.black.withValues(alpha: 0.5),
+                            color: Colors.black.withOpacity(0.5),
                             blurRadius: 30,
                             offset: const Offset(0, 15),
                           )
@@ -161,7 +161,7 @@ class NowPlayingScreen extends ConsumerWidget {
                               currentSong.artist,
                               style: TextStyle(
                                 fontSize: 18,
-                                color: Colors.white.withValues(alpha: 0.7),
+                                color: Colors.white.withOpacity(0.7),
                               ),
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
@@ -185,7 +185,7 @@ class NowPlayingScreen extends ConsumerWidget {
                       thumbShape: const RoundSliderThumbShape(enabledThumbRadius: 6),
                       overlayShape: const RoundSliderOverlayShape(overlayRadius: 14),
                       activeTrackColor: Colors.white,
-                      inactiveTrackColor: Colors.white.withValues(alpha: 0.2),
+                      inactiveTrackColor: Colors.white.withOpacity(0.2),
                       thumbColor: Colors.white,
                     ),
                     child: Slider(
@@ -204,11 +204,11 @@ class NowPlayingScreen extends ConsumerWidget {
                       children: [
                         Text(
                           _formatDuration(positionData?.position),
-                          style: TextStyle(fontSize: 12, color: Colors.white.withValues(alpha: 0.7)),
+                          style: TextStyle(fontSize: 12, color: Colors.white.withOpacity(0.7)),
                         ),
                         Text(
                           _formatDuration(positionData?.duration),
-                          style: TextStyle(fontSize: 12, color: Colors.white.withValues(alpha: 0.7)),
+                          style: TextStyle(fontSize: 12, color: Colors.white.withOpacity(0.7)),
                         ),
                       ],
                     ),
@@ -220,7 +220,7 @@ class NowPlayingScreen extends ConsumerWidget {
                     children: [
                       IconButton(
                         icon: const Icon(LucideIcons.shuffle, size: 24),
-                        color: Colors.white.withValues(alpha: 0.7),
+                        color: Colors.white.withOpacity(0.7),
                         onPressed: () {},
                       ),
                       IconButton(
@@ -263,7 +263,7 @@ class NowPlayingScreen extends ConsumerWidget {
                       ),
                       IconButton(
                         icon: const Icon(LucideIcons.repeat, size: 24),
-                        color: Colors.white.withValues(alpha: 0.7),
+                        color: Colors.white.withOpacity(0.7),
                         onPressed: () {},
                       ),
                     ],
@@ -342,7 +342,7 @@ class _CachingIndicator extends ConsumerWidget {
       return Container(
         padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
         decoration: BoxDecoration(
-          color: VoltAtelierColors.primary.withValues(alpha: 0.2),
+          color: VoltAtelierColors.primary.withOpacity(0.2),
           borderRadius: BorderRadius.circular(12),
         ),
         child: Row(
