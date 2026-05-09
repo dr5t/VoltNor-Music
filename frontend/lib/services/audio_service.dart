@@ -3,6 +3,7 @@ import 'package:just_audio/just_audio.dart';
 import 'package:audio_service/audio_service.dart';
 import 'package:rxdart/rxdart.dart';
 import '../models/song.dart';
+import '../providers/providers.dart';
 import 'cache_service.dart';
 
 // Provides a global singleton AudioPlayer
@@ -86,10 +87,6 @@ final audioServiceProvider = Provider<AudioService>((ref) {
     ref.watch(audioPlayerProvider),
     ref.watch(cacheServiceProvider),
   );
-});
-
-final cacheServiceProvider = Provider<CacheService>((ref) {
-  return CacheService();
 });
 
 // We can expose the current playing song through a stream derived from just_audio's sequenceStateStream
