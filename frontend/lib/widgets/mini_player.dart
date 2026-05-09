@@ -99,6 +99,22 @@ class MiniPlayer extends ConsumerWidget {
                 ],
               ),
             ),
+            Consumer(
+              builder: (context, ref, child) {
+                final likedSongs = ref.watch(likedSongsProvider).value ?? [];
+                final isLiked = likedSongs.any((s) => s.id == currentSong.id);
+                return IconButton(
+                  icon: Icon(
+                    isLiked ? Icons.favorite : Icons.favorite_border,
+                    color: isLiked ? Colors.pinkAccent : Colors.white54,
+                    size: 20,
+                  ),
+                  onPressed: () {
+                    ref.read(likedSongsProvider.notifier).toggleLike(currentSong);
+                  },
+                );
+              },
+            ),
             StreamBuilder<bool>(
               stream: audioPlayer.playingStream,
               builder: (context, snapshot) {

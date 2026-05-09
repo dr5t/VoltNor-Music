@@ -9,13 +9,17 @@ import 'cache_service.dart';
 final audioPlayerProvider = Provider<AudioPlayer>((ref) {
   final player = AudioPlayer();
   
-  // Listen to song changes to trigger background caching
+  // Listen to song changes to trigger background caching and recently played
   player.sequenceStateStream.listen((state) {
     if (state != null && state.currentSource != null) {
       final mediaItem = state.currentSource!.tag as MediaItem;
       final song = Song.fromMediaItem(mediaItem);
+      
       final cacheService = ref.read(cacheServiceProvider);
       cacheService.onSongPlayed(song);
+
+      // Record in recently played history
+      ref.read(recentlyPlayedProvider.notifier).addToHistory(song);
     }
   });
 

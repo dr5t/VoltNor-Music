@@ -57,12 +57,107 @@ class LibraryScreen extends ConsumerWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             const SizedBox(height: 24),
+            _buildLikedSongsShortcut(context, ref),
+            const SizedBox(height: 32),
+            _RecentlyPlayedSection(),
+            const SizedBox(height: 40),
             _buildPlaylistsSection(context),
             const SizedBox(height: 40),
             _buildYourArtistsSection(context),
             const SizedBox(height: 40),
             _DownloadsSection(),
           ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildLikedSongsShortcut(BuildContext context, WidgetRef ref) {
+    final likedSongsCount = ref.watch(likedSongsProvider).value?.length ?? 0;
+    
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 24.0),
+      child: GestureDetector(
+        onTap: () {
+          final songs = ref.read(likedSongsProvider).value;
+          if (songs != null && songs.isNotEmpty) {
+             ref.read(audioServiceProvider).playQueue(songs);
+          }
+        },
+        child: Container(
+          height: 120,
+          decoration: BoxDecoration(
+            gradient: LinearGradient(
+              colors: [
+                const Color(0xFF6366F1),
+                const Color(0xFFA855F7),
+                const Color(0xFFEC4899),
+              ],
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
+            ),
+            borderRadius: BorderRadius.circular(28),
+            boxShadow: [
+              BoxShadow(
+                color: Colors.pink.withOpacity(0.2),
+                blurRadius: 24,
+                offset: const Offset(0, 12),
+              )
+            ],
+          ),
+          child: Stack(
+            children: [
+              Positioned(
+                right: -20,
+                bottom: -20,
+                child: Icon(
+                  Icons.favorite,
+                  size: 140,
+                  color: Colors.white.withOpacity(0.1),
+                ),
+              ),
+              Padding(
+                padding: const EdgeInsets.all(24.0),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    const Text(
+                      'Liked Songs',
+                      style: TextStyle(
+                        fontFamily: 'Plus Jakarta Sans',
+                        fontWeight: FontWeight.w900,
+                        fontSize: 26,
+                        color: Colors.white,
+                        letterSpacing: -0.5,
+                      ),
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      '$likedSongsCount songs',
+                      style: TextStyle(
+                        fontSize: 15,
+                        color: Colors.white.withOpacity(0.9),
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              const Positioned(
+                right: 24,
+                top: 0,
+                bottom: 0,
+                child: Center(
+                  child: CircleAvatar(
+                    backgroundColor: Colors.white,
+                    radius: 26,
+                    child: Icon(LucideIcons.play, color: Color(0xFFEC4899), size: 24),
+                  ),
+                ),
+              )
+            ],
+          ),
         ),
       ),
     );

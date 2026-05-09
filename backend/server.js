@@ -19,12 +19,7 @@ mongoose
 app.use("/auth", require("./routes/auth"));
 app.use("/songs", require("./routes/songs"));
 app.use("/playlist", require("./routes/playlists"));
-
-// POST /like-song/:id - Basic placeholder route for liking a song
-app.post("/like-song/:id", async (req, res) => {
-  // Ideally this would verify JWT and add to user's liked_songs
-  res.json({ message: "Song liked", song_id: req.params.id });
-});
+app.use("/user", require("./routes/user"));
 
 app.get("/", (req, res) => {
   res.send("Shaurya Music App API is running...");

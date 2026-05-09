@@ -186,4 +186,29 @@ class ApiService {
     final response = await dio.get('/songs/stats');
     return response.data;
   }
+
+  // User Features (Liked Songs & Recently Played)
+  Future<List<Song>> fetchLikedSongs() async {
+    final response = await dio.get('/user/liked-songs');
+    final List<dynamic> data = response.data;
+    return data.map((json) => Song.fromJson(json)).toList();
+  }
+
+  Future<void> toggleLikeSong(String songId, bool shouldLike) async {
+    if (shouldLike) {
+      await dio.post('/user/like-song/$songId');
+    } else {
+      await dio.delete('/user/like-song/$songId');
+    }
+  }
+
+  Future<List<Song>> fetchRecentlyPlayed() async {
+    final response = await dio.get('/user/recently-played');
+    final List<dynamic> data = response.data;
+    return data.map((json) => Song.fromJson(json)).toList();
+  }
+
+  Future<void> addToRecentlyPlayed(String songId) async {
+    await dio.post('/user/recently-played/$songId');
+  }
 }

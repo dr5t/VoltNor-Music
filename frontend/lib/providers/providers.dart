@@ -159,3 +159,67 @@ final isSongCachingProvider = StreamProvider.family<bool, String>((ref, songId) 
   final cacheService = ref.watch(cacheServiceProvider);
   return cacheService.cachingStream.map((set) => set.contains(songId));
 });
+
+// -- User Library Providers --
+
+class LikedSongsNotifier extends AsyncNotifier<List<Song>> {
+  @override
+  Future<List<Song>> build() async {
+    final api = ref.watch(apiServiceProvider);
+    final user = ref.watch(authStateProvider);
+    if (user.asData?.value == null) return [];
+    try {
+      return await api.fetchLikedSongs();
+    } catch (e) {
+      return [];
+    }
+  }
+
+  Future<void> toggleLike(Song song) async {
+    final api = ref.read(apiServiceProvider);
+    final currentSongs = state.asData?.value ?? [];
+    final isLiked = currentSongs.any((s) => s.id == song.id);
+
+    // Optimistic update
+    if (isLiked) {
+      state = AsyncValue.data(currentSongs.where((s) => s.id != song.id).toList());
+    } else {
+      state = AsyncValue.data([song, ...currentSongs]);
+    }
+
+    try {
+      await api.toggleLikeSong(song.id, !isLiked);
+    } catch (e) {
+      // Revert on error
+      ref.invalidateSelf();
+    }
+  }
+}
+
+final likedSongsProvider = AsyncNotifierProvider<LikedSongsNotifier, List<Song>>(LikedSongsNotifier.new);
+
+class RecentlyPlayedNotifier extends AsyncNotifier<List<Song>> {
+  @override
+  Future<List<Song>> build() async {
+    final api = ref.watch(apiServiceProvider);
+    final user = ref.watch(authStateProvider);
+    if (user.asData?.value == null) return [];
+    try {
+      return await api.fetchRecentlyPlayed();
+    } catch (e) {
+      return [];
+    }
+  }
+
+  Future<void> addToHistory(Song song) async {
+    final api = ref.read(apiServiceProvider);
+    try {
+      await api.addToRecentlyPlayed(song.id);
+      ref.invalidateSelf();
+    } catch (e) {
+      // Log or ignore
+    }
+  }
+}
+
+final recentlyPlayedProvider = AsyncNotifierProvider<RecentlyPlayedNotifier, List<Song>>(RecentlyPlayedNotifier.new);
