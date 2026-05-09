@@ -445,6 +445,120 @@ class _AdminPanelScreenState extends ConsumerState<AdminPanelScreen>
     );
   }
 
+  Widget _buildLibraryTab() {
+    return Column(
+      children: [
+        Padding(
+          padding: const EdgeInsets.all(24),
+          child: TextField(
+            controller: _librarySearchController,
+            onChanged: (val) => _searchLibrary(val),
+            style: VoltAtelierTextStyles.input,
+            decoration: InputDecoration(
+              hintText: 'Search the entire sonic library...',
+              hintStyle: VoltAtelierTextStyles.inputHint,
+              prefixIcon: const Icon(LucideIcons.search, size: 20, color: VoltAtelierColors.primary),
+              suffixIcon: _isSearchingLibrary 
+                ? const Padding(
+                    padding: EdgeInsets.all(12),
+                    child: SizedBox(width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 2)),
+                  )
+                : null,
+              filled: true,
+              fillColor: VoltAtelierColors.background.withOpacity(0.3),
+              border: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(16),
+                borderSide: const BorderSide(color: VoltAtelierColors.outlineVariant, width: 1),
+              ),
+              enabledBorder: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(16),
+                borderSide: const BorderSide(color: VoltAtelierColors.outlineVariant, width: 1),
+              ),
+              focusedBorder: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(16),
+                borderSide: const BorderSide(color: VoltAtelierColors.primary, width: 1.5),
+              ),
+            ),
+          ),
+        ),
+        Expanded(
+          child: _librarySearchResults.isEmpty && !_isSearchingLibrary
+              ? Center(
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Icon(LucideIcons.music, size: 48, color: VoltAtelierColors.onSurfaceVariant.withOpacity(0.2)),
+                      const SizedBox(height: 16),
+                      Text('No tracks found matching your query.', style: VoltAtelierTextStyles.bodySmall),
+                    ],
+                  ),
+                )
+              : ListView.separated(
+                  padding: const EdgeInsets.symmetric(horizontal: 24, bottom: 24),
+                  itemCount: _librarySearchResults.length,
+                  separatorBuilder: (_, __) => const SizedBox(height: 12),
+                  itemBuilder: (context, index) {
+                    final song = _librarySearchResults[index];
+                    return _buildLibrarySongItem(song);
+                  },
+                ),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildLibrarySongItem(Song song) {
+    return GlassContainer(
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+      child: Row(
+        children: [
+          ClipRRect(
+            borderRadius: BorderRadius.circular(8),
+            child: Image.network(
+              song.coverImage ?? '',
+              width: 48,
+              height: 48,
+              fit: BoxFit.cover,
+              errorBuilder: (_, __, ___) => Container(
+                width: 48,
+                height: 48,
+                color: VoltAtelierColors.surfaceContainer,
+                child: const Icon(LucideIcons.music, size: 24, color: VoltAtelierColors.onSurfaceVariant),
+              ),
+            ),
+          ),
+          const SizedBox(width: 16),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(song.title, style: VoltAtelierTextStyles.cardTitle, maxLines: 1, overflow: TextOverflow.ellipsis),
+                Text(song.artist, style: VoltAtelierTextStyles.cardSubtitle, maxLines: 1, overflow: TextOverflow.ellipsis),
+              ],
+            ),
+          ),
+          Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              IconButton(
+                icon: const Icon(LucideIcons.edit2, size: 18, color: VoltAtelierColors.primary),
+                onPressed: () => _editSong(song),
+              ),
+              IconButton(
+                icon: const Icon(LucideIcons.trash2, size: 18, color: Colors.redAccent),
+                onPressed: () => _confirmDelete(song),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+
+  void _editSong(Song song) {
+     _showStatus('Edit functionality for "${song.title}" coming soon!');
+  }
+
   Widget _buildSingleTab() {
     return SingleChildScrollView(
       padding: const EdgeInsets.all(24),
@@ -595,6 +709,7 @@ class _AdminPanelScreenState extends ConsumerState<AdminPanelScreen>
         _showStatus('✅ Deleted "${song.title}"');
         ref.invalidate(songsProvider);
         _loadStats();
+        _searchLibrary(_librarySearchController.text);
       } catch (e) {
         _showStatus('❌ Delete failed: $e', isError: true);
       }
