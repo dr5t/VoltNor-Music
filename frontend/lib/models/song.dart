@@ -7,6 +7,7 @@ class Song {
   final String fileUrl;
   final String? coverImage;
   final bool isLocal;
+  String? localCachePath;
 
   Song({
     required this.id,
@@ -17,6 +18,7 @@ class Song {
     required this.fileUrl,
     this.coverImage,
     this.isLocal = false,
+    this.localCachePath,
   });
 
   factory Song.fromJson(Map<String, dynamic> json) {
@@ -27,20 +29,38 @@ class Song {
       album: json['album'],
       duration: json['duration'],
       fileUrl: json['file_url'] ?? '',
+      coverImage: json['cover_image'],
     );
   }
 
+  Map<String, dynamic> toJson() => {
+        'id': id,
+        'title': title,
+        'artist': artist,
+        'album': album,
+        'duration': duration,
+        'file_url': fileUrl,
+        'cover_image': coverImage,
+        'is_local': isLocal,
+      };
+
   factory Song.fromSongModel(dynamic songModel) {
-    // songModel is expected to be on_audio_query's SongModel
     return Song(
       id: songModel.id.toString(),
       title: songModel.title,
       artist: songModel.artist ?? 'Unknown Artist',
       album: songModel.album,
       duration: songModel.duration,
-      fileUrl: songModel.data, // This is the file path on device
+      fileUrl: songModel.data,
       isLocal: true,
-      coverImage: null, // We'll handle artwork separately if needed
+      coverImage: null,
     );
+  }
+
+  /// Returns the best URI for playback — local cache/download if available, otherwise the original URL.
+  Uri get playbackUri {
+    if (localCachePath != null) return Uri.file(localCachePath!);
+    if (isLocal) return Uri.file(fileUrl);
+    return Uri.parse(fileUrl);
   }
 }
