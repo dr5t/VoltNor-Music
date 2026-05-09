@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'dart:ui';
+import 'package:lucide_icons/lucide_icons.dart';
 import '../providers/providers.dart';
 import '../theme/app_theme.dart';
 
@@ -123,6 +124,16 @@ class _SignupScreenState extends ConsumerState<SignupScreen>
     }
   }
 
+  Future<void> _socialSignup(String provider) async {
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text('Real $provider signup coming soon!'),
+        backgroundColor: VoltAtelierColors.surfaceContainerHigh,
+        behavior: SnackBarBehavior.floating,
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final passwordStrength = _getPasswordStrength(_passwordController.text);
@@ -131,30 +142,29 @@ class _SignupScreenState extends ConsumerState<SignupScreen>
       backgroundColor: Colors.black,
       body: Stack(
         children: [
-          // Premium Background
+          // Premium Background Gradient
           Positioned.fill(
-            child: Image.asset(
-              'assets/images/premium_music_bg.png',
-              fit: BoxFit.cover,
-              errorBuilder: (_, __, ___) => Image.network(
-                'https://images.unsplash.com/photo-1493225255756-d9584f8606e9?auto=format&fit=crop&q=80&w=2000',
-                fit: BoxFit.cover,
+            child: Container(
+              decoration: const BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
+                  colors: [
+                    Color(0xFF1DB954), // Spotify Green
+                    Color(0xFF191414), // Spotify Black
+                    Colors.black,
+                  ],
+                  stops: [0.0, 0.6, 1.0],
+                ),
               ),
             ),
           ),
+          
+          // Subtle blur layer
           Positioned.fill(
-            child: Container(
-              decoration: BoxDecoration(
-                gradient: LinearGradient(
-                  begin: Alignment.topCenter,
-                  end: Alignment.bottomCenter,
-                  colors: [
-                    Colors.black.withOpacity(0.3),
-                    Colors.black.withOpacity(0.8),
-                    Colors.black,
-                  ],
-                ),
-              ),
+            child: BackdropFilter(
+              filter: ImageFilter.blur(sigmaX: 40, sigmaY: 40),
+              child: Container(color: Colors.black.withOpacity(0.4)),
             ),
           ),
 
@@ -165,13 +175,13 @@ class _SignupScreenState extends ConsumerState<SignupScreen>
                 position: _slideAnimation,
                 child: Center(
                   child: SingleChildScrollView(
-                    padding: const EdgeInsets.symmetric(horizontal: 32.0),
+                    padding: const EdgeInsets.symmetric(horizontal: 24.0),
                     child: Form(
                       key: _formKey,
                       child: Column(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          const SizedBox(height: 24),
+                          const SizedBox(height: 20),
                           // App Logo
                           Hero(
                             tag: 'app_logo',
@@ -181,14 +191,15 @@ class _SignupScreenState extends ConsumerState<SignupScreen>
                                 color: VoltAtelierColors.primary,
                                 shape: BoxShape.circle,
                               ),
-                              child: const Icon(Icons.bolt, color: Colors.black, size: 32),
+                              child: const Icon(LucideIcons.zap, color: Colors.black, size: 40),
                             ),
                           ),
                           const SizedBox(height: 24),
                           Text(
-                            'Sign up to start listening',
+                            'Sign up for free',
                             style: VoltAtelierTextStyles.brandTitleLarge.copyWith(
                               fontSize: 32,
+                              fontWeight: FontWeight.w900,
                               letterSpacing: -1.0,
                             ),
                             textAlign: TextAlign.center,
@@ -196,9 +207,22 @@ class _SignupScreenState extends ConsumerState<SignupScreen>
                           const SizedBox(height: 40),
 
                           // Social Options
-                          _buildSocialButton('Continue with Google', Icons.g_mobiledata),
+                          _buildSocialButton(
+                            'Continue with Google', 
+                            LucideIcons.layers, 
+                            backgroundColor: Colors.white,
+                            textColor: Colors.black,
+                            onPressed: () => _socialSignup('Google'),
+                          ),
                           const SizedBox(height: 12),
-                          _buildSocialButton('Continue with Apple', Icons.apple),
+                          _buildSocialButton(
+                            'Continue with Apple', 
+                            LucideIcons.apple, 
+                            backgroundColor: Colors.black,
+                            textColor: Colors.white,
+                            borderColor: Colors.white.withOpacity(0.5),
+                            onPressed: () => _socialSignup('Apple'),
+                          ),
 
                           const SizedBox(height: 32),
                           Row(
@@ -223,10 +247,17 @@ class _SignupScreenState extends ConsumerState<SignupScreen>
                                 borderRadius: BorderRadius.circular(8),
                                 border: Border.all(color: Colors.redAccent.withOpacity(0.3)),
                               ),
-                              child: Text(
-                                _errorMessage!,
-                                style: const TextStyle(color: Colors.redAccent, fontSize: 13),
-                                textAlign: TextAlign.center,
+                              child: Row(
+                                children: [
+                                  const Icon(LucideIcons.alertCircle, color: Colors.redAccent, size: 16),
+                                  const SizedBox(width: 8),
+                                  Expanded(
+                                    child: Text(
+                                      _errorMessage!,
+                                      style: const TextStyle(color: Colors.redAccent, fontSize: 13),
+                                    ),
+                                  ),
+                                ],
                               ),
                             ),
                             const SizedBox(height: 24),
@@ -236,7 +267,8 @@ class _SignupScreenState extends ConsumerState<SignupScreen>
                           _buildModernTextField(
                             controller: _nameController,
                             label: 'What\'s your name?',
-                            hint: 'Enter your name',
+                            hint: 'What should we call you?',
+                            icon: LucideIcons.user,
                             validator: (val) {
                               if (val == null || val.isEmpty) return 'Please enter your name.';
                               return null;
@@ -249,6 +281,7 @@ class _SignupScreenState extends ConsumerState<SignupScreen>
                             controller: _emailController,
                             label: 'What\'s your email?',
                             hint: 'name@example.com',
+                            icon: LucideIcons.mail,
                             validator: (val) {
                               if (val == null || val.isEmpty) return 'Please enter your email.';
                               if (!val.contains('@')) return 'This email is invalid.';
@@ -261,7 +294,8 @@ class _SignupScreenState extends ConsumerState<SignupScreen>
                           _buildModernTextField(
                             controller: _passwordController,
                             label: 'Create a password',
-                            hint: 'Create a password',
+                            hint: 'Minimum 8 characters',
+                            icon: LucideIcons.lock,
                             isPassword: true,
                             isObscure: _obscurePassword,
                             onToggleVisibility: () => setState(() => _obscurePassword = !_obscurePassword),
@@ -306,6 +340,7 @@ class _SignupScreenState extends ConsumerState<SignupScreen>
                             controller: _confirmPasswordController,
                             label: 'Confirm your password',
                             hint: 'Confirm your password',
+                            icon: LucideIcons.shieldCheck,
                             isPassword: true,
                             isObscure: _obscureConfirm,
                             onToggleVisibility: () => setState(() => _obscureConfirm = !_obscureConfirm),
@@ -331,7 +366,7 @@ class _SignupScreenState extends ConsumerState<SignupScreen>
                               ),
                               child: _isLoading
                                   ? const SizedBox(height: 24, width: 24, child: CircularProgressIndicator(color: Colors.black, strokeWidth: 2))
-                                  : Text('Sign up', style: VoltAtelierTextStyles.buttonPrimary),
+                                  : Text('Create account', style: VoltAtelierTextStyles.buttonPrimary),
                             ),
                           ),
 
@@ -380,6 +415,7 @@ class _SignupScreenState extends ConsumerState<SignupScreen>
     required TextEditingController controller,
     required String label,
     required String hint,
+    required IconData icon,
     bool isPassword = false,
     bool isObscure = false,
     VoidCallback? onToggleVisibility,
@@ -406,30 +442,31 @@ class _SignupScreenState extends ConsumerState<SignupScreen>
             filled: true,
             fillColor: VoltAtelierColors.surfaceContainer.withOpacity(0.5),
             contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
+            prefixIcon: Icon(icon, size: 18, color: VoltAtelierColors.onSurfaceVariant),
             suffixIcon: isPassword
                 ? IconButton(
                     icon: Icon(
-                      isObscure ? Icons.visibility_off_outlined : Icons.visibility_outlined,
+                      isObscure ? LucideIcons.eyeOff : LucideIcons.eye,
                       color: VoltAtelierColors.onSurfaceVariant,
-                      size: 20,
+                      size: 18,
                     ),
                     onPressed: onToggleVisibility,
                   )
                 : null,
             border: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(8),
+              borderRadius: BorderRadius.circular(12),
               borderSide: BorderSide(color: VoltAtelierColors.outlineVariant.withOpacity(0.5)),
             ),
             enabledBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(8),
+              borderRadius: BorderRadius.circular(12),
               borderSide: BorderSide(color: VoltAtelierColors.outlineVariant.withOpacity(0.5)),
             ),
             focusedBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(8),
-              borderSide: const BorderSide(color: Colors.white, width: 1.5),
+              borderRadius: BorderRadius.circular(12),
+              borderSide: const BorderSide(color: VoltAtelierColors.primary, width: 1.5),
             ),
             errorBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(8),
+              borderRadius: BorderRadius.circular(12),
               borderSide: const BorderSide(color: Colors.redAccent, width: 1),
             ),
           ),
@@ -438,24 +475,34 @@ class _SignupScreenState extends ConsumerState<SignupScreen>
     );
   }
 
-  Widget _buildSocialButton(String label, IconData icon) {
+  Widget _buildSocialButton(
+    String label, 
+    IconData icon, {
+    required Color backgroundColor,
+    required Color textColor,
+    Color? borderColor,
+    required VoidCallback onPressed,
+  }) {
     return Container(
       width: double.infinity,
-      height: 52,
+      height: 54,
       child: OutlinedButton(
-        onPressed: () {},
+        onPressed: onPressed,
         style: OutlinedButton.styleFrom(
-          side: const BorderSide(color: VoltAtelierColors.outlineVariant),
+          backgroundColor: backgroundColor,
+          side: BorderSide(color: borderColor ?? Colors.transparent, width: 1),
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(30)),
         ),
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.center,
+        child: Stack(
+          alignment: Alignment.center,
           children: [
-            Icon(icon, color: Colors.white, size: 24),
-            const SizedBox(width: 12),
+            Align(
+              alignment: Alignment.centerLeft,
+              child: Icon(icon, color: textColor, size: 24),
+            ),
             Text(
               label,
-              style: VoltAtelierTextStyles.bodyMediumBold.copyWith(color: Colors.white),
+              style: VoltAtelierTextStyles.bodyMediumBold.copyWith(color: textColor, fontWeight: FontWeight.w900),
             ),
           ],
         ),
