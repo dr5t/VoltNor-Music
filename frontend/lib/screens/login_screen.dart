@@ -24,18 +24,26 @@ class _LoginScreenState extends ConsumerState<LoginScreen>
 
   late AnimationController _animController;
   late Animation<double> _fadeAnimation;
+  late Animation<Offset> _slideAnimation;
 
   @override
   void initState() {
     super.initState();
     _animController = AnimationController(
       vsync: this,
-      duration: const Duration(milliseconds: 800),
+      duration: const Duration(milliseconds: 1000),
     );
     _fadeAnimation = CurvedAnimation(
       parent: _animController,
-      curve: Curves.easeOut,
+      curve: const Interval(0.0, 0.6, curve: Curves.easeOut),
     );
+    _slideAnimation = Tween<Offset>(
+      begin: const Offset(0, 0.05),
+      end: Offset.zero,
+    ).animate(CurvedAnimation(
+      parent: _animController,
+      curve: const Interval(0.2, 1.0, curve: Curves.easeOutCubic),
+    ));
     _animController.forward();
   }
 
@@ -71,9 +79,9 @@ class _LoginScreenState extends ConsumerState<LoginScreen>
       if (mounted) {
         String msg = 'Login failed. Please check your credentials.';
         if (e.toString().contains('Invalid credentials')) {
-          msg = 'Invalid email or password.';
+          msg = 'Incorrect email or password.';
         } else if (e.toString().contains('SocketException') || e.toString().contains('connection')) {
-          msg = 'Cannot connect to server. Check your connection.';
+          msg = 'Server unavailable. Check your connection.';
         }
         setState(() => _errorMessage = msg);
       }
@@ -85,211 +93,194 @@ class _LoginScreenState extends ConsumerState<LoginScreen>
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: VoltAtelierColors.background,
+      backgroundColor: Colors.black,
       body: Stack(
         children: [
-          // Background Gradient
-          Positioned(
-            top: -150,
-            left: -100,
-            child: Container(
-              width: MediaQuery.of(context).size.width * 1.5,
-              height: MediaQuery.of(context).size.width * 1.5,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                color: VoltAtelierColors.primaryContainer.withOpacity(0.08),
-              ),
-              child: BackdropFilter(
-                filter: ImageFilter.blur(sigmaX: 120, sigmaY: 120),
-                child: Container(color: Colors.transparent),
+          // Premium Background Image
+          Positioned.fill(
+            child: Image.asset(
+              'assets/images/premium_music_bg.png', // Assuming user adds it to assets, falling back to network if needed
+              fit: BoxFit.cover,
+              errorBuilder: (_, __, ___) => Image.network(
+                'https://images.unsplash.com/photo-1493225255756-d9584f8606e9?auto=format&fit=crop&q=80&w=2000',
+                fit: BoxFit.cover,
               ),
             ),
           ),
+          // Gradient Overlay for readability
+          Positioned.fill(
+            child: Container(
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: [
+                    Colors.black.withOpacity(0.3),
+                    Colors.black.withOpacity(0.8),
+                    Colors.black,
+                  ],
+                ),
+              ),
+            ),
+          ),
+          
           SafeArea(
             child: FadeTransition(
               opacity: _fadeAnimation,
-              child: SingleChildScrollView(
-                padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 48.0),
-                child: Form(
-                  key: _formKey,
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      const SizedBox(height: 48),
-                      Row(
+              child: SlideTransition(
+                position: _slideAnimation,
+                child: Center(
+                  child: SingleChildScrollView(
+                    padding: const EdgeInsets.symmetric(horizontal: 32.0),
+                    child: Form(
+                      key: _formKey,
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          Container(
-                            padding: const EdgeInsets.all(8),
-                            decoration: BoxDecoration(
-                              color: VoltAtelierColors.primaryContainer,
-                              borderRadius: BorderRadius.circular(12),
+                          // App Logo
+                          Hero(
+                            tag: 'app_logo',
+                            child: Container(
+                              padding: const EdgeInsets.all(12),
+                              decoration: const BoxDecoration(
+                                color: VoltAtelierColors.primary,
+                                shape: BoxShape.circle,
+                              ),
+                              child: const Icon(Icons.bolt, color: Colors.black, size: 40),
                             ),
-                            child: const Icon(Icons.bolt, color: Colors.black, size: 32),
                           ),
-                          const SizedBox(width: 16),
+                          const SizedBox(height: 32),
                           Text(
-                            'Volt Atelier',
-                            style: VoltAtelierTextStyles.brandTitle,
+                            'Log in to Volt',
+                            style: VoltAtelierTextStyles.brandTitleLarge.copyWith(
+                              fontSize: 36,
+                              letterSpacing: -1.5,
+                            ),
+                            textAlign: TextAlign.center,
                           ),
-                        ],
-                      ),
-                      const SizedBox(height: 64),
-                      Text(
-                        'Log in to your\ncreative space',
-                        style: VoltAtelierTextStyles.brandTitleLarge,
-                      ),
-                      const SizedBox(height: 48),
+                          const SizedBox(height: 48),
 
-                      // Error message
-                      if (_errorMessage != null) ...[
-                        Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-                          decoration: BoxDecoration(
-                            color: Colors.redAccent.withOpacity(0.12),
-                            borderRadius: BorderRadius.circular(12),
-                            border: Border.all(color: Colors.redAccent.withOpacity(0.3)),
-                          ),
-                          child: Row(
+                          // Social Login Group
+                          _buildSocialButton('Continue with Google', Icons.g_mobiledata),
+                          const SizedBox(height: 12),
+                          _buildSocialButton('Continue with Apple', Icons.apple),
+                          
+                          const SizedBox(height: 32),
+                          Row(
                             children: [
-                              const Icon(Icons.error_outline, color: Colors.redAccent, size: 18),
-                              const SizedBox(width: 10),
-                              Expanded(
+                              const Expanded(child: Divider(color: VoltAtelierColors.outlineVariant, thickness: 0.5)),
+                              Padding(
+                                padding: const EdgeInsets.symmetric(horizontal: 16),
+                                child: Text('OR', style: VoltAtelierTextStyles.caption.copyWith(color: VoltAtelierColors.onSurfaceVariant)),
+                              ),
+                              const Expanded(child: Divider(color: VoltAtelierColors.outlineVariant, thickness: 0.5)),
+                            ],
+                          ),
+                          const SizedBox(height: 32),
+
+                          // Error Message
+                          if (_errorMessage != null) ...[
+                            Container(
+                              width: double.infinity,
+                              padding: const EdgeInsets.all(12),
+                              decoration: BoxDecoration(
+                                color: Colors.redAccent.withOpacity(0.1),
+                                borderRadius: BorderRadius.circular(8),
+                                border: Border.all(color: Colors.redAccent.withOpacity(0.3)),
+                              ),
+                              child: Text(
+                                _errorMessage!,
+                                style: const TextStyle(color: Colors.redAccent, fontSize: 13),
+                                textAlign: TextAlign.center,
+                              ),
+                            ),
+                            const SizedBox(height: 24),
+                          ],
+
+                          // Email Field
+                          _buildModernTextField(
+                            controller: _emailController,
+                            label: 'Email address',
+                            hint: 'Email address',
+                            validator: (val) {
+                              if (val == null || val.isEmpty) return 'Please enter your email.';
+                              return null;
+                            },
+                          ),
+                          const SizedBox(height: 20),
+
+                          // Password Field
+                          _buildModernTextField(
+                            controller: _passwordController,
+                            label: 'Password',
+                            hint: 'Password',
+                            isPassword: true,
+                            validator: (val) {
+                              if (val == null || val.isEmpty) return 'Please enter your password.';
+                              return null;
+                            },
+                          ),
+                          const SizedBox(height: 12),
+
+                          // Forgot Password
+                          Align(
+                            alignment: Alignment.centerLeft,
+                            child: TextButton(
+                              onPressed: () {},
+                              style: TextButton.styleFrom(padding: EdgeInsets.zero, minimumSize: Size.zero),
+                              child: Text(
+                                'Forgot your password?',
+                                style: VoltAtelierTextStyles.bodySmallLinked.copyWith(
+                                  color: VoltAtelierColors.onSurfaceVariant,
+                                  decoration: TextDecoration.underline,
+                                ),
+                              ),
+                            ),
+                          ),
+
+                          const SizedBox(height: 32),
+
+                          // Submit Button
+                          SizedBox(
+                            width: double.infinity,
+                            height: 56,
+                            child: ElevatedButton(
+                              onPressed: _isLoading ? null : _submit,
+                              style: ElevatedButton.styleFrom(
+                                backgroundColor: VoltAtelierColors.primary,
+                                foregroundColor: Colors.black,
+                                elevation: 0,
+                                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(30)),
+                              ),
+                              child: _isLoading
+                                  ? const SizedBox(height: 24, width: 24, child: CircularProgressIndicator(color: Colors.black, strokeWidth: 2))
+                                  : Text('Log In', style: VoltAtelierTextStyles.buttonPrimary),
+                            ),
+                          ),
+
+                          const SizedBox(height: 48),
+
+                          // Signup Link
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              Text('Don\'t have an account? ', style: VoltAtelierTextStyles.bodyMediumBold.copyWith(color: VoltAtelierColors.onSurfaceVariant)),
+                              GestureDetector(
+                                onTap: () => context.push('/signup'),
                                 child: Text(
-                                  _errorMessage!,
-                                  style: const TextStyle(
-                                    color: Colors.redAccent,
-                                    fontSize: 13,
-                                    fontFamily: 'Manrope',
+                                  'Sign up for Volt.',
+                                  style: VoltAtelierTextStyles.bodyMediumBold.copyWith(
+                                    color: VoltAtelierColors.onSurface,
+                                    decoration: TextDecoration.underline,
                                   ),
                                 ),
                               ),
                             ],
                           ),
-                        ),
-                        const SizedBox(height: 20),
-                      ],
-
-                      _buildLabel('Email or Username'),
-                      const SizedBox(height: 8),
-                      _buildTextField(
-                        controller: _emailController,
-                        hint: 'curator@shaurya.com',
-                        icon: Icons.alternate_email,
-                        validator: (val) {
-                          if (val == null || val.trim().isEmpty) return 'Email is required';
-                          if (!val.contains('@') || !val.contains('.')) return 'Enter a valid email';
-                          return null;
-                        },
-                      ),
-                      const SizedBox(height: 24),
-                      _buildLabel('Password'),
-                      const SizedBox(height: 8),
-                      _buildTextField(
-                        controller: _passwordController,
-                        hint: '••••••••',
-                        icon: Icons.lock_outline,
-                        isPassword: true,
-                        validator: (val) {
-                          if (val == null || val.trim().isEmpty) return 'Password is required';
-                          if (val.length < 4) return 'Password too short';
-                          return null;
-                        },
-                      ),
-                      const SizedBox(height: 16),
-                      Row(
-                        children: [
-                          SizedBox(
-                            height: 24,
-                            width: 24,
-                            child: Checkbox(
-                              value: true,
-                              onChanged: (v) {},
-                              activeColor: VoltAtelierColors.primaryContainer,
-                              checkColor: Colors.black,
-                              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(4)),
-                              side: BorderSide(color: VoltAtelierColors.onSurfaceVariant.withOpacity(0.5)),
-                            ),
-                          ),
-                          const SizedBox(width: 12),
-                          Text('Remember me', style: VoltAtelierTextStyles.bodySmall),
-                          const Spacer(),
-                          TextButton(
-                            onPressed: () {},
-                            style: TextButton.styleFrom(
-                              padding: EdgeInsets.zero,
-                              minimumSize: Size.zero,
-                              tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                            ),
-                            child: Text(
-                              'Forgot password?',
-                              style: VoltAtelierTextStyles.bodySmallLinked,
-                            ),
-                          ),
+                          const SizedBox(height: 40),
                         ],
                       ),
-                      const SizedBox(height: 40),
-                      ElevatedButton(
-                        onPressed: _isLoading ? null : _submit,
-                        style: ElevatedButton.styleFrom(
-                          backgroundColor: VoltAtelierColors.primaryContainer,
-                          foregroundColor: Colors.black,
-                          padding: const EdgeInsets.symmetric(vertical: 18),
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(9999),
-                          ),
-                        ),
-                        child: _isLoading
-                            ? const SizedBox(
-                                height: 24,
-                                width: 24,
-                                child: CircularProgressIndicator(
-                                  color: Colors.black,
-                                  strokeWidth: 2,
-                                ),
-                              )
-                            : Text(
-                                'Log In',
-                                style: VoltAtelierTextStyles.buttonPrimary,
-                              ),
-                      ),
-                      const SizedBox(height: 32),
-                      Row(
-                        children: [
-                          const Expanded(child: Divider(color: VoltAtelierColors.surfaceContainerHigh)),
-                          Padding(
-                            padding: const EdgeInsets.symmetric(horizontal: 16),
-                            child: Text(
-                              'OR',
-                              style: VoltAtelierTextStyles.caption,
-                            ),
-                          ),
-                          const Expanded(child: Divider(color: VoltAtelierColors.surfaceContainerHigh)),
-                        ],
-                      ),
-                      const SizedBox(height: 24),
-                      _buildSocialButton('Continue with Google', Icons.g_mobiledata),
-                      const SizedBox(height: 12),
-                      _buildSocialButton('Continue with Apple', Icons.apple),
-                      const SizedBox(height: 64),
-                      Center(
-                        child: GestureDetector(
-                          onTap: () => context.push('/signup'),
-                          child: Text.rich(
-                            TextSpan(
-                              text: 'Don\'t have an account? ',
-                              style: VoltAtelierTextStyles.bodySmall,
-                              children: [
-                                TextSpan(
-                                  text: 'Sign up for Volt Atelier',
-                                  style: VoltAtelierTextStyles.bodySmallLinked,
-                                ),
-                              ],
-                            ),
-                          ),
-                        ),
-                      ),
-                      const SizedBox(height: 32),
-                    ],
+                    ),
                   ),
                 ),
               ),
@@ -300,86 +291,85 @@ class _LoginScreenState extends ConsumerState<LoginScreen>
     );
   }
 
-  Widget _buildLabel(String text) {
-    return Padding(
-      padding: const EdgeInsets.only(left: 4.0),
-      child: Text(
-        text.toUpperCase(),
-        style: VoltAtelierTextStyles.label,
-      ),
-    );
-  }
-
-  Widget _buildTextField({
+  Widget _buildModernTextField({
     required TextEditingController controller,
+    required String label,
     required String hint,
-    required IconData icon,
     bool isPassword = false,
     String? Function(String?)? validator,
   }) {
-    return GlassContainer(
-      opacity: 0.1,
-      borderRadius: BorderRadius.circular(12),
-      child: TextFormField(
-        controller: controller,
-        obscureText: isPassword && _obscurePassword,
-        style: VoltAtelierTextStyles.input,
-        validator: validator,
-        decoration: InputDecoration(
-          hintText: hint,
-          fillColor: Colors.transparent,
-          hintStyle: VoltAtelierTextStyles.inputHint,
-          suffixIcon: isPassword
-              ? IconButton(
-                  icon: Icon(
-                    _obscurePassword ? Icons.visibility_off : Icons.visibility,
-                    color: VoltAtelierColors.onSurfaceVariant,
-                  ),
-                  onPressed: () => setState(() => _obscurePassword = !_obscurePassword),
-                )
-              : Icon(icon, color: VoltAtelierColors.onSurfaceVariant),
-          contentPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
-          border: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(12),
-            borderSide: BorderSide.none,
-          ),
-          enabledBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(12),
-            borderSide: BorderSide.none,
-          ),
-          focusedBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(12),
-            borderSide: const BorderSide(color: VoltAtelierColors.primaryContainer, width: 1.5),
-          ),
-          errorBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(12),
-            borderSide: const BorderSide(color: Colors.redAccent, width: 1),
-          ),
-          focusedErrorBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(12),
-            borderSide: const BorderSide(color: Colors.redAccent, width: 1.5),
-          ),
-          errorStyle: const TextStyle(color: Colors.redAccent, fontSize: 11),
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          label,
+          style: VoltAtelierTextStyles.bodyMediumBold.copyWith(fontSize: 14, color: VoltAtelierColors.onSurface),
         ),
-      ),
+        const SizedBox(height: 8),
+        TextFormField(
+          controller: controller,
+          obscureText: isPassword && _obscurePassword,
+          validator: validator,
+          style: VoltAtelierTextStyles.input,
+          decoration: InputDecoration(
+            hintText: hint,
+            hintStyle: VoltAtelierTextStyles.inputHint.copyWith(color: VoltAtelierColors.onSurfaceVariant.withOpacity(0.4)),
+            filled: true,
+            fillColor: VoltAtelierColors.surfaceContainer.withOpacity(0.5),
+            contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
+            suffixIcon: isPassword
+                ? IconButton(
+                    icon: Icon(
+                      _obscurePassword ? Icons.visibility_off_outlined : Icons.visibility_outlined,
+                      color: VoltAtelierColors.onSurfaceVariant,
+                      size: 20,
+                    ),
+                    onPressed: () => setState(() => _obscurePassword = !_obscurePassword),
+                  )
+                : null,
+            border: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(8),
+              borderSide: BorderSide(color: VoltAtelierColors.outlineVariant.withOpacity(0.5)),
+            ),
+            enabledBorder: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(8),
+              borderSide: BorderSide(color: VoltAtelierColors.outlineVariant.withOpacity(0.5)),
+            ),
+            focusedBorder: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(8),
+              borderSide: const BorderSide(color: Colors.white, width: 1.5),
+            ),
+            errorBorder: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(8),
+              borderSide: const BorderSide(color: Colors.redAccent, width: 1),
+            ),
+          ),
+        ),
+      ],
     );
   }
 
   Widget _buildSocialButton(String label, IconData icon) {
-    return GlassContainer(
-      opacity: 0.05,
-      padding: const EdgeInsets.symmetric(vertical: 12),
-      borderRadius: BorderRadius.circular(12),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Icon(icon, color: VoltAtelierColors.onSurface, size: 20),
-          const SizedBox(width: 8),
-          Text(
-            label,
-            style: VoltAtelierTextStyles.socialButton,
-          ),
-        ],
+    return Container(
+      width: double.infinity,
+      height: 52,
+      child: OutlinedButton(
+        onPressed: () {},
+        style: OutlinedButton.styleFrom(
+          side: const BorderSide(color: VoltAtelierColors.outlineVariant),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(30)),
+        ),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Icon(icon, color: Colors.white, size: 24),
+            const SizedBox(width: 12),
+            Text(
+              label,
+              style: VoltAtelierTextStyles.bodyMediumBold.copyWith(color: Colors.white),
+            ),
+          ],
+        ),
       ),
     );
   }
