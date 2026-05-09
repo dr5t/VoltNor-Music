@@ -6,7 +6,7 @@ import '../models/playlist.dart';
 import '../models/user.dart';
 
 class ApiService {
-  final Dio _dio;
+  final Dio dio;
   final FlutterSecureStorage _storage;
 
   ApiService()

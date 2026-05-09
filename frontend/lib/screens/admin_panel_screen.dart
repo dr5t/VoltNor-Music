@@ -933,7 +933,7 @@ class _AdminPanelScreenState extends ConsumerState<AdminPanelScreen>
           padding: const EdgeInsets.all(20),
           decoration: BoxDecoration(
             color: VoltAtelierColors.primary.withOpacity(0.08),
-            borderRadius: BorderRadius.circular(20),
+            borderRadius: BorderRadius.circular(24),
             border: Border.all(color: VoltAtelierColors.primary.withOpacity(0.2)),
           ),
           child: Column(
@@ -941,33 +941,49 @@ class _AdminPanelScreenState extends ConsumerState<AdminPanelScreen>
             children: [
               Row(
                 children: [
-                  const Icon(LucideIcons.edit3, size: 16, color: VoltAtelierColors.primary),
-                  const SizedBox(width: 8),
+                  Container(
+                    padding: const EdgeInsets.all(8),
+                    decoration: BoxDecoration(
+                      color: VoltAtelierColors.primary.withOpacity(0.1),
+                      borderRadius: BorderRadius.circular(8),
+                    ),
+                    child: const Icon(LucideIcons.edit3, size: 16, color: VoltAtelierColors.primary),
+                  ),
+                  const SizedBox(width: 12),
                   Text('Batch Edit Fields', style: VoltAtelierTextStyles.bodyMediumBold.copyWith(color: VoltAtelierColors.primary)),
+                  const Spacer(),
+                  TextButton.icon(
+                    onPressed: () => setState(() => _pendingImports = []),
+                    icon: const Icon(LucideIcons.trash2, size: 14, color: Colors.redAccent),
+                    label: Text('Clear All', style: VoltAtelierTextStyles.bodySmall.copyWith(color: Colors.redAccent)),
+                  ),
                 ],
               ),
               const SizedBox(height: 16),
               Row(
                 children: [
-                  Expanded(child: _field(_bulkArtistController, 'Default Artist', LucideIcons.user, dense: true)),
+                  Expanded(child: _field(_bulkArtistController, 'Default Artist', LucideIcons.user)),
                   const SizedBox(width: 12),
-                  Expanded(child: _field(_bulkGenreController, 'Default Genre', LucideIcons.tag, dense: true)),
+                  Expanded(child: _field(_bulkGenreController, 'Default Genre', LucideIcons.tag)),
                 ],
               ),
               const SizedBox(height: 4),
               Row(
                 children: [
-                  Expanded(child: _field(_bulkCoverController, 'Default Cover URL', LucideIcons.image, dense: true)),
+                  Expanded(child: _field(_bulkCoverController, 'Default Cover URL', LucideIcons.image)),
                   const SizedBox(width: 12),
-                  ElevatedButton(
-                    onPressed: _applyBulkToAll,
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: VoltAtelierColors.primary,
-                      foregroundColor: Colors.black,
-                      padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
-                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                  SizedBox(
+                    height: 56,
+                    child: ElevatedButton(
+                      onPressed: _applyBulkToAll,
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: VoltAtelierColors.primary,
+                        foregroundColor: Colors.black,
+                        padding: const EdgeInsets.symmetric(horizontal: 24),
+                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+                      ),
+                      child: const Text('Apply All'),
                     ),
-                    child: const Text('Apply All'),
                   ),
                 ],
               ),
@@ -1112,35 +1128,56 @@ class _AdminPanelScreenState extends ConsumerState<AdminPanelScreen>
       return;
     }
 
-    final links = text.split('\n').map((e) => e.trim()).where((e) => e.isNotEmpty).toList();
-    
     // Attempt to parse as JSON first (backward compatibility)
     if (text.startsWith('[') && text.endsWith(']')) {
-      await _bulkImport(); // Call existing JSON logic
+      await _bulkImport(); 
       return;
     }
 
+    final links = text.split('\n').map((e) => e.trim()).where((e) => e.isNotEmpty).toList();
+    
     setState(() => _isBulkImporting = true);
     try {
       final songsToImport = <Map<String, dynamic>>[];
       
       for (final link in links) {
         String title = 'New Track';
+        String? artist;
+        
         try {
+          // Advanced metadata extraction
           final uri = Uri.parse(link);
           final filename = uri.pathSegments.isNotEmpty ? uri.pathSegments.last : 'track';
-          title = filename.replaceAll('.mp3', '').replaceAll('%20', ' ').replaceAll('_', ' ').replaceAll('-', ' ');
+          
+          // Remove extension and clean up
+          var cleanName = filename
+            .replaceAll(RegExp(r'\.(mp3|m4a|wav|ogg|aac|flac)$', caseSensitive: false), '')
+            .replaceAll(RegExp(r'%20'), ' ')
+            .replaceAll('_', ' ')
+            .replaceAll('-', ' ');
+
+          // Try to split "Artist - Title" patterns
+          if (cleanName.contains(' - ')) {
+            final parts = cleanName.split(' - ');
+            artist = parts[0].trim();
+            cleanName = parts[1].trim();
+          }
+
+          title = cleanName.trim();
           if (title.length > 2) {
              title = title[0].toUpperCase() + title.substring(1);
+          }
+          if (artist != null && artist.length > 2) {
+            artist = artist[0].toUpperCase() + artist.substring(1);
           }
         } catch (_) {}
 
         songsToImport.add({
           'title': title,
-          'artist': 'Various Artists',
+          'artist': artist ?? 'Various Artists',
           'genre': 'Unknown',
           'file_url': link,
-          'status': 'unchecked', // unchecked, valid, invalid, checking
+          'status': 'unchecked', 
         });
       }
 
@@ -1189,22 +1226,35 @@ class _AdminPanelScreenState extends ConsumerState<AdminPanelScreen>
       final uri = Uri.parse(url);
       if (!uri.hasScheme || !uri.hasAuthority) return false;
       
-      final lowerPath = uri.path.toLowerCase();
-      final isAudioFile = lowerPath.endsWith('.mp3') || 
-                         lowerPath.endsWith('.m4a') || 
-                         lowerPath.endsWith('.wav') ||
-                         lowerPath.endsWith('.ogg');
+      // We'll use the Dio instance from the API service if possible, or just a new one
+      // Since this is for validation, a simple HEAD request is best.
+      final dio = ref.read(apiServiceProvider).dio; // Assuming the service exposes it, or we can use a local one
       
-      final isKnownSource = url.contains('googleusercontent.com') || 
-                           url.contains('firebasestorage.googleapis.com') ||
-                           url.contains('dropbox.com') ||
-                           url.contains('cloudinary.com');
+      final response = await dio.head(
+        url,
+        options: Options(
+          followRedirects: true,
+          validateStatus: (status) => status! < 400,
+          receiveTimeout: const Duration(seconds: 5),
+          sendTimeout: const Duration(seconds: 5),
+        ),
+      );
 
-      // If it's a known source or has an audio extension, we consider it "likely valid"
-      // In a real app, we'd do a HEAD request here.
-      return isAudioFile || isKnownSource;
-    } catch (_) {
-      return false;
+      // Check content type if available
+      final contentType = response.headers.value('content-type')?.toLowerCase() ?? '';
+      final isAudio = contentType.contains('audio/') || 
+                     contentType.contains('application/octet-stream') ||
+                     url.toLowerCase().contains('.mp3') ||
+                     url.toLowerCase().contains('.m4a');
+
+      return response.statusCode == 200 && isAudio;
+    } catch (e) {
+      // Fallback to simple heuristic if HEAD fails (some servers block HEAD)
+      final lowerUrl = url.toLowerCase();
+      return lowerUrl.endsWith('.mp3') || 
+             lowerUrl.endsWith('.m4a') || 
+             lowerUrl.contains('firebasestorage') ||
+             lowerUrl.contains('googleusercontent');
     }
   }
 
