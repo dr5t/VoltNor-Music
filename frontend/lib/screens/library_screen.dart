@@ -7,6 +7,7 @@ import '../services/download_service.dart';
 import '../models/song.dart';
 import '../theme/app_theme.dart';
 import '../widgets/glass_container.dart';
+import '../widgets/song_row.dart';
 
 class LibraryScreen extends ConsumerWidget {
   const LibraryScreen({super.key});
