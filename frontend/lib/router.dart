@@ -10,6 +10,7 @@ import 'screens/library_screen.dart';
 import 'screens/profile_screen.dart';
 import 'screens/subscription_screen.dart';
 import 'screens/now_playing_screen.dart';
+import 'screens/admin_panel_screen.dart';
 import 'widgets/scaffold_with_bottom_player.dart';
 
 final GlobalKey<NavigatorState> _rootNavigatorKey = GlobalKey<NavigatorState>(debugLabel: 'root');
@@ -49,6 +50,10 @@ final goRouter = GoRouter(
     GoRoute(
       path: '/profile',
       builder: (context, state) => const ProfileScreen(),
+    ),
+    GoRoute(
+      path: '/admin',
+      builder: (context, state) => const AdminPanelScreen(),
     ),
     ShellRoute(
       navigatorKey: _shellNavigatorKey,
