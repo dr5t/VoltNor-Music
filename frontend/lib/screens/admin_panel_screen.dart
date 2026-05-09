@@ -80,6 +80,27 @@ class _AdminPanelScreenState extends ConsumerState<AdminPanelScreen>
     }
   }
 
+  Future<void> _searchLibrary(String query) async {
+    if (mounted) setState(() => _isSearchingLibrary = true);
+    try {
+      final api = ref.read(apiServiceProvider);
+      List<Song> results;
+      if (query.trim().isEmpty) {
+        results = await api.fetchSongs();
+      } else {
+        results = await api.searchSongs(query);
+      }
+      if (mounted) {
+        setState(() {
+          _librarySearchResults = results;
+          _isSearchingLibrary = false;
+        });
+      }
+    } catch (e) {
+      if (mounted) setState(() => _isSearchingLibrary = false);
+    }
+  }
+
   Future<void> _promoteUser() async {
     final email = _promoteEmailController.text.trim();
     if (email.isEmpty) {
@@ -271,6 +292,7 @@ class _AdminPanelScreenState extends ConsumerState<AdminPanelScreen>
                     unselectedLabelColor: VoltAtelierColors.onSurfaceVariant,
                     dividerColor: Colors.transparent,
                     tabs: const [
+                      Tab(text: 'Library'),
                       Tab(text: 'Single Track'),
                       Tab(text: 'Studio Import'),
                       Tab(text: 'User Access'),
@@ -283,6 +305,7 @@ class _AdminPanelScreenState extends ConsumerState<AdminPanelScreen>
                   child: TabBarView(
                     controller: _tabController,
                     children: [
+                      _buildLibraryTab(),
                       _buildSingleTab(),
                       _buildBulkTab(),
                       _buildUserTab(),
