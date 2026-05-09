@@ -117,7 +117,7 @@ class NowPlayingScreen extends ConsumerWidget {
                                 artworkWidth: double.infinity,
                                 artworkHeight: double.infinity,
                                 artworkBorder: BorderRadius.zero,
-                                nullItemWidget: Container(
+                                nullArtworkWidget: Container(
                                   color: Colors.grey[800],
                                   child: const Icon(LucideIcons.music, size: 80, color: Colors.white54),
                                 ),
