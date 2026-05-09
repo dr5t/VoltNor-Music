@@ -165,7 +165,7 @@ class _AdminPanelScreenState extends ConsumerState<AdminPanelScreen>
             expandedHeight: 120,
             floating: false,
             pinned: true,
-            backgroundColor: VoltAtelierColors.background.withValues(alpha: 0.8),
+            backgroundColor: VoltAtelierColors.background.withOpacity(0.8),
             elevation: 0,
             flexibleSpace: FlexibleSpaceBar(
               title: Text('Studio Control', style: VoltAtelierTextStyles.brandTitleMedium),
@@ -198,13 +198,13 @@ class _AdminPanelScreenState extends ConsumerState<AdminPanelScreen>
                     padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
                     decoration: BoxDecoration(
                       color: _statusMessage!.startsWith('❌')
-                          ? Colors.redAccent.withValues(alpha: 0.1)
-                          : VoltAtelierColors.primary.withValues(alpha: 0.1),
+                          ? Colors.redAccent.withOpacity(0.1)
+                          : VoltAtelierColors.primary.withOpacity(0.1),
                       borderRadius: BorderRadius.circular(12),
                       border: Border.all(
                         color: _statusMessage!.startsWith('❌') 
-                            ? Colors.redAccent.withValues(alpha: 0.3)
-                            : VoltAtelierColors.primary.withValues(alpha: 0.3),
+                            ? Colors.redAccent.withOpacity(0.3)
+                            : VoltAtelierColors.primary.withOpacity(0.3),
                       ),
                     ),
                     child: Row(
@@ -288,7 +288,7 @@ class _AdminPanelScreenState extends ConsumerState<AdminPanelScreen>
                       end: Alignment.bottomCenter,
                       colors: [
                         Colors.transparent,
-                        VoltAtelierColors.background.withValues(alpha: 0.8),
+                        VoltAtelierColors.background.withOpacity(0.8),
                         VoltAtelierColors.background,
                       ],
                     ),
@@ -357,14 +357,14 @@ class _AdminPanelScreenState extends ConsumerState<AdminPanelScreen>
       decoration: BoxDecoration(
         gradient: LinearGradient(
           colors: [
-            VoltAtelierColors.primary.withValues(alpha: 0.15),
-            VoltAtelierColors.primaryVariant.withValues(alpha: 0.05),
+            VoltAtelierColors.primary.withOpacity(0.15),
+            VoltAtelierColors.primaryVariant.withOpacity(0.05),
           ],
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
         ),
         borderRadius: BorderRadius.circular(24),
-        border: Border.all(color: VoltAtelierColors.primary.withValues(alpha: 0.1)),
+        border: Border.all(color: VoltAtelierColors.primary.withOpacity(0.1)),
       ),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceAround,
@@ -584,7 +584,7 @@ class _AdminPanelScreenState extends ConsumerState<AdminPanelScreen>
                     hintText: 'https://example.com/song1.mp3\nhttps://example.com/song2.mp3',
                     hintStyle: VoltAtelierTextStyles.inputHint,
                     filled: true,
-                    fillColor: VoltAtelierColors.background.withValues(alpha: 0.3),
+                    fillColor: VoltAtelierColors.background.withOpacity(0.3),
                     border: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(16),
                       borderSide: const BorderSide(color: VoltAtelierColors.outlineVariant),
