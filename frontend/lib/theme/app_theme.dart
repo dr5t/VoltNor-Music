@@ -1,34 +1,34 @@
 import 'package:flutter/material.dart';
 
 class VoltAtelierColors {
-  static const Color primary = Color(0xFF586400); // from tailwind config, mostly we use primaryContainer
-  static const Color primaryContainer = Color(0xFFE6FF55); // The neon accent
-  static const Color onPrimaryContainer = Color(0xFF000000); // adjusted for high contrast on neon
+  static const Color primary = Color(0xFF1DB954); // Spotify Green
+  static const Color primaryContainer = Color(0xFF1DB954); // The green accent
+  static const Color onPrimaryContainer = Color(0xFF000000); 
   
-  static const Color background = Color(0xFF131313);
-  static const Color surface = Color(0xFF131313);
-  static const Color surfaceContainerLowest = Color(0xFF131313); // fallback
-  static const Color surfaceContainerLow = Color(0xFF171717); // soft shift
-  static const Color surfaceContainer = Color(0xFF1A1919);
-  static const Color surfaceContainerHigh = Color(0xFF201F1F);
-  static const Color surfaceContainerHighest = Color(0xFF262626);
-  static const Color surfaceVariant = Color(0xFF262626); // often used with opacity/blur
-  static const Color primaryVariant = Color(0xFF3B4400); // Darker version of primary
-  static const Color outlineVariant = Color(0xFF484847); // ghost border
+  static const Color background = Color(0xFF121212); // Deep black
+  static const Color surface = Color(0xFF121212);
+  static const Color surfaceContainerLowest = Color(0xFF121212); 
+  static const Color surfaceContainerLow = Color(0xFF181818); 
+  static const Color surfaceContainer = Color(0xFF282828);
+  static const Color surfaceContainerHigh = Color(0xFF3E3E3E);
+  static const Color surfaceContainerHighest = Color(0xFF4B4B4B);
+  static const Color surfaceVariant = Color(0xFF282828); 
+  static const Color primaryVariant = Color(0xFF1AA34A); // Darker version of Spotify Green
+  static const Color outlineVariant = Color(0xFF535353); 
   
   static const Color onPrimary = Color(0xFFFFFFFF);
-  static const Color onSurface = Color(0xFFF4F4F5); // zinc-100
-  static const Color onSurfaceVariant = Color(0xFFA1A1AA); // zinc-400
+  static const Color onSurface = Color(0xFFFFFFFF); 
+  static const Color onSurfaceVariant = Color(0xFFB3B3B3); // Spotify light grey
 }
 
 class VoltAtelierTextStyles {
   // Brand / Display
-  static TextStyle get brandTitle => TextStyle(fontFamily: 'Newsreader', fontSize: 32, fontStyle: FontStyle.italic, color: VoltAtelierColors.onSurface);
-  static TextStyle get brandTitleLarge => TextStyle(fontFamily: 'Newsreader', fontSize: 48, color: VoltAtelierColors.onSurface, height: 1.1);
-  static TextStyle get brandTitleLight => TextStyle(fontFamily: 'Newsreader', fontSize: 48, fontWeight: FontWeight.w200, color: VoltAtelierColors.onSurface, height: 1.1, letterSpacing: -1);
-  static TextStyle get brandTitleMedium => TextStyle(fontFamily: 'Newsreader', fontSize: 24, fontStyle: FontStyle.italic, color: VoltAtelierColors.onSurface);
-  static TextStyle get collectiveItalic => TextStyle(fontFamily: 'Newsreader', fontStyle: FontStyle.italic);
-  static TextStyle get titleLarge => TextStyle(fontFamily: 'Newsreader', fontSize: 22, fontWeight: FontWeight.bold, color: VoltAtelierColors.onSurface);
+  static TextStyle get brandTitle => TextStyle(fontFamily: 'Plus Jakarta Sans', fontSize: 32, fontWeight: FontWeight.bold, color: VoltAtelierColors.onSurface);
+  static TextStyle get brandTitleLarge => TextStyle(fontFamily: 'Plus Jakarta Sans', fontSize: 48, fontWeight: FontWeight.bold, color: VoltAtelierColors.onSurface, height: 1.1);
+  static TextStyle get brandTitleLight => TextStyle(fontFamily: 'Plus Jakarta Sans', fontSize: 48, fontWeight: FontWeight.w200, color: VoltAtelierColors.onSurface, height: 1.1, letterSpacing: -1);
+  static TextStyle get brandTitleMedium => TextStyle(fontFamily: 'Plus Jakarta Sans', fontSize: 24, fontWeight: FontWeight.w600, color: VoltAtelierColors.onSurface);
+  static TextStyle get collectiveItalic => TextStyle(fontFamily: 'Plus Jakarta Sans', fontStyle: FontStyle.italic);
+  static TextStyle get titleLarge => TextStyle(fontFamily: 'Plus Jakarta Sans', fontSize: 22, fontWeight: FontWeight.bold, color: VoltAtelierColors.onSurface);
   
   // Body
   static TextStyle get body => TextStyle(fontFamily: 'Manrope', fontSize: 14, color: VoltAtelierColors.onSurfaceVariant);
@@ -47,8 +47,8 @@ class VoltAtelierTextStyles {
   static TextStyle get legalLink => TextStyle(color: VoltAtelierColors.onSurface);
   
   // Buttons
-  static TextStyle get buttonPrimary => TextStyle(fontFamily: 'Newsreader', fontSize: 20, fontStyle: FontStyle.italic, fontWeight: FontWeight.w600, color: VoltAtelierColors.onPrimaryContainer);
-  static TextStyle get buttonSecondary => TextStyle(fontFamily: 'Newsreader', fontSize: 20, fontWeight: FontWeight.w600);
+  static TextStyle get buttonPrimary => TextStyle(fontFamily: 'Plus Jakarta Sans', fontSize: 16, fontWeight: FontWeight.bold, color: VoltAtelierColors.onPrimaryContainer);
+  static TextStyle get buttonSecondary => TextStyle(fontFamily: 'Plus Jakarta Sans', fontSize: 16, fontWeight: FontWeight.bold);
   
   // Extra
   static String? get inputFontFamily => 'Manrope';
