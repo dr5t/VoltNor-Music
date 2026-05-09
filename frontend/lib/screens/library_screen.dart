@@ -5,6 +5,8 @@ import '../providers/providers.dart';
 import '../services/audio_service.dart';
 import '../services/download_service.dart';
 import '../models/song.dart';
+import '../theme/app_theme.dart';
+import '../widgets/glass_container.dart';
 
 class LibraryScreen extends ConsumerWidget {
   const LibraryScreen({super.key});
@@ -12,52 +14,53 @@ class LibraryScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     return Scaffold(
-      backgroundColor: Theme.of(context).colorScheme.surface,
+      backgroundColor: VoltAtelierColors.background,
       appBar: AppBar(
-        backgroundColor: Theme.of(context).colorScheme.surface.withValues(alpha: 0.6),
+        backgroundColor: Colors.transparent,
         elevation: 0,
-        leadingWidth: 70,
+        leadingWidth: 72,
         leading: Padding(
           padding: const EdgeInsets.only(left: 24.0, top: 8, bottom: 8),
           child: Container(
-            decoration: const BoxDecoration(
+            decoration: BoxDecoration(
               shape: BoxShape.circle,
-              color: Color(0xFF262626),
+              border: Border.all(color: VoltAtelierColors.primary.withValues(alpha: 0.3), width: 1.5),
             ),
-            clipBehavior: Clip.antiAlias,
-            child: Image.network(
-              'https://lh3.googleusercontent.com/aida-public/AB6AXuBsrxK-5EH4fS-tf-35w7jgjvzvhy45sY6BLDmM1iE5k3r4LBR8cKoo4fg08Bb8ktZXPmX-befmyVvtRT_QpPwgq_BDQ5sxDC_G-cvZxdd9kKCIqNiwW1DTAKU_2e-BhLX9oJmL5DUjO0vV6FSK3plL7vmQQWF17QBAsi7kTFTP8edKNfx9m5jzIuY60Ru3M3mAaE-O4AkPh883FsXtaPkH7vRaaL5Lr8QJOQUPWATPcl7dUCe0EY_a2-idOPnGVc1V0P9jcHDirMNC',
-              fit: BoxFit.cover,
+            padding: const EdgeInsets.all(2),
+            child: CircleAvatar(
+              backgroundImage: const NetworkImage(
+                'https://lh3.googleusercontent.com/aida-public/AB6AXuBsrxK-5EH4fS-tf-35w7jgjvzvhy45sY6BLDmM1iE5k3r4LBR8cKoo4fg08Bb8ktZXPmX-befmyVvtRT_QpPwgq_BDQ5sxDC_G-cvZxdd9kKCIqNiwW1DTAKU_2e-BhLX9oJmL5DUjO0vV6FSK3plL7vmQQWF17QBAsi7kTFTP8edKNfx9m5jzIuY60Ru3M3mAaE-O4AkPh883FsXtaPkH7vRaaL5Lr8QJOQUPWATPcl7dUCe0EY_a2-idOPnGVc1V0P9jcHDirMNC',
+              ),
             ),
           ),
         ),
         title: Text(
           'Library',
-          style: TextStyle(
-            fontFamily: 'Plus Jakarta Sans',
-            fontWeight: FontWeight.bold,
-            fontSize: 28,
-            color: Theme.of(context).colorScheme.primary,
-          ),
+          style: VoltAtelierTextStyles.brandTitleMedium,
         ),
         actions: [
           IconButton(
+            padding: const EdgeInsets.only(right: 20.0),
+            icon: const Icon(LucideIcons.search, color: VoltAtelierColors.onSurface, size: 22),
+            onPressed: () {},
+          ),
+          IconButton(
             padding: const EdgeInsets.only(right: 24.0),
-            icon: Icon(Icons.search, color: Theme.of(context).colorScheme.primary, size: 28),
+            icon: const Icon(LucideIcons.plus, color: VoltAtelierColors.onSurface, size: 22),
             onPressed: () {},
           ),
         ],
       ),
       body: SingleChildScrollView(
-        padding: const EdgeInsets.only(bottom: 120),
+        padding: const EdgeInsets.only(bottom: 140),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const SizedBox(height: 16),
+            const SizedBox(height: 24),
             _buildPlaylistsSection(context),
-            const SizedBox(height: 32),
+            const SizedBox(height: 40),
             _buildYourArtistsSection(context),
-            const SizedBox(height: 32),
+            const SizedBox(height: 40),
             _DownloadsSection(),
           ],
         ),

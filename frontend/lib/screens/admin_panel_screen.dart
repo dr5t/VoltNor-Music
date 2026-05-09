@@ -252,40 +252,154 @@ class _AdminPanelScreenState extends ConsumerState<AdminPanelScreen>
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Text('Add a song by pasting its MP3 link.',
-              style: TextStyle(color: Colors.white54, fontSize: 14)),
-          const SizedBox(height: 20),
-          _field(_titleController, 'Song Title *', LucideIcons.music),
-          _field(_artistController, 'Artist *', LucideIcons.user),
-          _field(_urlController, 'MP3 URL *', LucideIcons.link, keyboard: TextInputType.url),
-          _field(_coverController, 'Cover Image URL', LucideIcons.image),
-          _field(_albumController, 'Album', LucideIcons.disc),
-          Row(
-            children: [
-              Expanded(child: _field(_genreController, 'Genre', LucideIcons.tag)),
-              const SizedBox(width: 12),
-              Expanded(child: _field(_durationController, 'Duration (sec)', LucideIcons.clock, keyboard: TextInputType.number)),
-            ],
-          ),
+          Text('Studio Input', style: VoltAtelierTextStyles.titleLarge),
+          const SizedBox(height: 4),
+          Text('Add a song by pasting its MP3 link.', style: VoltAtelierTextStyles.bodySmall),
           const SizedBox(height: 24),
-          SizedBox(
-            width: double.infinity,
-            height: 52,
-            child: ElevatedButton(
-              onPressed: _isAdding ? null : _addSingle,
-              style: ElevatedButton.styleFrom(
-                backgroundColor: Colors.greenAccent,
-                foregroundColor: Colors.black,
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
-              ),
-              child: _isAdding
-                  ? const SizedBox(width: 20, height: 20, child: CircularProgressIndicator(strokeWidth: 2, color: Colors.black))
-                  : const Text('Add Song', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
+          GlassContainer(
+            padding: const EdgeInsets.all(20),
+            child: Column(
+              children: [
+                _field(_titleController, 'Song Title *', LucideIcons.music),
+                _field(_artistController, 'Artist *', LucideIcons.user),
+                _field(_urlController, 'MP3 URL *', LucideIcons.link, keyboard: TextInputType.url),
+                _field(_coverController, 'Cover Image URL', LucideIcons.image),
+                _field(_albumController, 'Album', LucideIcons.disc),
+                Row(
+                  children: [
+                    Expanded(child: _field(_genreController, 'Genre', LucideIcons.tag)),
+                    const SizedBox(width: 12),
+                    Expanded(child: _field(_durationController, 'Duration (sec)', LucideIcons.clock, keyboard: TextInputType.number)),
+                  ],
+                ),
+                const SizedBox(height: 20),
+                SizedBox(
+                  width: double.infinity,
+                  height: 56,
+                  child: ElevatedButton(
+                    onPressed: _isAdding ? null : _addSingle,
+                    child: _isAdding
+                        ? const SizedBox(width: 24, height: 24, child: CircularProgressIndicator(strokeWidth: 2.5, color: Colors.black))
+                        : const Text('Add Track to Studio'),
+                  ),
+                ),
+              ],
             ),
+          ),
+          const SizedBox(height: 40),
+          _buildRecentUploadsSection(),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildRecentUploadsSection() {
+    final songsAsync = ref.watch(songsProvider);
+    
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Text('Recent Tracks', style: VoltAtelierTextStyles.titleLarge),
+            TextButton(
+              onPressed: () => ref.invalidate(songsProvider),
+              child: Text('Refresh', style: VoltAtelierTextStyles.bodySmallPrimary),
+            ),
+          ],
+        ),
+        const SizedBox(height: 16),
+        songsAsync.when(
+          data: (songs) {
+            final recent = songs.take(5).toList();
+            if (recent.isEmpty) {
+              return Text('No tracks uploaded yet.', style: VoltAtelierTextStyles.bodySmall);
+            }
+            return ListView.separated(
+              shrinkWrap: true,
+              physics: const NeverScrollableScrollPhysics(),
+              itemCount: recent.length,
+              separatorBuilder: (_, __) => const SizedBox(height: 12),
+              itemBuilder: (context, index) {
+                final song = recent[index];
+                return GlassContainer(
+                  padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                  child: Row(
+                    children: [
+                      ClipRRect(
+                        borderRadius: BorderRadius.circular(8),
+                        child: Image.network(
+                          song.coverImage,
+                          width: 44,
+                          height: 44,
+                          fit: BoxFit.cover,
+                          errorBuilder: (_, __, ___) => Container(
+                            width: 44,
+                            height: 44,
+                            color: VoltAtelierColors.surfaceContainer,
+                            child: const Icon(LucideIcons.music, size: 20, color: VoltAtelierColors.onSurfaceVariant),
+                          ),
+                        ),
+                      ),
+                      const SizedBox(width: 16),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(song.title, style: VoltAtelierTextStyles.cardTitle, maxLines: 1, overflow: TextOverflow.ellipsis),
+                            Text(song.artist, style: VoltAtelierTextStyles.cardSubtitle, maxLines: 1, overflow: TextOverflow.ellipsis),
+                          ],
+                        ),
+                      ),
+                      IconButton(
+                        icon: const Icon(LucideIcons.trash2, size: 18, color: Colors.redAccent),
+                        onPressed: () => _confirmDelete(song),
+                      ),
+                    ],
+                  ),
+                );
+              },
+            );
+          },
+          loading: () => const Center(child: CircularProgressIndicator()),
+          error: (e, _) => Text('Error loading tracks: $e', style: VoltAtelierTextStyles.bodySmall),
+        ),
+      ],
+    );
+  }
+
+  Future<void> _confirmDelete(Song song) async {
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        backgroundColor: VoltAtelierColors.surfaceContainer,
+        title: Text('Delete Track', style: VoltAtelierTextStyles.titleLarge),
+        content: Text('Are you sure you want to delete "${song.title}"?', style: VoltAtelierTextStyles.bodyLarge),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context, false),
+            child: Text('Cancel', style: TextStyle(color: VoltAtelierColors.onSurfaceVariant)),
+          ),
+          TextButton(
+            onPressed: () => Navigator.pop(context, true),
+            child: const Text('Delete', style: TextStyle(color: Colors.redAccent)),
           ),
         ],
       ),
     );
+
+    if (confirmed == true) {
+      try {
+        final api = ref.read(apiServiceProvider);
+        await api.deleteSong(song.id);
+        _showStatus('✅ Deleted "${song.title}"');
+        ref.invalidate(songsProvider);
+        _loadStats();
+      } catch (e) {
+        _showStatus('❌ Delete failed: $e', isError: true);
+      }
+    }
   }
 
   Widget _buildBulkTab() {
@@ -294,50 +408,59 @@ class _AdminPanelScreenState extends ConsumerState<AdminPanelScreen>
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Text('Paste a JSON array of songs to import in bulk.',
-              style: TextStyle(color: Colors.white54, fontSize: 14)),
-          const SizedBox(height: 8),
-          Container(
-            padding: const EdgeInsets.all(12),
-            decoration: BoxDecoration(
-              color: const Color(0xFF1A1A1A),
-              borderRadius: BorderRadius.circular(8),
-              border: Border.all(color: Colors.white10),
-            ),
-            child: const Text(
-              '[{"title":"Song","artist":"Artist","file_url":"https://...mp3"}]',
-              style: TextStyle(color: Colors.greenAccent, fontSize: 12, fontFamily: 'monospace'),
-            ),
-          ),
-          const SizedBox(height: 16),
-          TextField(
-            controller: _bulkController,
-            maxLines: 12,
-            style: const TextStyle(fontSize: 13, fontFamily: 'monospace', color: Colors.white),
-            decoration: InputDecoration(
-              hintText: 'Paste JSON array here...',
-              hintStyle: const TextStyle(color: Colors.white24),
-              filled: true,
-              fillColor: const Color(0xFF141414),
-              border: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: const BorderSide(color: Colors.white10)),
-              enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: const BorderSide(color: Colors.white10)),
-              focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: const BorderSide(color: Colors.greenAccent)),
-            ),
-          ),
+          Text('Bulk Import', style: VoltAtelierTextStyles.titleLarge),
+          const SizedBox(height: 4),
+          Text('Paste a JSON array of tracks to populate your library.', style: VoltAtelierTextStyles.bodySmall),
           const SizedBox(height: 24),
-          SizedBox(
-            width: double.infinity,
-            height: 52,
-            child: ElevatedButton(
-              onPressed: _isBulkImporting ? null : _bulkImport,
-              style: ElevatedButton.styleFrom(
-                backgroundColor: Colors.greenAccent,
-                foregroundColor: Colors.black,
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
-              ),
-              child: _isBulkImporting
-                  ? const SizedBox(width: 20, height: 20, child: CircularProgressIndicator(strokeWidth: 2, color: Colors.black))
-                  : const Text('Import All', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
+          GlassContainer(
+            padding: const EdgeInsets.all(20),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Container(
+                  padding: const EdgeInsets.all(12),
+                  decoration: BoxDecoration(
+                    color: VoltAtelierColors.background.withValues(alpha: 0.5),
+                    borderRadius: BorderRadius.circular(12),
+                    border: Border.all(color: VoltAtelierColors.outlineVariant),
+                  ),
+                  child: Text(
+                    '[{"title":"Song","artist":"Artist","file_url":"https://...mp3"}]',
+                    style: TextStyle(
+                      color: VoltAtelierColors.primary,
+                      fontSize: 12,
+                      fontFamily: 'monospace',
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 20),
+                TextField(
+                  controller: _bulkController,
+                  maxLines: 12,
+                  style: VoltAtelierTextStyles.input.copyWith(fontFamily: 'monospace', fontSize: 13),
+                  decoration: InputDecoration(
+                    hintText: 'Paste JSON array here...',
+                    hintStyle: VoltAtelierTextStyles.inputHint,
+                    filled: true,
+                    fillColor: VoltAtelierColors.background.withValues(alpha: 0.3),
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(16),
+                      borderSide: const BorderSide(color: VoltAtelierColors.outlineVariant),
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 20),
+                SizedBox(
+                  width: double.infinity,
+                  height: 56,
+                  child: ElevatedButton(
+                    onPressed: _isBulkImporting ? null : _bulkImport,
+                    child: _isBulkImporting
+                        ? const SizedBox(width: 24, height: 24, child: CircularProgressIndicator(strokeWidth: 2.5, color: Colors.black))
+                        : const Text('Execute Bulk Import'),
+                  ),
+                ),
+              ],
             ),
           ),
         ],
@@ -347,20 +470,30 @@ class _AdminPanelScreenState extends ConsumerState<AdminPanelScreen>
 
   Widget _field(TextEditingController c, String label, IconData icon, {TextInputType? keyboard}) {
     return Padding(
-      padding: const EdgeInsets.only(bottom: 14),
+      padding: const EdgeInsets.only(bottom: 16),
       child: TextField(
         controller: c,
         keyboardType: keyboard,
-        style: const TextStyle(color: Colors.white, fontSize: 15),
+        style: VoltAtelierTextStyles.input,
         decoration: InputDecoration(
           labelText: label,
-          labelStyle: const TextStyle(color: Colors.white38, fontSize: 14),
-          prefixIcon: Icon(icon, size: 18, color: Colors.white24),
+          labelStyle: VoltAtelierTextStyles.bodySmall,
+          prefixIcon: Icon(icon, size: 18, color: VoltAtelierColors.onSurfaceVariant),
           filled: true,
-          fillColor: const Color(0xFF141414),
-          border: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: const BorderSide(color: Colors.white10)),
-          enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: const BorderSide(color: Colors.white10)),
-          focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: const BorderSide(color: Colors.greenAccent)),
+          fillColor: VoltAtelierColors.background.withValues(alpha: 0.3),
+          contentPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
+          border: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(16),
+            borderSide: const BorderSide(color: VoltAtelierColors.outlineVariant, width: 1),
+          ),
+          enabledBorder: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(16),
+            borderSide: const BorderSide(color: VoltAtelierColors.outlineVariant, width: 1),
+          ),
+          focusedBorder: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(16),
+            borderSide: const BorderSide(color: VoltAtelierColors.primary, width: 1.5),
+          ),
         ),
       ),
     );
