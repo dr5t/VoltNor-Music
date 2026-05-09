@@ -94,10 +94,7 @@ final permissionStateProvider = FutureProvider<bool>((ref) async {
   return service.hasPermissions();
 });
 
-final playlistsProvider = FutureProvider<List<Playlist>>((ref) async {
-  final apiService = ref.watch(apiServiceProvider);
-  return apiService.fetchPlaylists();
-});
+// Redundant playlistsProvider removed, using AsyncNotifier version at bottom.
 
 class SearchQuery extends Notifier<String> {
   @override
@@ -278,3 +275,59 @@ class RecentlyPlayedNotifier extends AsyncNotifier<List<Song>> {
 }
 
 final recentlyPlayedProvider = AsyncNotifierProvider<RecentlyPlayedNotifier, List<Song>>(RecentlyPlayedNotifier.new);
+
+class PlaylistsNotifier extends AsyncNotifier<List<Playlist>> {
+  @override
+  Future<List<Playlist>> build() async {
+    final api = ref.watch(apiServiceProvider);
+    final user = ref.watch(authStateProvider);
+    if (user.asData?.value == null) return [];
+    try {
+      return await api.fetchPlaylists();
+    } catch (e) {
+      return [];
+    }
+  }
+
+  Future<void> createPlaylist(String name) async {
+    final api = ref.read(apiServiceProvider);
+    try {
+      await api.createPlaylist(name);
+      ref.invalidateSelf();
+    } catch (e) {
+      // Log error
+    }
+  }
+
+  Future<void> deletePlaylist(String id) async {
+    final api = ref.read(apiServiceProvider);
+    try {
+      await api.deletePlaylist(id);
+      ref.invalidateSelf();
+    } catch (e) {
+      // Log error
+    }
+  }
+
+  Future<void> addSongToPlaylist(String playlistId, Song song) async {
+    final api = ref.read(apiServiceProvider);
+    try {
+      await api.addSongToPlaylist(playlistId, song.id);
+      ref.invalidateSelf();
+    } catch (e) {
+      // Log error
+    }
+  }
+
+  Future<void> removeSongFromPlaylist(String playlistId, String songId) async {
+    final api = ref.read(apiServiceProvider);
+    try {
+      await api.removeSongFromPlaylist(playlistId, songId);
+      ref.invalidateSelf();
+    } catch (e) {
+      // Log error
+    }
+  }
+}
+
+final playlistsProvider = AsyncNotifierProvider<PlaylistsNotifier, List<Playlist>>(PlaylistsNotifier.new);
