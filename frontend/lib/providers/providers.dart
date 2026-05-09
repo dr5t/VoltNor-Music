@@ -1,7 +1,10 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:on_audio_query/on_audio_query.dart';
+import 'package:connectivity_plus/connectivity_plus.dart';
 import '../services/api_service.dart';
 import '../services/local_audio_service.dart';
+import '../services/download_service.dart';
+import '../services/audio_service.dart';
 import '../models/song.dart';
 import '../models/playlist.dart';
 import '../models/user.dart';
@@ -9,6 +12,12 @@ import '../models/user.dart';
 final apiServiceProvider = Provider((ref) => ApiService());
 
 final localAudioServiceProvider = Provider((ref) => LocalAudioService());
+
+final downloadServiceProvider = Provider<DownloadService>((ref) {
+  final service = DownloadService();
+  ref.onDispose(() => service.dispose());
+  return service;
+});
 
 final songsProvider = FutureProvider<List<Song>>((ref) async {
   final apiService = ref.watch(apiServiceProvider);
@@ -55,3 +64,39 @@ class AuthState extends Notifier<User?> {
 }
 
 final authStateProvider = NotifierProvider<AuthState, User?>(AuthState.new);
+
+// -- Offline & Download Providers --
+
+/// Provides the list of explicitly downloaded songs.
+final downloadedSongsProvider = FutureProvider<List<Song>>((ref) async {
+  final downloadService = ref.watch(downloadServiceProvider);
+  return downloadService.getDownloadedSongs();
+});
+
+/// Provides a stream of connectivity status.
+final connectivityProvider = StreamProvider<List<ConnectivityResult>>((ref) {
+  return Connectivity().onConnectivityChanged;
+});
+
+/// Quick boolean indicating whether the device is currently offline.
+final isOfflineProvider = Provider<bool>((ref) {
+  final connectivity = ref.watch(connectivityProvider);
+  return connectivity.when(
+    data: (results) => results.every((r) => r == ConnectivityResult.none),
+    loading: () => false,
+    error: (_, __) => false,
+  );
+});
+
+/// Check if a specific song is downloaded.
+final isSongDownloadedProvider = FutureProvider.family<bool, String>((ref, songId) async {
+  final downloadService = ref.watch(downloadServiceProvider);
+  return downloadService.isDownloaded(songId);
+});
+
+/// Check if a specific song is cached (either downloaded or auto-cached).
+final isSongCachedProvider = FutureProvider.family<bool, String>((ref, songId) async {
+  final cacheService = ref.watch(cacheServiceProvider);
+  final path = await cacheService.getCachedPath(songId);
+  return path != null;
+});
