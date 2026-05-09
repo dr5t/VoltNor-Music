@@ -235,6 +235,12 @@ class HomeScreen extends ConsumerWidget {
                                     ),
                                   ),
                                 ),
+                                // Download button
+                                Positioned(
+                                  top: 12,
+                                  right: 12,
+                                  child: _SongDownloadChip(song: song),
+                                ),
                                 Padding(
                                   padding: const EdgeInsets.all(24),
                                   child: Column(

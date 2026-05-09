@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lucide_icons/lucide_icons.dart';
 import 'package:on_audio_query/on_audio_query.dart';
 import '../services/audio_service.dart';
+import '../providers/providers.dart';
 
 class MiniPlayer extends ConsumerWidget {
   const MiniPlayer({super.key});
@@ -75,11 +76,19 @@ class MiniPlayer extends ConsumerWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  Text(
-                    currentSong.title,
-                    style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
+                  Row(
+                    children: [
+                      Flexible(
+                        child: Text(
+                          currentSong.title,
+                          style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                      ),
+                      if (!currentSong.isLocal)
+                        _OfflineBadge(songId: currentSong.id),
+                    ],
                   ),
                   Text(
                     currentSong.artist,
@@ -118,6 +127,26 @@ class MiniPlayer extends ConsumerWidget {
           ],
         ),
       ),
+    );
+  }
+}
+
+class _OfflineBadge extends ConsumerWidget {
+  final String songId;
+  const _OfflineBadge({required this.songId});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final isCached = ref.watch(isSongCachedProvider(songId));
+    return isCached.when(
+      data: (cached) => cached
+          ? const Padding(
+              padding: EdgeInsets.only(left: 4),
+              child: Icon(LucideIcons.arrowDownCircle, size: 14, color: Colors.greenAccent),
+            )
+          : const SizedBox.shrink(),
+      loading: () => const SizedBox.shrink(),
+      error: (_, __) => const SizedBox.shrink(),
     );
   }
 }
