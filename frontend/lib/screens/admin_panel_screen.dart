@@ -33,18 +33,22 @@ class _AdminPanelScreenState extends ConsumerState<AdminPanelScreen>
   final _bulkGenreController = TextEditingController();
   final _bulkCoverController = TextEditingController();
   final _promoteEmailController = TextEditingController();
+  final _librarySearchController = TextEditingController();
 
   List<Map<String, dynamic>> _pendingImports = [];
+  List<Song> _librarySearchResults = [];
   bool _isAdding = false;
   bool _isBulkImporting = false;
+  bool _isSearchingLibrary = false;
   String? _statusMessage;
   Map<String, dynamic>? _stats;
 
   @override
   void initState() {
     super.initState();
-    _tabController = TabController(length: 3, vsync: this);
+    _tabController = TabController(length: 4, vsync: this);
     _loadStats();
+    _searchLibrary(''); // Initial load
   }
 
   @override
@@ -62,6 +66,7 @@ class _AdminPanelScreenState extends ConsumerState<AdminPanelScreen>
     _bulkGenreController.dispose();
     _bulkCoverController.dispose();
     _promoteEmailController.dispose();
+    _librarySearchController.dispose();
     super.dispose();
   }
 
