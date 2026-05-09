@@ -663,6 +663,49 @@ class _AdminPanelScreenState extends ConsumerState<AdminPanelScreen>
             ],
           ),
         ),
+        
+        // Bulk Edit Section
+        Container(
+          margin: const EdgeInsets.symmetric(horizontal: 24),
+          padding: const EdgeInsets.all(16),
+          decoration: BoxDecoration(
+            color: VoltAtelierColors.primary.withOpacity(0.05),
+            borderRadius: BorderRadius.circular(16),
+            border: Border.all(color: VoltAtelierColors.primary.withOpacity(0.1)),
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text('Bulk Edit Attributes', style: VoltAtelierTextStyles.bodyMediumBold.copyWith(color: VoltAtelierColors.primary)),
+              const SizedBox(height: 12),
+              Row(
+                children: [
+                  Expanded(child: _field(_bulkArtistController, 'Default Artist', LucideIcons.user, dense: true)),
+                  const SizedBox(width: 8),
+                  Expanded(child: _field(_bulkGenreController, 'Default Genre', LucideIcons.tag, dense: true)),
+                ],
+              ),
+              const SizedBox(height: 8),
+              Row(
+                children: [
+                  Expanded(child: _field(_bulkCoverController, 'Default Cover URL', LucideIcons.image, dense: true)),
+                  const SizedBox(width: 8),
+                  ElevatedButton(
+                    onPressed: _applyBulkToAll,
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: VoltAtelierColors.primary,
+                      foregroundColor: Colors.black,
+                      padding: const EdgeInsets.symmetric(horizontal: 16),
+                    ),
+                    child: const Text('Apply'),
+                  ),
+                ],
+              ),
+            ],
+          ),
+        ),
+        const SizedBox(height: 16),
+
         Expanded(
           child: ListView.separated(
             padding: const EdgeInsets.symmetric(horizontal: 24),
@@ -670,24 +713,64 @@ class _AdminPanelScreenState extends ConsumerState<AdminPanelScreen>
             separatorBuilder: (_, __) => const SizedBox(height: 12),
             itemBuilder: (context, index) {
               final song = _pendingImports[index];
+              final status = song['status'];
+              
               return GlassContainer(
                 padding: const EdgeInsets.all(16),
-                child: Row(
+                child: Column(
                   children: [
-                    const Icon(LucideIcons.fileAudio, color: VoltAtelierColors.primary),
-                    const SizedBox(width: 16),
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(song['title'], style: VoltAtelierTextStyles.cardTitle),
-                          Text(song['file_url'], style: VoltAtelierTextStyles.bodySmall, maxLines: 1, overflow: TextOverflow.ellipsis),
-                        ],
-                      ),
+                    Row(
+                      children: [
+                        _buildStatusIndicator(status),
+                        const SizedBox(width: 12),
+                        Expanded(
+                          child: TextFormField(
+                            initialValue: song['title'],
+                            style: VoltAtelierTextStyles.cardTitle,
+                            onChanged: (val) => song['title'] = val,
+                            decoration: const InputDecoration(
+                              isDense: true,
+                              border: InputBorder.none,
+                              hintText: 'Track Title',
+                            ),
+                          ),
+                        ),
+                        IconButton(
+                          icon: const Icon(LucideIcons.x, size: 18),
+                          onPressed: () => setState(() => _pendingImports.removeAt(index)),
+                        ),
+                      ],
                     ),
-                    IconButton(
-                      icon: const Icon(LucideIcons.x, size: 18),
-                      onPressed: () => setState(() => _pendingImports.removeAt(index)),
+                    const Divider(height: 16, thickness: 0.5, color: VoltAtelierColors.outlineVariant),
+                    Row(
+                      children: [
+                        Expanded(
+                          child: TextFormField(
+                            initialValue: song['artist'],
+                            style: VoltAtelierTextStyles.bodySmall,
+                            onChanged: (val) => song['artist'] = val,
+                            decoration: const InputDecoration(
+                              prefixIcon: Icon(LucideIcons.user, size: 14),
+                              isDense: true,
+                              border: InputBorder.none,
+                              hintText: 'Artist',
+                            ),
+                          ),
+                        ),
+                        Expanded(
+                          child: TextFormField(
+                            initialValue: song['genre'],
+                            style: VoltAtelierTextStyles.bodySmall,
+                            onChanged: (val) => song['genre'] = val,
+                            decoration: const InputDecoration(
+                              prefixIcon: Icon(LucideIcons.tag, size: 14),
+                              isDense: true,
+                              border: InputBorder.none,
+                              hintText: 'Genre',
+                            ),
+                          ),
+                        ),
+                      ],
                     ),
                   ],
                 ),
@@ -712,16 +795,35 @@ class _AdminPanelScreenState extends ConsumerState<AdminPanelScreen>
     );
   }
 
+  Widget _buildStatusIndicator(String status) {
+    switch (status) {
+      case 'valid':
+        return const Icon(LucideIcons.checkCircle2, color: Colors.greenAccent, size: 18);
+      case 'invalid':
+        return const Icon(LucideIcons.alertCircle, color: Colors.redAccent, size: 18);
+      case 'checking':
+        return const SizedBox(width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2, color: VoltAtelierColors.primary));
+      default:
+        return const Icon(LucideIcons.helpCircle, color: VoltAtelierColors.onSurfaceVariant, size: 18);
+    }
+  }
+
   Future<void> _confirmBulkAdd() async {
     setState(() => _isBulkImporting = true);
     try {
       final api = ref.read(apiServiceProvider);
+      
+      // Prepare the final list, excluding invalid ones if needed or just sending all
+      // We'll send all that the user didn't remove
       final result = await api.addSongsBulk(_pendingImports);
       final added = result['added'] ?? 0;
       _showStatus('✅ Successfully imported $added tracks!');
       setState(() {
         _pendingImports = [];
         _bulkController.clear();
+        _bulkArtistController.clear();
+        _bulkGenreController.clear();
+        _bulkCoverController.clear();
       });
       ref.invalidate(songsProvider);
       _loadStats();
