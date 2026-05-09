@@ -7,6 +7,7 @@ import '../services/audio_service.dart';
 import '../services/download_service.dart';
 import '../providers/providers.dart';
 import '../models/song.dart';
+import '../theme/app_theme.dart';
 import '../widgets/glass_container.dart';
 
 class NowPlayingScreen extends ConsumerWidget {
@@ -138,14 +139,22 @@ class NowPlayingScreen extends ConsumerWidget {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Text(
-                              currentSong.title,
-                              style: const TextStyle(
-                                fontSize: 24,
-                                fontWeight: FontWeight.bold,
-                              ),
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
+                            Row(
+                              children: [
+                                Expanded(
+                                  child: Text(
+                                    currentSong.title,
+                                    style: const TextStyle(
+                                      fontSize: 24,
+                                      fontWeight: FontWeight.bold,
+                                    ),
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                  ),
+                                ),
+                                const SizedBox(width: 8),
+                                _CachingIndicator(song: currentSong),
+                              ],
                             ),
                             const SizedBox(height: 4),
                             Text(
@@ -315,5 +324,49 @@ class _DownloadButtonState extends ConsumerState<_DownloadButton> {
       loading: () => const SizedBox(width: 24, height: 24),
       error: (_, _) => const SizedBox.shrink(),
     );
+  }
+}
+
+class _CachingIndicator extends ConsumerWidget {
+  final Song song;
+  const _CachingIndicator({required this.song});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    if (song.isLocal) return const SizedBox.shrink();
+
+    final isCaching = ref.watch(isSongCachingProvider(song.id)).value ?? false;
+    final isCached = ref.watch(isSongCachedProvider(song.id)).value ?? false;
+
+    if (isCaching) {
+      return Container(
+        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+        decoration: BoxDecoration(
+          color: VoltAtelierColors.primary.withValues(alpha: 0.2),
+          borderRadius: BorderRadius.circular(12),
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const SizedBox(
+              width: 10,
+              height: 10,
+              child: CircularProgressIndicator(strokeWidth: 2, color: VoltAtelierColors.primary),
+            ),
+            const SizedBox(width: 6),
+            Text(
+              'Caching',
+              style: VoltAtelierTextStyles.bodySmallPrimary.copyWith(fontSize: 10, fontWeight: FontWeight.bold),
+            ),
+          ],
+        ),
+      );
+    }
+
+    if (isCached) {
+      return const Icon(LucideIcons.checkCircle, size: 14, color: Colors.greenAccent);
+    }
+
+    return const SizedBox.shrink();
   }
 }
