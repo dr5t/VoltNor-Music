@@ -4,6 +4,8 @@ import 'package:lucide_icons/lucide_icons.dart';
 import 'package:on_audio_query/on_audio_query.dart';
 import 'package:go_router/go_router.dart';
 import '../services/audio_service.dart';
+import '../services/download_service.dart';
+import '../providers/providers.dart';
 import '../models/song.dart';
 import '../widgets/glass_container.dart';
 
@@ -163,6 +165,7 @@ class NowPlayingScreen extends ConsumerWidget {
                         color: Colors.white,
                         onPressed: () {},
                       ),
+                      _DownloadButton(song: currentSong),
                     ],
                   ),
                   const SizedBox(height: 24),
@@ -263,6 +266,54 @@ class NowPlayingScreen extends ConsumerWidget {
           ),
         ],
       ),
+    );
+  }
+}
+
+class _DownloadButton extends ConsumerStatefulWidget {
+  final Song song;
+  const _DownloadButton({required this.song});
+
+  @override
+  ConsumerState<_DownloadButton> createState() => _DownloadButtonState();
+}
+
+class _DownloadButtonState extends ConsumerState<_DownloadButton> {
+  bool _downloading = false;
+
+  @override
+  Widget build(BuildContext context) {
+    if (widget.song.isLocal) return const SizedBox.shrink();
+
+    final isDownloaded = ref.watch(isSongDownloadedProvider(widget.song.id));
+
+    return isDownloaded.when(
+      data: (downloaded) {
+        if (downloaded) {
+          return const Icon(LucideIcons.checkCircle, color: Colors.greenAccent, size: 24);
+        }
+        if (_downloading) {
+          return const SizedBox(
+            width: 24,
+            height: 24,
+            child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white),
+          );
+        }
+        return IconButton(
+          icon: const Icon(LucideIcons.arrowDownCircle, size: 24),
+          color: Colors.white,
+          onPressed: () async {
+            setState(() => _downloading = true);
+            final downloadService = ref.read(downloadServiceProvider);
+            await downloadService.downloadSong(widget.song);
+            ref.invalidate(isSongDownloadedProvider(widget.song.id));
+            ref.invalidate(downloadedSongsProvider);
+            if (mounted) setState(() => _downloading = false);
+          },
+        );
+      },
+      loading: () => const SizedBox(width: 24, height: 24),
+      error: (_, __) => const SizedBox.shrink(),
     );
   }
 }
