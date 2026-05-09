@@ -38,6 +38,21 @@ class Song {
     );
   }
 
+  factory Song.fromMediaItem(MediaItem item) {
+    return Song(
+      id: item.id,
+      title: item.title,
+      artist: item.artist ?? 'Unknown Artist',
+      album: item.album,
+      duration: item.duration?.inMilliseconds,
+      fileUrl: item.extras?['url'] ?? '',
+      coverImage: item.artUri?.toString(),
+      genre: item.genre,
+      isLocal: item.extras?['isLocal'] ?? false,
+      localCachePath: item.extras?['localCachePath'],
+    );
+  }
+
   Map<String, dynamic> toJson() => {
         'id': id,
         'title': title,
@@ -68,5 +83,23 @@ class Song {
     if (localCachePath != null) return Uri.file(localCachePath!);
     if (isLocal) return Uri.file(fileUrl);
     return Uri.parse(fileUrl);
+  }
+
+  /// Converts this song to a MediaItem for system-level media controls.
+  MediaItem toMediaItem() {
+    return MediaItem(
+      id: id,
+      album: album ?? 'Unknown Album',
+      title: title,
+      artist: artist,
+      duration: duration != null ? Duration(milliseconds: duration!) : null,
+      artUri: coverImage != null ? Uri.parse(coverImage!) : null,
+      genre: genre,
+      extras: {
+        'url': fileUrl,
+        'isLocal': isLocal,
+        'localCachePath': localCachePath,
+      },
+    );
   }
 }
