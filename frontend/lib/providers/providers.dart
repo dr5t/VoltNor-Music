@@ -80,7 +80,7 @@ class AuthState extends AsyncNotifier<User?> {
   }
 
   bool get isAdmin {
-    return state.valueOrNull?.isAdmin ?? false;
+    return state.asData?.value?.isAdmin ?? false;
   }
 }
 

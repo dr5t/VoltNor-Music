@@ -24,7 +24,7 @@ class HomeScreen extends ConsumerWidget {
     final permissionAsync = ref.watch(permissionStateProvider);
     final localAudioService = ref.watch(localAudioServiceProvider);
     final authState = ref.watch(authStateProvider);
-    final user = authState.valueOrNull;
+    final user = authState.asData?.value;
     final theme = Theme.of(context);
     final textTheme = theme.textTheme;
 
