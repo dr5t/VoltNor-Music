@@ -3,6 +3,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lucide_icons/lucide_icons.dart';
 import '../providers/providers.dart';
+import '../theme/app_theme.dart';
+import '../widgets/glass_container.dart';
+import '../models/song.dart';
 
 class AdminPanelScreen extends ConsumerStatefulWidget {
   const AdminPanelScreen({super.key});
@@ -150,36 +153,39 @@ class _AdminPanelScreenState extends ConsumerState<AdminPanelScreen>
 
     if (user == null || !user.isAdmin) {
       return Scaffold(
-        backgroundColor: const Color(0xFF0A0A0A),
-        appBar: AppBar(backgroundColor: const Color(0xFF0A0A0A)),
-        body: const Center(
-          child: Text('Access Denied. Admins only.', style: TextStyle(color: Colors.white)),
+        backgroundColor: VoltAtelierColors.background,
+        appBar: AppBar(backgroundColor: Colors.transparent),
+        body: Center(
+          child: Text('Access Denied. Admins only.', style: VoltAtelierTextStyles.bodyLarge),
         ),
       );
     }
 
     return Scaffold(
-      backgroundColor: const Color(0xFF0A0A0A),
+      backgroundColor: VoltAtelierColors.background,
       appBar: AppBar(
-        backgroundColor: const Color(0xFF0A0A0A),
+        backgroundColor: Colors.transparent,
+        elevation: 0,
         leading: IconButton(
-          icon: const Icon(LucideIcons.arrowLeft),
+          icon: const Icon(LucideIcons.arrowLeft, color: VoltAtelierColors.onSurface),
           onPressed: () => Navigator.pop(context),
         ),
-        title: const Row(
+        title: Row(
           children: [
-            Icon(LucideIcons.settings2, size: 20, color: Colors.greenAccent),
-            SizedBox(width: 10),
-            Text('Admin Panel', style: TextStyle(fontFamily: 'Plus Jakarta Sans', fontWeight: FontWeight.bold)),
+            const Icon(LucideIcons.settings2, size: 20, color: VoltAtelierColors.primary),
+            const SizedBox(width: 12),
+            Text('Studio Control', style: VoltAtelierTextStyles.brandTitleMedium),
           ],
         ),
         bottom: TabBar(
           controller: _tabController,
-          indicatorColor: Colors.greenAccent,
-          labelColor: Colors.greenAccent,
-          unselectedLabelColor: Colors.white54,
+          indicatorColor: VoltAtelierColors.primary,
+          labelColor: VoltAtelierColors.primary,
+          unselectedLabelColor: VoltAtelierColors.onSurfaceVariant,
+          labelStyle: VoltAtelierTextStyles.bodySmallPrimary.copyWith(fontSize: 13),
+          unselectedLabelStyle: VoltAtelierTextStyles.bodySmall.copyWith(fontSize: 13),
           tabs: const [
-            Tab(icon: Icon(LucideIcons.plus, size: 18), text: 'Add Song'),
+            Tab(icon: Icon(LucideIcons.plus, size: 18), text: 'Add Single'),
             Tab(icon: Icon(LucideIcons.fileJson, size: 18), text: 'Bulk Import'),
           ],
         ),
