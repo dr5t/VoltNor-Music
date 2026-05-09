@@ -41,12 +41,18 @@ class CacheService {
       
       // If it's already in the database but the file is missing for some reason, re-cache
       final file = File(meta.filePath);
-      if (!file.existsSync()) {
+      if (!file.existsSync() && meta.playCount >= 2) {
         _cacheInBackground(song);
       }
     } else {
-      // First listen — cache the song in the background
-      _cacheInBackground(song);
+      // First listen — record play but don't download yet (to respect "listens too much" requirement)
+      final meta = CachedSongMeta(
+        id: song.id,
+        filePath: '', // No file yet
+        playCount: 1,
+        lastPlayed: DateTime.now(),
+      );
+      await b.put(song.id, meta.toMap());
     }
   }
 
