@@ -7,6 +7,16 @@ import 'cache_service.dart';
 // Provides a global singleton AudioPlayer
 final audioPlayerProvider = Provider<AudioPlayer>((ref) {
   final player = AudioPlayer();
+  
+  // Listen to song changes to trigger background caching
+  player.sequenceStateStream.listen((state) {
+    if (state != null && state.currentSource != null) {
+      final song = state.currentSource!.tag as Song;
+      final cacheService = ref.read(cacheServiceProvider);
+      cacheService.onSongPlayed(song);
+    }
+  });
+
   ref.onDispose(() => player.dispose());
   return player;
 });
