@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:just_audio/just_audio.dart';
 import 'package:rxdart/rxdart.dart';
 import '../models/song.dart';
+import 'cache_service.dart';
 
 // Provides a global singleton AudioPlayer
 final audioPlayerProvider = Provider<AudioPlayer>((ref) {
@@ -13,8 +14,9 @@ final audioPlayerProvider = Provider<AudioPlayer>((ref) {
 // A service class to interact with AudioPlayer and expose higher-level song context
 class AudioService {
   final AudioPlayer _player;
+  final CacheService _cacheService;
 
-  AudioService(this._player);
+  AudioService(this._player, this._cacheService);
 
   Song? currentSong;
   List<Song> currentQueue = [];
@@ -23,13 +25,22 @@ class AudioService {
   Future<void> playQueue(List<Song> songs, {int initialIndex = 0}) async {
     currentQueue = songs;
     currentSong = songs[initialIndex];
-    
-    // Create an AudioSource from the URL.
+
+    // Resolve local paths for all songs in the queue
+    for (final song in songs) {
+      if (!song.isLocal && song.localCachePath == null) {
+        final cached = await _cacheService.getCachedPath(song.id);
+        if (cached != null) {
+          song.localCachePath = cached;
+        }
+      }
+    }
+
+    // Create an AudioSource using the best available URI
     final playlist = ConcatenatingAudioSource(
       children: songs.map((s) {
-        final uri = s.isLocal ? Uri.file(s.fileUrl) : Uri.parse(s.fileUrl);
         return AudioSource.uri(
-          uri,
+          s.playbackUri,
           tag: s,
         );
       }).toList(),
@@ -37,6 +48,9 @@ class AudioService {
 
     await _player.setAudioSource(playlist, initialIndex: initialIndex, initialPosition: Duration.zero);
     await _player.play();
+
+    // Record the play event for caching
+    _cacheService.onSongPlayed(songs[initialIndex]);
   }
 
   Future<void> playSong(Song song) async {
@@ -52,7 +66,14 @@ class AudioService {
 }
 
 final audioServiceProvider = Provider<AudioService>((ref) {
-  return AudioService(ref.watch(audioPlayerProvider));
+  return AudioService(
+    ref.watch(audioPlayerProvider),
+    ref.watch(cacheServiceProvider),
+  );
+});
+
+final cacheServiceProvider = Provider<CacheService>((ref) {
+  return CacheService();
 });
 
 // We can expose the current playing song through a stream derived from just_audio's sequenceStateStream
