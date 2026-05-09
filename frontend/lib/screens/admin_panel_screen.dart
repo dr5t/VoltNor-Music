@@ -163,86 +163,145 @@ class _AdminPanelScreenState extends ConsumerState<AdminPanelScreen>
 
     return Scaffold(
       backgroundColor: VoltAtelierColors.background,
-      appBar: AppBar(
-        backgroundColor: Colors.transparent,
-        elevation: 0,
-        leading: IconButton(
-          icon: const Icon(LucideIcons.arrowLeft, color: VoltAtelierColors.onSurface),
-          onPressed: () => Navigator.pop(context),
-        ),
-        title: Row(
-          children: [
-            const Icon(LucideIcons.settings2, size: 20, color: VoltAtelierColors.primary),
-            const SizedBox(width: 12),
-            Text('Studio Control', style: VoltAtelierTextStyles.brandTitleMedium),
-          ],
-        ),
-        bottom: TabBar(
-          controller: _tabController,
-          indicatorColor: VoltAtelierColors.primary,
-          labelColor: VoltAtelierColors.primary,
-          unselectedLabelColor: VoltAtelierColors.onSurfaceVariant,
-          labelStyle: VoltAtelierTextStyles.bodySmallPrimary.copyWith(fontSize: 13),
-          unselectedLabelStyle: VoltAtelierTextStyles.bodySmall.copyWith(fontSize: 13),
-          tabs: const [
-            Tab(icon: Icon(LucideIcons.plus, size: 18), text: 'Add Single'),
-            Tab(icon: Icon(LucideIcons.fileJson, size: 18), text: 'Bulk Import'),
-          ],
-        ),
-      ),
-      body: Column(
-        children: [
-          // Stats bar
-          if (_stats != null)
-            Container(
-              width: double.infinity,
-              padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
-              color: VoltAtelierColors.primary.withValues(alpha: 0.1),
-              child: Row(
-                children: [
-                  const Icon(LucideIcons.database, size: 16, color: VoltAtelierColors.primary),
-                  const SizedBox(width: 8),
-                  Text(
-                    '${_stats!['total'] ?? 0} tracks  •  ${(_stats!['genres'] as List?)?.length ?? 0} genres  •  ${_stats!['artistCount'] ?? 0} artists',
-                    style: VoltAtelierTextStyles.bodySmallPrimary,
-                  ),
-                  const Spacer(),
-                  IconButton(
-                    onPressed: _loadStats,
-                    padding: EdgeInsets.zero,
-                    constraints: const BoxConstraints(),
-                    icon: const Icon(LucideIcons.refreshCw, size: 14, color: VoltAtelierColors.primary),
-                  ),
-                ],
-              ),
+      body: CustomScrollView(
+        slivers: [
+          SliverAppBar(
+            expandedHeight: 120,
+            floating: false,
+            pinned: true,
+            backgroundColor: VoltAtelierColors.background.withValues(alpha: 0.8),
+            elevation: 0,
+            flexibleSpace: FlexibleSpaceBar(
+              title: Text('Studio Control', style: VoltAtelierTextStyles.brandTitleMedium),
+              centerTitle: false,
+              titlePadding: const EdgeInsets.only(left: 64, bottom: 16),
             ),
-          // Status message
-          if (_statusMessage != null)
-            Container(
-              width: double.infinity,
-              padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 10),
-              color: _statusMessage!.startsWith('❌')
-                  ? Colors.redAccent.withValues(alpha: 0.15)
-                  : VoltAtelierColors.primary.withValues(alpha: 0.15),
-              child: Text(
-                _statusMessage!,
-                style: VoltAtelierTextStyles.bodySmall.copyWith(
-                  color: _statusMessage!.startsWith('❌') ? Colors.redAccent : VoltAtelierColors.primary,
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
+            leading: IconButton(
+              icon: const Icon(LucideIcons.arrowLeft, color: VoltAtelierColors.onSurface),
+              onPressed: () => Navigator.pop(context),
             ),
-          Expanded(
-            child: TabBarView(
-              controller: _tabController,
+            actions: [
+              IconButton(
+                onPressed: _loadStats,
+                icon: const Icon(LucideIcons.refreshCw, size: 20, color: VoltAtelierColors.primary),
+              ),
+              const SizedBox(width: 8),
+            ],
+          ),
+          SliverToBoxAdapter(
+            child: Column(
               children: [
-                _buildSingleTab(),
-                _buildBulkTab(),
+                // Stats Dashboard
+                if (_stats != null) _buildStatsDashboard(),
+                
+                // Status message
+                if (_statusMessage != null)
+                  Container(
+                    width: double.infinity,
+                    margin: const EdgeInsets.symmetric(horizontal: 24, vertical: 8),
+                    padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                    decoration: BoxDecoration(
+                      color: _statusMessage!.startsWith('❌')
+                          ? Colors.redAccent.withValues(alpha: 0.1)
+                          : VoltAtelierColors.primary.withValues(alpha: 0.1),
+                      borderRadius: BorderRadius.circular(12),
+                      border: Border.all(
+                        color: _statusMessage!.startsWith('❌') 
+                            ? Colors.redAccent.withValues(alpha: 0.3)
+                            : VoltAtelierColors.primary.withValues(alpha: 0.3),
+                      ),
+                    ),
+                    child: Row(
+                      children: [
+                        Icon(
+                          _statusMessage!.startsWith('❌') ? LucideIcons.alertCircle : LucideIcons.checkCircle2,
+                          size: 16,
+                          color: _statusMessage!.startsWith('❌') ? Colors.redAccent : VoltAtelierColors.primary,
+                        ),
+                        const SizedBox(width: 12),
+                        Expanded(
+                          child: Text(
+                            _statusMessage!,
+                            style: VoltAtelierTextStyles.bodySmall.copyWith(
+                              color: _statusMessage!.startsWith('❌') ? Colors.redAccent : VoltAtelierColors.primary,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+
+                // Tab Bar
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 24),
+                  child: TabBar(
+                    controller: _tabController,
+                    indicatorColor: VoltAtelierColors.primary,
+                    indicatorSize: TabBarIndicatorSize.label,
+                    labelColor: VoltAtelierColors.primary,
+                    unselectedLabelColor: VoltAtelierColors.onSurfaceVariant,
+                    dividerColor: Colors.transparent,
+                    tabs: const [
+                      Tab(text: 'Single Track'),
+                      Tab(text: 'Bulk Import'),
+                    ],
+                  ),
+                ),
+                
+                SizedBox(
+                  height: MediaQuery.of(context).size.height - 250,
+                  child: TabBarView(
+                    controller: _tabController,
+                    children: [
+                      _buildSingleTab(),
+                      _buildBulkTab(),
+                    ],
+                  ),
+                ),
               ],
             ),
           ),
         ],
       ),
+    );
+  }
+
+  Widget _buildStatsDashboard() {
+    return Container(
+      margin: const EdgeInsets.all(24),
+      padding: const EdgeInsets.all(24),
+      decoration: BoxDecoration(
+        gradient: LinearGradient(
+          colors: [
+            VoltAtelierColors.primary.withValues(alpha: 0.15),
+            VoltAtelierColors.primaryVariant.withValues(alpha: 0.05),
+          ],
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+        ),
+        borderRadius: BorderRadius.circular(24),
+        border: Border.all(color: VoltAtelierColors.primary.withValues(alpha: 0.1)),
+      ),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceAround,
+        children: [
+          _statItem(LucideIcons.music, _stats!['total']?.toString() ?? '0', 'Tracks'),
+          _statItem(LucideIcons.users, _stats!['artistCount']?.toString() ?? '0', 'Artists'),
+          _statItem(LucideIcons.library, (_stats!['genres'] as List?)?.length.toString() ?? '0', 'Genres'),
+        ],
+      ),
+    );
+  }
+
+  Widget _statItem(IconData icon, String value, String label) {
+    return Column(
+      children: [
+        Icon(icon, size: 20, color: VoltAtelierColors.primary),
+        const SizedBox(height: 8),
+        Text(value, style: VoltAtelierTextStyles.titleLarge.copyWith(fontWeight: FontWeight.bold)),
+        Text(label, style: VoltAtelierTextStyles.bodySmall.copyWith(fontSize: 10, letterSpacing: 1)),
+      ],
     );
   }
 
