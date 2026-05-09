@@ -145,6 +145,19 @@ class _AdminPanelScreenState extends ConsumerState<AdminPanelScreen>
 
   @override
   Widget build(BuildContext context) {
+    final authState = ref.watch(authStateProvider);
+    final user = authState.valueOrNull;
+
+    if (user == null || !user.isAdmin) {
+      return Scaffold(
+        backgroundColor: const Color(0xFF0A0A0A),
+        appBar: AppBar(backgroundColor: const Color(0xFF0A0A0A)),
+        body: const Center(
+          child: Text('Access Denied. Admins only.', style: TextStyle(color: Colors.white)),
+        ),
+      );
+    }
+
     return Scaffold(
       backgroundColor: const Color(0xFF0A0A0A),
       appBar: AppBar(
