@@ -831,4 +831,46 @@ class _AdminPanelScreenState extends ConsumerState<AdminPanelScreen>
       ),
     );
   }
+
+  Widget _buildUserTab() {
+    return SingleChildScrollView(
+      padding: const EdgeInsets.all(24),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text('Manage Permissions', style: VoltAtelierTextStyles.brandTitleSmall),
+          const SizedBox(height: 8),
+          Text(
+            'Promote other users to Admin status. This will allow them to manage music and library data.',
+            style: VoltAtelierTextStyles.bodySmall.copyWith(color: VoltAtelierColors.onSurfaceVariant),
+          ),
+          const SizedBox(height: 32),
+          GlassContainer(
+            padding: const EdgeInsets.all(24),
+            child: Column(
+              children: [
+                _field(
+                  _promoteEmailController,
+                  'User Email',
+                  LucideIcons.mail,
+                  keyboard: TextInputType.emailAddress,
+                ),
+                const SizedBox(height: 24),
+                SizedBox(
+                  width: double.infinity,
+                  height: 56,
+                  child: ElevatedButton(
+                    onPressed: _isAdding ? null : _promoteUser,
+                    child: _isAdding
+                        ? const SizedBox(height: 20, width: 20, child: CircularProgressIndicator(strokeWidth: 2, color: Colors.black))
+                        : const Text('Promote to Admin'),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
 }
