@@ -1,6 +1,9 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:on_audio_query/on_audio_query.dart';
 import 'package:connectivity_plus/connectivity_plus.dart';
+import 'package:just_audio/just_audio.dart';
+import 'package:audio_service/audio_service.dart' as as;
+import 'package:rxdart/rxdart.dart';
 import '../services/api_service.dart';
 import '../services/local_audio_service.dart';
 import '../services/download_service.dart';
@@ -21,6 +24,58 @@ final downloadServiceProvider = Provider<DownloadService>((ref) {
 });
 
 final cacheServiceProvider = Provider((ref) => CacheService());
+
+// -- Audio Providers --
+
+final audioPlayerProvider = Provider<AudioPlayer>((ref) {
+  final player = AudioPlayer();
+  
+  // Listen to song changes to trigger background caching and recently played
+  player.sequenceStateStream.listen((state) {
+    if (state != null && state.currentSource != null) {
+      final mediaItem = state.currentSource!.tag as as.MediaItem;
+      final song = Song.fromMediaItem(mediaItem);
+      
+      final cacheService = ref.read(cacheServiceProvider);
+      cacheService.onSongPlayed(song);
+
+      // Record in recently played history
+      ref.read(recentlyPlayedProvider.notifier).addToHistory(song);
+    }
+  });
+
+  ref.onDispose(() => player.dispose());
+  return player;
+});
+
+final audioServiceProvider = Provider<AudioService>((ref) {
+  return AudioService(
+    ref.watch(audioPlayerProvider),
+    ref.watch(cacheServiceProvider),
+  );
+});
+
+final currentSongProvider = StreamProvider<Song?>((ref) {
+  final player = ref.watch(audioPlayerProvider);
+  return player.sequenceStateStream.map((state) {
+    if (state.sequence.isEmpty) return null;
+    final tag = state.currentSource?.tag;
+    if (tag is as.MediaItem) {
+      return Song.fromMediaItem(tag);
+    }
+    return null;
+  });
+});
+
+final positionDataProvider = StreamProvider<PositionData>((ref) {
+  final player = ref.watch(audioPlayerProvider);
+  return Rx.combineLatest3<Duration, Duration, Duration?, PositionData>(
+      player.positionStream,
+      player.bufferedPositionStream,
+      player.durationStream,
+      (position, bufferedPosition, duration) => PositionData(
+          position, bufferedPosition, duration ?? Duration.zero));
+});
 
 final songsProvider = FutureProvider<List<Song>>((ref) async {
   final apiService = ref.watch(apiServiceProvider);
