@@ -152,13 +152,7 @@ class _AdminPanelScreenState extends ConsumerState<AdminPanelScreen>
     final user = authState.asData?.value;
 
     if (user == null || !user.isAdmin) {
-      return Scaffold(
-        backgroundColor: VoltAtelierColors.background,
-        appBar: AppBar(backgroundColor: Colors.transparent),
-        body: Center(
-          child: Text('Access Denied. Admins only.', style: VoltAtelierTextStyles.bodyLarge),
-        ),
-      );
+      return _buildRestrictedAccess(context);
     }
 
     return Scaffold(
@@ -244,7 +238,7 @@ class _AdminPanelScreenState extends ConsumerState<AdminPanelScreen>
                     dividerColor: Colors.transparent,
                     tabs: const [
                       Tab(text: 'Single Track'),
-                      Tab(text: 'Bulk Import'),
+                      Tab(text: 'Studio Import'),
                     ],
                   ),
                 ),
@@ -263,6 +257,58 @@ class _AdminPanelScreenState extends ConsumerState<AdminPanelScreen>
             ),
           ),
         ],
+      ),
+    );
+  }
+
+  Widget _buildRestrictedAccess(BuildContext context) {
+    return Scaffold(
+      backgroundColor: VoltAtelierColors.background,
+      body: Center(
+        child: Padding(
+          padding: const EdgeInsets.all(40.0),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Container(
+                padding: const EdgeInsets.all(24),
+                decoration: BoxDecoration(
+                  color: Colors.redAccent.withValues(alpha: 0.1),
+                  shape: BoxShape.circle,
+                ),
+                child: const Icon(LucideIcons.lock, size: 48, color: Colors.redAccent),
+              ),
+              const SizedBox(height: 32),
+              Text(
+                'Restricted Area',
+                style: VoltAtelierTextStyles.brandTitleMedium,
+              ),
+              const SizedBox(height: 16),
+              Text(
+                'Studio Control is only accessible to verified curators. If you have admin credentials, please sign in.',
+                textAlign: TextAlign.center,
+                style: VoltAtelierTextStyles.bodyLarge,
+              ),
+              const SizedBox(height: 48),
+              SizedBox(
+                width: double.infinity,
+                child: ElevatedButton(
+                  onPressed: () => context.go('/login'),
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: VoltAtelierColors.onSurface,
+                    foregroundColor: VoltAtelierColors.background,
+                  ),
+                  child: const Text('Return to Login'),
+                ),
+              ),
+              const SizedBox(height: 16),
+              TextButton(
+                onPressed: () => context.go('/'),
+                child: Text('Back to Player', style: VoltAtelierTextStyles.bodySmall),
+              ),
+            ],
+          ),
+        ),
       ),
     );
   }
@@ -311,9 +357,9 @@ class _AdminPanelScreenState extends ConsumerState<AdminPanelScreen>
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('Studio Input', style: VoltAtelierTextStyles.titleLarge),
+          Text('Manual Input', style: VoltAtelierTextStyles.titleLarge),
           const SizedBox(height: 4),
-          Text('Add a song by pasting its MP3 link.', style: VoltAtelierTextStyles.bodySmall),
+          Text('Precisely add a single track to the library.', style: VoltAtelierTextStyles.bodySmall),
           const SizedBox(height: 24),
           GlassContainer(
             padding: const EdgeInsets.all(20),
@@ -339,7 +385,7 @@ class _AdminPanelScreenState extends ConsumerState<AdminPanelScreen>
                     onPressed: _isAdding ? null : _addSingle,
                     child: _isAdding
                         ? const SizedBox(width: 24, height: 24, child: CircularProgressIndicator(strokeWidth: 2.5, color: Colors.black))
-                        : const Text('Add Track to Studio'),
+                        : const Text('Add Track'),
                   ),
                 ),
               ],
@@ -361,7 +407,7 @@ class _AdminPanelScreenState extends ConsumerState<AdminPanelScreen>
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            Text('Recent Tracks', style: VoltAtelierTextStyles.titleLarge),
+            Text('Recently Curated', style: VoltAtelierTextStyles.titleLarge),
             TextButton(
               onPressed: () => ref.invalidate(songsProvider),
               child: Text('Refresh', style: VoltAtelierTextStyles.bodySmallPrimary),
@@ -389,7 +435,7 @@ class _AdminPanelScreenState extends ConsumerState<AdminPanelScreen>
                       ClipRRect(
                         borderRadius: BorderRadius.circular(8),
                         child: Image.network(
-                          song.coverImage,
+                          song.coverImage ?? '',
                           width: 44,
                           height: 44,
                           fit: BoxFit.cover,
@@ -467,38 +513,34 @@ class _AdminPanelScreenState extends ConsumerState<AdminPanelScreen>
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('Bulk Import', style: VoltAtelierTextStyles.titleLarge),
+          Text('Studio Import', style: VoltAtelierTextStyles.titleLarge),
           const SizedBox(height: 4),
-          Text('Paste a JSON array of tracks to populate your library.', style: VoltAtelierTextStyles.bodySmall),
+          Text('Paste multiple audio links to auto-import.', style: VoltAtelierTextStyles.bodySmall),
           const SizedBox(height: 24),
           GlassContainer(
             padding: const EdgeInsets.all(20),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Container(
-                  padding: const EdgeInsets.all(12),
-                  decoration: BoxDecoration(
-                    color: VoltAtelierColors.background.withValues(alpha: 0.5),
-                    borderRadius: BorderRadius.circular(12),
-                    border: Border.all(color: VoltAtelierColors.outlineVariant),
-                  ),
-                  child: Text(
-                    '[{"title":"Song","artist":"Artist","file_url":"https://...mp3"}]',
-                    style: TextStyle(
-                      color: VoltAtelierColors.primary,
-                      fontSize: 12,
-                      fontFamily: 'monospace',
+                Row(
+                  children: [
+                    const Icon(LucideIcons.info, size: 16, color: VoltAtelierColors.primary),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: Text(
+                        'Each line should be a direct link to an MP3 or audio file.',
+                        style: VoltAtelierTextStyles.bodySmall.copyWith(color: VoltAtelierColors.primary),
+                      ),
                     ),
-                  ),
+                  ],
                 ),
                 const SizedBox(height: 20),
                 TextField(
                   controller: _bulkController,
                   maxLines: 12,
-                  style: VoltAtelierTextStyles.input.copyWith(fontFamily: 'monospace', fontSize: 13),
+                  style: VoltAtelierTextStyles.input.copyWith(fontSize: 13),
                   decoration: InputDecoration(
-                    hintText: 'Paste JSON array here...',
+                    hintText: 'https://example.com/song1.mp3\nhttps://example.com/song2.mp3',
                     hintStyle: VoltAtelierTextStyles.inputHint,
                     filled: true,
                     fillColor: VoltAtelierColors.background.withValues(alpha: 0.3),
@@ -513,15 +555,95 @@ class _AdminPanelScreenState extends ConsumerState<AdminPanelScreen>
                   width: double.infinity,
                   height: 56,
                   child: ElevatedButton(
-                    onPressed: _isBulkImporting ? null : _bulkImport,
+                    onPressed: _isBulkImporting ? null : _processLinkImport,
                     child: _isBulkImporting
                         ? const SizedBox(width: 24, height: 24, child: CircularProgressIndicator(strokeWidth: 2.5, color: Colors.black))
-                        : const Text('Execute Bulk Import'),
+                        : const Text('Process & Add Links'),
                   ),
                 ),
               ],
             ),
           ),
+          const SizedBox(height: 40),
+          _buildImportTips(),
+        ],
+      ),
+    );
+  }
+
+  Future<void> _processLinkImport() async {
+    final text = _bulkController.text.trim();
+    if (text.isEmpty) {
+      _showStatus('❌ Paste at least one link.', isError: true);
+      return;
+    }
+
+    final links = text.split('\n').map((e) => e.trim()).where((e) => e.isNotEmpty).toList();
+    
+    // Attempt to parse as JSON first (backward compatibility)
+    if (text.startsWith('[') && text.endsWith(']')) {
+      await _bulkImport(); // Call existing JSON logic
+      return;
+    }
+
+    setState(() => _isBulkImporting = true);
+    try {
+      final api = ref.read(apiServiceProvider);
+      final songsToImport = <Map<String, dynamic>>[];
+      
+      for (final link in links) {
+        // Extract basic title from URL
+        String title = 'New Track';
+        try {
+          final uri = Uri.parse(link);
+          final filename = uri.pathSegments.isNotEmpty ? uri.pathSegments.last : 'track';
+          title = filename.replaceAll('.mp3', '').replaceAll('%20', ' ').replaceAll('_', ' ').replaceAll('-', ' ');
+          if (title.length > 2) {
+             title = title[0].toUpperCase() + title.substring(1);
+          }
+        } catch (_) {}
+
+        songsToImport.add({
+          'title': title,
+          'artist': 'Various Artists',
+          'file_url': link,
+        });
+      }
+
+      final result = await api.addSongsBulk(songsToImport);
+      final added = result['added'] ?? 0;
+      _showStatus('✅ Successfully imported $added tracks from links!');
+      _bulkController.clear();
+      ref.invalidate(songsProvider);
+      _loadStats();
+    } catch (e) {
+      _showStatus('❌ Import failed: $e', isError: true);
+    } finally {
+      if (mounted) setState(() => _isBulkImporting = false);
+    }
+  }
+
+  Widget _buildImportTips() {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text('Curator Tips', style: VoltAtelierTextStyles.titleLarge),
+        const SizedBox(height: 16),
+        _tipItem(LucideIcons.check, 'Direct MP3 links work best for immediate playback.'),
+        _tipItem(LucideIcons.check, 'Titles are automatically extracted from filenames.'),
+        _tipItem(LucideIcons.check, 'Bulk import supports JSON arrays for advanced metadata.'),
+      ],
+    );
+  }
+
+  Widget _tipItem(IconData icon, String text) {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 12),
+      child: Row(
+        children: [
+          Icon(icon, size: 16, color: VoltAtelierColors.primary),
+          const SizedBox(width: 12),
+          Expanded(child: Text(text, style: VoltAtelierTextStyles.bodySmall)),
         ],
       ),
     );
@@ -557,4 +679,6 @@ class _AdminPanelScreenState extends ConsumerState<AdminPanelScreen>
       ),
     );
   }
+}
+
 }
