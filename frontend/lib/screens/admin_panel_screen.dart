@@ -197,19 +197,21 @@ class _AdminPanelScreenState extends ConsumerState<AdminPanelScreen>
             Container(
               width: double.infinity,
               padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
-              color: Colors.greenAccent.withValues(alpha: 0.08),
+              color: VoltAtelierColors.primary.withValues(alpha: 0.1),
               child: Row(
                 children: [
-                  const Icon(LucideIcons.database, size: 16, color: Colors.greenAccent),
+                  const Icon(LucideIcons.database, size: 16, color: VoltAtelierColors.primary),
                   const SizedBox(width: 8),
                   Text(
-                    '${_stats!['total'] ?? 0} songs  •  ${(_stats!['genres'] as List?)?.length ?? 0} genres  •  ${_stats!['artistCount'] ?? 0} artists',
-                    style: const TextStyle(color: Colors.greenAccent, fontSize: 13, fontWeight: FontWeight.w600),
+                    '${_stats!['total'] ?? 0} tracks  •  ${(_stats!['genres'] as List?)?.length ?? 0} genres  •  ${_stats!['artistCount'] ?? 0} artists',
+                    style: VoltAtelierTextStyles.bodySmallPrimary,
                   ),
                   const Spacer(),
-                  GestureDetector(
-                    onTap: _loadStats,
-                    child: const Icon(LucideIcons.refreshCw, size: 14, color: Colors.greenAccent),
+                  IconButton(
+                    onPressed: _loadStats,
+                    padding: EdgeInsets.zero,
+                    constraints: const BoxConstraints(),
+                    icon: const Icon(LucideIcons.refreshCw, size: 14, color: VoltAtelierColors.primary),
                   ),
                 ],
               ),
@@ -221,8 +223,14 @@ class _AdminPanelScreenState extends ConsumerState<AdminPanelScreen>
               padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 10),
               color: _statusMessage!.startsWith('❌')
                   ? Colors.redAccent.withValues(alpha: 0.15)
-                  : Colors.greenAccent.withValues(alpha: 0.15),
-              child: Text(_statusMessage!, style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w500)),
+                  : VoltAtelierColors.primary.withValues(alpha: 0.15),
+              child: Text(
+                _statusMessage!,
+                style: VoltAtelierTextStyles.bodySmall.copyWith(
+                  color: _statusMessage!.startsWith('❌') ? Colors.redAccent : VoltAtelierColors.primary,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
             ),
           Expanded(
             child: TabBarView(
