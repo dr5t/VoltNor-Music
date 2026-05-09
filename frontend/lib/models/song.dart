@@ -6,6 +6,7 @@ class Song {
   final int? duration;
   final String fileUrl;
   final String? coverImage;
+  final String? genre;
   final bool isLocal;
   String? localCachePath;
 
@@ -17,6 +18,7 @@ class Song {
     this.duration,
     required this.fileUrl,
     this.coverImage,
+    this.genre,
     this.isLocal = false,
     this.localCachePath,
   });
@@ -30,6 +32,7 @@ class Song {
       duration: json['duration'],
       fileUrl: json['file_url'] ?? '',
       coverImage: json['cover_image'],
+      genre: json['genre'],
     );
   }
 
@@ -41,6 +44,7 @@ class Song {
         'duration': duration,
         'file_url': fileUrl,
         'cover_image': coverImage,
+        'genre': genre,
         'is_local': isLocal,
       };
 
