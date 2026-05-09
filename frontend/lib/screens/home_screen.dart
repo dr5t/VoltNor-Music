@@ -217,6 +217,11 @@ class HomeScreen extends ConsumerWidget {
                                       child: Stack(
                                         children: [
                                           Positioned(
+                                            top: 8,
+                                            left: 8,
+                                            child: _SongCacheBadge(song: song),
+                                          ),
+                                          Positioned(
                                             bottom: 8,
                                             right: 8,
                                             child: _SongDownloadChip(song: song),
@@ -566,6 +571,122 @@ class _SongDownloadChipState extends ConsumerState<_SongDownloadChip> {
       },
       loading: () => const SizedBox.shrink(),
       error: (_, _) => const SizedBox.shrink(),
+    );
+  }
+}
+
+class _SongCacheBadge extends ConsumerWidget {
+  final Song song;
+  const _SongCacheBadge({required this.song});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    if (song.isLocal) return const SizedBox.shrink();
+
+    final isCaching = ref.watch(isSongCachingProvider(song.id)).value ?? false;
+    final isCached = ref.watch(isSongCachedProvider(song.id)).value ?? false;
+    final isDownloaded = ref.watch(isSongDownloadedProvider(song.id)).value ?? false;
+
+    // If it's downloaded, we don't need a "cached" badge as download is superior
+    if (isDownloaded) return const SizedBox.shrink();
+
+    if (isCaching) {
+      return Container(
+        padding: const EdgeInsets.all(4),
+        decoration: BoxDecoration(
+          color: Colors.black54,
+          borderRadius: BorderRadius.circular(4),
+        ),
+        child: const SizedBox(
+          width: 12,
+          height: 12,
+          child: CircularProgressIndicator(strokeWidth: 2, color: VoltAtelierColors.primary),
+        ),
+      );
+    }
+
+    if (isCached) {
+      return Container(
+        padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+        decoration: BoxDecoration(
+          color: VoltAtelierColors.primary.withValues(alpha: 0.8),
+          borderRadius: BorderRadius.circular(4),
+        ),
+        child: const Text(
+          'CACHED',
+          style: TextStyle(color: Colors.black, fontSize: 8, fontWeight: FontWeight.bold),
+        ),
+      );
+    }
+
+    return const SizedBox.shrink();
+  }
+}
+
+class _QuickMixGrid extends ConsumerWidget {
+  const _QuickMixGrid();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final songsAsync = ref.watch(songsProvider);
+
+    return songsAsync.when(
+      data: (songs) {
+        if (songs.isEmpty) return const SizedBox.shrink();
+        final displaySongs = songs.take(6).toList();
+
+        return GridView.builder(
+          shrinkWrap: true,
+          physics: const NeverScrollableScrollPhysics(),
+          gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+            crossAxisCount: 2,
+            childAspectRatio: 3.2,
+            crossAxisSpacing: 12,
+            mainAxisSpacing: 12,
+          ),
+          itemCount: displaySongs.length,
+          itemBuilder: (context, index) {
+            final song = displaySongs[index];
+            return GestureDetector(
+              onTap: () => ref.read(audioServiceProvider).playQueue(songs, initialIndex: index),
+              child: Container(
+                decoration: BoxDecoration(
+                  color: VoltAtelierColors.surfaceContainerHigh.withValues(alpha: 0.2),
+                  borderRadius: BorderRadius.circular(6),
+                ),
+                clipBehavior: Clip.antiAlias,
+                child: Row(
+                  children: [
+                    Image.network(
+                      song.coverImage ?? '',
+                      width: 56,
+                      height: 56,
+                      fit: BoxFit.cover,
+                      errorBuilder: (_, __, ___) => Container(
+                        width: 56,
+                        height: 56,
+                        color: VoltAtelierColors.surfaceContainer,
+                        child: const Icon(LucideIcons.music, size: 20),
+                      ),
+                    ),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: Text(
+                        song.title,
+                        style: VoltAtelierTextStyles.bodySmall.copyWith(fontWeight: FontWeight.bold),
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            );
+          },
+        );
+      },
+      loading: () => const SizedBox.shrink(),
+      error: (_, __) => const SizedBox.shrink(),
     );
   }
 }
