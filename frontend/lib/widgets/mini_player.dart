@@ -50,7 +50,7 @@ class MiniPlayer extends ConsumerWidget {
                     artworkWidth: 64,
                     artworkHeight: 64,
                     artworkBorder: BorderRadius.zero,
-                    nullItemWidget: Container(
+                    nullArtworkWidget: Container(
                       width: 64,
                       height: 64,
                       color: Colors.grey[800],
