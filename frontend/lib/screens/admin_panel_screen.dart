@@ -30,6 +30,7 @@ class _AdminPanelScreenState extends ConsumerState<AdminPanelScreen>
   // Bulk import controller
   final _bulkController = TextEditingController();
 
+  List<Map<String, dynamic>> _pendingImports = [];
   bool _isAdding = false;
   bool _isBulkImporting = false;
   String? _statusMessage;
@@ -264,51 +265,86 @@ class _AdminPanelScreenState extends ConsumerState<AdminPanelScreen>
   Widget _buildRestrictedAccess(BuildContext context) {
     return Scaffold(
       backgroundColor: VoltAtelierColors.background,
-      body: Center(
-        child: Padding(
-          padding: const EdgeInsets.all(40.0),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Container(
-                padding: const EdgeInsets.all(24),
-                decoration: BoxDecoration(
-                  color: Colors.redAccent.withValues(alpha: 0.1),
-                  shape: BoxShape.circle,
-                ),
-                child: const Icon(LucideIcons.lock, size: 48, color: Colors.redAccent),
-              ),
-              const SizedBox(height: 32),
-              Text(
-                'Restricted Area',
-                style: VoltAtelierTextStyles.brandTitleMedium,
-              ),
-              const SizedBox(height: 16),
-              Text(
-                'Studio Control is only accessible to verified curators. If you have admin credentials, please sign in.',
-                textAlign: TextAlign.center,
-                style: VoltAtelierTextStyles.bodyLarge,
-              ),
-              const SizedBox(height: 48),
-              SizedBox(
-                width: double.infinity,
-                child: ElevatedButton(
-                  onPressed: () => context.go('/login'),
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: VoltAtelierColors.onSurface,
-                    foregroundColor: VoltAtelierColors.background,
+      body: Stack(
+        children: [
+          // Background Effects
+          Positioned.fill(
+            child: Stack(
+              fit: StackFit.expand,
+              children: [
+                Container(color: VoltAtelierColors.background),
+                Opacity(
+                  opacity: 0.2,
+                  child: Image.network(
+                    'https://images.unsplash.com/photo-1514525253344-f203857ca0ce?auto=format&fit=crop&q=80&w=1000',
+                    fit: BoxFit.cover,
                   ),
-                  child: const Text('Return to Login'),
                 ),
-              ),
-              const SizedBox(height: 16),
-              TextButton(
-                onPressed: () => context.go('/'),
-                child: Text('Back to Player', style: VoltAtelierTextStyles.bodySmall),
-              ),
-            ],
+                Container(
+                  decoration: BoxDecoration(
+                    gradient: LinearGradient(
+                      begin: Alignment.topCenter,
+                      end: Alignment.bottomCenter,
+                      colors: [
+                        Colors.transparent,
+                        VoltAtelierColors.background.withValues(alpha: 0.8),
+                        VoltAtelierColors.background,
+                      ],
+                    ),
+                  ),
+                ),
+              ],
+            ),
           ),
-        ),
+          Center(
+            child: Padding(
+              padding: const EdgeInsets.all(40.0),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Container(
+                    padding: const EdgeInsets.all(32),
+                    decoration: BoxDecoration(
+                      color: Colors.redAccent.withValues(alpha: 0.1),
+                      shape: BoxShape.circle,
+                      border: Border.all(color: Colors.redAccent.withValues(alpha: 0.2), width: 2),
+                    ),
+                    child: const Icon(LucideIcons.shieldAlert, size: 48, color: Colors.redAccent),
+                  ),
+                  const SizedBox(height: 32),
+                  Text(
+                    'Verification Required',
+                    style: VoltAtelierTextStyles.brandTitleMedium,
+                  ),
+                  const SizedBox(height: 16),
+                  Text(
+                    'Studio Control is only accessible to verified curators. This section allows managing the global sonic library.',
+                    textAlign: TextAlign.center,
+                    style: VoltAtelierTextStyles.bodyLarge,
+                  ),
+                  const SizedBox(height: 48),
+                  SizedBox(
+                    width: double.infinity,
+                    child: ElevatedButton(
+                      onPressed: () => context.go('/login'),
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: VoltAtelierColors.onSurface,
+                        foregroundColor: VoltAtelierColors.background,
+                        padding: const EdgeInsets.symmetric(vertical: 18),
+                      ),
+                      child: const Text('Sign in as Admin'),
+                    ),
+                  ),
+                  const SizedBox(height: 16),
+                  TextButton(
+                    onPressed: () => context.go('/'),
+                    child: Text('Return to Player', style: VoltAtelierTextStyles.bodySmallPrimary),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ],
       ),
     );
   }
@@ -508,6 +544,10 @@ class _AdminPanelScreenState extends ConsumerState<AdminPanelScreen>
   }
 
   Widget _buildBulkTab() {
+    if (_pendingImports.isNotEmpty) {
+      return _buildPreviewList();
+    }
+
     return SingleChildScrollView(
       padding: const EdgeInsets.all(24),
       child: Column(
@@ -558,7 +598,7 @@ class _AdminPanelScreenState extends ConsumerState<AdminPanelScreen>
                     onPressed: _isBulkImporting ? null : _processLinkImport,
                     child: _isBulkImporting
                         ? const SizedBox(width: 24, height: 24, child: CircularProgressIndicator(strokeWidth: 2.5, color: Colors.black))
-                        : const Text('Process & Add Links'),
+                        : const Text('Scan Links'),
                   ),
                 ),
               ],
@@ -569,6 +609,97 @@ class _AdminPanelScreenState extends ConsumerState<AdminPanelScreen>
         ],
       ),
     );
+  }
+
+  Widget _buildPreviewList() {
+    return Column(
+      children: [
+        Padding(
+          padding: const EdgeInsets.all(24.0),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text('Import Preview', style: VoltAtelierTextStyles.titleLarge),
+                  Text('${_pendingImports.length} tracks detected', style: VoltAtelierTextStyles.bodySmall),
+                ],
+              ),
+              TextButton(
+                onPressed: () => setState(() => _pendingImports = []),
+                child: const Text('Cancel', style: TextStyle(color: Colors.redAccent)),
+              ),
+            ],
+          ),
+        ),
+        Expanded(
+          child: ListView.separated(
+            padding: const EdgeInsets.symmetric(horizontal: 24),
+            itemCount: _pendingImports.length,
+            separatorBuilder: (_, __) => const SizedBox(height: 12),
+            itemBuilder: (context, index) {
+              final song = _pendingImports[index];
+              return GlassContainer(
+                padding: const EdgeInsets.all(16),
+                child: Row(
+                  children: [
+                    const Icon(LucideIcons.fileAudio, color: VoltAtelierColors.primary),
+                    const SizedBox(width: 16),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(song['title'], style: VoltAtelierTextStyles.cardTitle),
+                          Text(song['file_url'], style: VoltAtelierTextStyles.bodySmall, maxLines: 1, overflow: TextOverflow.ellipsis),
+                        ],
+                      ),
+                    ),
+                    IconButton(
+                      icon: const Icon(LucideIcons.x, size: 18),
+                      onPressed: () => setState(() => _pendingImports.removeAt(index)),
+                    ),
+                  ],
+                ),
+              );
+            },
+          ),
+        ),
+        Padding(
+          padding: const EdgeInsets.all(24.0),
+          child: SizedBox(
+            width: double.infinity,
+            height: 56,
+            child: ElevatedButton(
+              onPressed: _isBulkImporting ? null : _confirmBulkAdd,
+              child: _isBulkImporting
+                  ? const SizedBox(width: 24, height: 24, child: CircularProgressIndicator(strokeWidth: 2.5, color: Colors.black))
+                  : const Text('Confirm Import'),
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+
+  Future<void> _confirmBulkAdd() async {
+    setState(() => _isBulkImporting = true);
+    try {
+      final api = ref.read(apiServiceProvider);
+      final result = await api.addSongsBulk(_pendingImports);
+      final added = result['added'] ?? 0;
+      _showStatus('✅ Successfully imported $added tracks!');
+      setState(() {
+        _pendingImports = [];
+        _bulkController.clear();
+      });
+      ref.invalidate(songsProvider);
+      _loadStats();
+    } catch (e) {
+      _showStatus('❌ Bulk import failed: $e', isError: true);
+    } finally {
+      if (mounted) setState(() => _isBulkImporting = false);
+    }
   }
 
   Future<void> _processLinkImport() async {
@@ -588,7 +719,6 @@ class _AdminPanelScreenState extends ConsumerState<AdminPanelScreen>
 
     setState(() => _isBulkImporting = true);
     try {
-      final api = ref.read(apiServiceProvider);
       final songsToImport = <Map<String, dynamic>>[];
       
       for (final link in links) {
@@ -610,14 +740,11 @@ class _AdminPanelScreenState extends ConsumerState<AdminPanelScreen>
         });
       }
 
-      final result = await api.addSongsBulk(songsToImport);
-      final added = result['added'] ?? 0;
-      _showStatus('✅ Successfully imported $added tracks from links!');
-      _bulkController.clear();
-      ref.invalidate(songsProvider);
-      _loadStats();
+      setState(() {
+        _pendingImports = songsToImport;
+      });
     } catch (e) {
-      _showStatus('❌ Import failed: $e', isError: true);
+      _showStatus('❌ Scan failed: $e', isError: true);
     } finally {
       if (mounted) setState(() => _isBulkImporting = false);
     }
@@ -676,6 +803,11 @@ class _AdminPanelScreenState extends ConsumerState<AdminPanelScreen>
             borderSide: const BorderSide(color: VoltAtelierColors.primary, width: 1.5),
           ),
         ),
+      ),
+    );
+  }
+}
+      ),
       ),
     );
   }
