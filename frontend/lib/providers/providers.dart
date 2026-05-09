@@ -124,3 +124,9 @@ final isSongCachedProvider = FutureProvider.family<bool, String>((ref, songId) a
   final path = await cacheService.getCachedPath(songId);
   return path != null;
 });
+
+/// Check if a specific song is currently being cached in the background.
+final isSongCachingProvider = StreamProvider.family<bool, String>((ref, songId) {
+  final cacheService = ref.watch(cacheServiceProvider);
+  return cacheService.cachingStream.map((set) => set.contains(songId));
+});

@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 import 'package:dio/dio.dart';
 import 'package:hive/hive.dart';
@@ -13,6 +14,11 @@ class CacheService {
 
   final Dio _dio = Dio();
   Box? _box;
+
+  // Track currently caching songs (background auto-cache)
+  final Set<String> _activeCaching = {};
+  final _cachingController = StreamController<Set<String>>.broadcast();
+  Stream<Set<String>> get cachingStream => _cachingController.stream;
 
   Future<Box> get box async {
     _box ??= await Hive.openBox(_boxName);
@@ -47,6 +53,10 @@ class CacheService {
   /// Downloads and caches the audio file to the temp/cache directory.
   Future<void> _cacheInBackground(Song song) async {
     if (song.isLocal || song.fileUrl.isEmpty) return;
+    if (_activeCaching.contains(song.id)) return;
+
+    _activeCaching.add(song.id);
+    _cachingController.add(Set.from(_activeCaching));
 
     try {
       final cacheDir = await _getCacheDirectory();
@@ -68,8 +78,14 @@ class CacheService {
       await evictStaleCache();
     } catch (e) {
       // Silently fail — caching is best-effort
+    } finally {
+      _activeCaching.remove(song.id);
+      _cachingController.add(Set.from(_activeCaching));
     }
   }
+
+  /// Returns true if the song is currently being cached in the background.
+  bool isCaching(String songId) => _activeCaching.contains(songId);
 
   Future<void> _saveMeta(Song song, String filePath, {int fileSize = 0}) async {
     final b = await box;
