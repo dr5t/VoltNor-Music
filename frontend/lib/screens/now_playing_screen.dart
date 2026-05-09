@@ -313,7 +313,7 @@ class _DownloadButtonState extends ConsumerState<_DownloadButton> {
         );
       },
       loading: () => const SizedBox(width: 24, height: 24),
-      error: (_, __) => const SizedBox.shrink(),
+      error: (_, _) => const SizedBox.shrink(),
     );
   }
 }

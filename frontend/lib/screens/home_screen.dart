@@ -361,7 +361,7 @@ class HomeScreen extends ConsumerWidget {
                             )
                           : const SizedBox.shrink(),
                         loading: () => const SizedBox.shrink(),
-                        error: (_, __) => const SizedBox.shrink(),
+                        error: (_, _) => const SizedBox.shrink(),
                       ),
                     ],
                   ),
@@ -728,7 +728,7 @@ class _SongDownloadChipState extends ConsumerState<_SongDownloadChip> {
         );
       },
       loading: () => const SizedBox.shrink(),
-      error: (_, __) => const SizedBox.shrink(),
+      error: (_, _) => const SizedBox.shrink(),
     );
   }
 }

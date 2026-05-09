@@ -105,7 +105,7 @@ final isOfflineProvider = Provider<bool>((ref) {
   return connectivity.when(
     data: (results) => results.every((r) => r == ConnectivityResult.none),
     loading: () => false,
-    error: (_, __) => false,
+    error: (_, _) => false,
   );
 });
 
