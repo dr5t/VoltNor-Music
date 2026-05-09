@@ -92,4 +92,40 @@ class ApiService {
     final response = await _dio.post('/playlist/$playlistId/add-song', data: {'song_id': songId});
     return Playlist.fromJson(response.data);
   }
+
+  // Admin Methods — Add songs by link
+  Future<Song> addSong({
+    required String title,
+    required String artist,
+    required String fileUrl,
+    String? coverImage,
+    String? album,
+    String? genre,
+    int? duration,
+  }) async {
+    final response = await _dio.post('/songs/add', data: {
+      'title': title,
+      'artist': artist,
+      'file_url': fileUrl,
+      if (coverImage != null) 'cover_image': coverImage,
+      if (album != null) 'album': album,
+      if (genre != null) 'genre': genre,
+      if (duration != null) 'duration': duration,
+    });
+    return Song.fromJson(response.data);
+  }
+
+  Future<Map<String, dynamic>> addSongsBulk(List<Map<String, dynamic>> songs) async {
+    final response = await _dio.post('/songs/add-bulk', data: {'songs': songs});
+    return response.data;
+  }
+
+  Future<void> deleteSong(String id) async {
+    await _dio.delete('/songs/$id');
+  }
+
+  Future<Map<String, dynamic>> fetchStats() async {
+    final response = await _dio.get('/songs/stats');
+    return response.data;
+  }
 }
