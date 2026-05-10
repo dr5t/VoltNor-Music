@@ -20,6 +20,7 @@ app.use("/auth", require("./routes/auth"));
 app.use("/songs", require("./routes/songs"));
 app.use("/playlist", require("./routes/playlists"));
 app.use("/user", require("./routes/user"));
+app.use("/recommendations", require("./routes/recommendations"));
 
 app.get("/", (req, res) => {
   res.send("Shaurya Music App API is running...");

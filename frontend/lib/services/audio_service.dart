@@ -55,6 +55,12 @@ class AudioService {
   Future<void> seek(Duration position) => _player.seek(position);
   Future<void> skipToNext() => _player.seekToNext();
   Future<void> skipToPrevious() => _player.seekToPrevious();
+
+  Future<void> setShuffleModeEnabled(bool enabled) => _player.setShuffleModeEnabled(enabled);
+  Future<void> setLoopMode(LoopMode loopMode) => _player.setLoopMode(loopMode);
+
+  Stream<bool> get shuffleModeEnabledStream => _player.shuffleModeEnabledStream;
+  Stream<LoopMode> get loopModeStream => _player.loopModeStream;
 }
 
 // Provides current position, buffered position, and total duration

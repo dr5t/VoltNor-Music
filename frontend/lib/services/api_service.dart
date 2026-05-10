@@ -220,4 +220,10 @@ class ApiService {
   Future<void> addToRecentlyPlayed(String songId) async {
     await dio.post('/user/recently-played/$songId');
   }
+
+  Future<List<Song>> fetchRecommendations() async {
+    final response = await dio.get('/recommendations');
+    final List<dynamic> data = response.data;
+    return data.map((json) => Song.fromJson(json)).toList();
+  }
 }
