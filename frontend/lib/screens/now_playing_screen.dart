@@ -381,7 +381,24 @@ class NowPlayingScreen extends ConsumerWidget {
                           ),
                     ],
                   ),
-                  const SizedBox(height: 48),
+                  const SizedBox(height: 16),
+                  // Secondary Controls (Queue)
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.end,
+                    children: [
+                      IconButton(
+                        icon: const Icon(LucideIcons.listMusic, size: 24),
+                        color: Colors.white.withOpacity(0.7),
+                        onPressed: () {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(builder: (_) => const QueueScreen()),
+                          );
+                        },
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 16),
                 ],
               ),
             ),
