@@ -70,8 +70,6 @@ final goRouter = GoRouter(
           path: '/search',
           builder: (context, state) => const SearchScreen(),
         ),
-import 'screens/playlist_detail_screen.dart';
-...
         GoRoute(
           path: '/playlists',
           builder: (context, state) => const PlaylistsScreen(),

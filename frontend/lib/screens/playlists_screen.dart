@@ -56,7 +56,7 @@ class PlaylistsScreen extends ConsumerWidget {
                   title: Text(playlist.name, style: const TextStyle(fontWeight: FontWeight.w600)),
                   subtitle: Text('${playlist.songs.length} songs', style: const TextStyle(color: Colors.white70)),
                   onTap: () {
-                    // Navigate to playlist details
+                    context.push('/playlists/${playlist.id}');
                   },
                 ),
               );
