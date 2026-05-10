@@ -10,6 +10,7 @@ import '../providers/providers.dart';
 import '../models/song.dart';
 import '../theme/app_theme.dart';
 import '../widgets/glass_container.dart';
+import '../widgets/lyrics_card.dart';
 
 class NowPlayingScreen extends ConsumerWidget {
   const NowPlayingScreen({super.key});
@@ -398,7 +399,10 @@ class NowPlayingScreen extends ConsumerWidget {
                       ),
                     ],
                   ),
-                  const SizedBox(height: 16),
+                  const SizedBox(height: 32),
+                  // Lyrics Card
+                  const LyricsCard(),
+                  const SizedBox(height: 48),
                 ],
               ),
             ),

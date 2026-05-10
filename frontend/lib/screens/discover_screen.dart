@@ -9,6 +9,7 @@ class DiscoverScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final recommendations = ref.watch(recommendationsProvider);
     final newReleases = ref.watch(newReleasesProvider);
+    final recentlyPlayed = ref.watch(recentlyPlayedProvider);
 
     return Scaffold(
       backgroundColor: const Color(0xFF0A0A0F),
@@ -42,6 +43,12 @@ class DiscoverScreen extends ConsumerWidget {
                 padding: const EdgeInsets.symmetric(horizontal: 24),
                 child: Text('Error loading new releases: $e', style: const TextStyle(color: Colors.redAccent)),
               ),
+            ),
+            const SizedBox(height: 32),
+            recentlyPlayed.when(
+              data: (songs) => _buildSection(context, ref, title: 'Recently Played', songs: songs),
+              loading: () => const Center(child: CircularProgressIndicator()),
+              error: (e, _) => const SizedBox.shrink(),
             ),
             const SizedBox(height: 100), // padding for player
           ],
