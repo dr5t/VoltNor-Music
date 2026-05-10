@@ -331,3 +331,31 @@ class PlaylistsNotifier extends AsyncNotifier<List<Playlist>> {
 }
 
 final playlistsProvider = AsyncNotifierProvider<PlaylistsNotifier, List<Playlist>>(PlaylistsNotifier.new);
+
+// -- Player State Providers --
+
+final shuffleModeProvider = StreamProvider<bool>((ref) {
+  final audioService = ref.watch(audioServiceProvider);
+  return audioService.shuffleModeEnabledStream;
+});
+
+final loopModeProvider = StreamProvider<LoopMode>((ref) {
+  final audioService = ref.watch(audioServiceProvider);
+  return audioService.loopModeStream;
+});
+
+// -- Music Content Providers --
+
+final recommendationsProvider = FutureProvider<List<Song>>((ref) async {
+  final api = ref.watch(apiServiceProvider);
+  final user = ref.watch(authStateProvider);
+  if (user.asData?.value == null) return [];
+  return api.fetchRecommendations();
+});
+
+final newReleasesProvider = FutureProvider<List<Song>>((ref) async {
+  final api = ref.watch(apiServiceProvider);
+  // For now, just fetch all songs as "new releases" or sort by date if available
+  final songs = await api.fetchSongs();
+  return songs.take(10).toList();
+});

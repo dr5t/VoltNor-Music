@@ -218,11 +218,19 @@ class NowPlayingScreen extends ConsumerWidget {
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                     children: [
-                      IconButton(
-                        icon: const Icon(LucideIcons.shuffle, size: 24),
-                        color: Colors.white.withOpacity(0.7),
-                        onPressed: () {},
-                      ),
+                      // Shuffle
+                      ref.watch(shuffleModeProvider).when(
+                            data: (enabled) => IconButton(
+                              icon: Icon(
+                                LucideIcons.shuffle,
+                                size: 24,
+                                color: enabled ? Colors.white : Colors.white.withOpacity(0.3),
+                              ),
+                              onPressed: () => ref.read(audioServiceProvider).setShuffleModeEnabled(!enabled),
+                            ),
+                            loading: () => const SizedBox(width: 48),
+                            error: (_, __) => const SizedBox(width: 48),
+                          ),
                       IconButton(
                         icon: const Icon(LucideIcons.skipBack, size: 36),
                         color: Colors.white,
@@ -261,11 +269,26 @@ class NowPlayingScreen extends ConsumerWidget {
                         color: Colors.white,
                         onPressed: () => audioPlayer.seekToNext(),
                       ),
-                      IconButton(
-                        icon: const Icon(LucideIcons.repeat, size: 24),
-                        color: Colors.white.withOpacity(0.7),
-                        onPressed: () {},
-                      ),
+                      // Repeat
+                      ref.watch(loopModeProvider).when(
+                            data: (mode) => IconButton(
+                              icon: Icon(
+                                mode == LoopMode.one
+                                    ? LucideIcons.repeat1
+                                    : LucideIcons.repeat,
+                                size: 24,
+                                color: mode == LoopMode.off ? Colors.white.withOpacity(0.3) : Colors.white,
+                              ),
+                              onPressed: () {
+                                final nextMode = mode == LoopMode.off
+                                    ? LoopMode.all
+                                    : (mode == LoopMode.all ? LoopMode.one : LoopMode.off);
+                                ref.read(audioServiceProvider).setLoopMode(nextMode);
+                              },
+                            ),
+                            loading: () => const SizedBox(width: 48),
+                            error: (_, __) => const SizedBox(width: 48),
+                          ),
                     ],
                   ),
                   const SizedBox(height: 48),
