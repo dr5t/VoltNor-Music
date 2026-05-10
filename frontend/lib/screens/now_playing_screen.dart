@@ -170,9 +170,16 @@ class NowPlayingScreen extends ConsumerWidget {
                         ),
                       ),
                       IconButton(
-                        icon: const Icon(LucideIcons.heart),
-                        color: Colors.white,
-                        onPressed: () {},
+                        icon: ref.watch(likedSongsProvider).when(
+                              data: (liked) => Icon(
+                                liked.any((s) => s.id == currentSong.id) ? LucideIcons.heart : LucideIcons.heart,
+                                color: liked.any((s) => s.id == currentSong.id) ? Colors.redAccent : Colors.white,
+                                fill: liked.any((s) => s.id == currentSong.id) ? 1 : 0,
+                              ),
+                              loading: () => const Icon(LucideIcons.heart, color: Colors.white24),
+                              error: (_, __) => const Icon(LucideIcons.heart, color: Colors.white),
+                            ),
+                        onPressed: () => ref.read(likedSongsProvider.notifier).toggleLike(currentSong),
                       ),
                       _DownloadButton(song: currentSong),
                     ],
