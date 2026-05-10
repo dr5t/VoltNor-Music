@@ -385,7 +385,28 @@ class NowPlayingScreen extends ConsumerWidget {
               ),
             ),
           ),
-        ],
+      ),
+    );
+  }
+
+  Widget _buildBadge(String text, {bool isAccent = false}) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+      decoration: BoxDecoration(
+        color: isAccent ? const Color(0xFFD6EF46).withOpacity(0.2) : Colors.white.withOpacity(0.1),
+        borderRadius: BorderRadius.circular(99),
+        border: Border.all(
+          color: isAccent ? const Color(0xFFD6EF46).withOpacity(0.3) : Colors.white.withOpacity(0.1),
+        ),
+      ),
+      child: Text(
+        text,
+        style: TextStyle(
+          fontSize: 8,
+          fontWeight: FontWeight.w800,
+          letterSpacing: 1,
+          color: isAccent ? const Color(0xFFD6EF46) : Colors.white.withOpacity(0.7),
+        ),
       ),
     );
   }
