@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lucide_icons/lucide_icons.dart';
 import 'package:on_audio_query/on_audio_query.dart';
 import 'package:go_router/go_router.dart';
+import 'package:just_audio/just_audio.dart';
 import '../services/audio_service.dart';
 import '../services/download_service.dart';
 import '../providers/providers.dart';
@@ -385,6 +386,7 @@ class NowPlayingScreen extends ConsumerWidget {
               ),
             ),
           ),
+        ],
       ),
     );
   }
