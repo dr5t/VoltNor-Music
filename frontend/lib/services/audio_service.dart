@@ -7,6 +7,7 @@ import 'cache_service.dart';
 class AudioService {
   final AudioPlayer _player;
   final CacheService _cacheService;
+  ConcatenatingAudioSource? _playlist;
 
   AudioService(this._player, this._cacheService);
 
@@ -29,7 +30,7 @@ class AudioService {
     }
 
     // Create an AudioSource using the best available URI
-    final playlist = ConcatenatingAudioSource(
+    _playlist = ConcatenatingAudioSource(
       children: songs.map((s) {
         return AudioSource.uri(
           s.playbackUri,
@@ -38,7 +39,7 @@ class AudioService {
       }).toList(),
     );
 
-    await _player.setAudioSource(playlist, initialIndex: initialIndex, initialPosition: Duration.zero);
+    await _player.setAudioSource(_playlist!, initialIndex: initialIndex, initialPosition: Duration.zero);
     await _player.play();
 
     // Record the play event for caching
@@ -61,6 +62,25 @@ class AudioService {
 
   Stream<bool> get shuffleModeEnabledStream => _player.shuffleModeEnabledStream;
   Stream<LoopMode> get loopModeStream => _player.loopModeStream;
+  Stream<SequenceState?> get sequenceStateStream => _player.sequenceStateStream;
+
+  Future<void> moveQueueItem(int oldIndex, int newIndex) async {
+    if (_playlist != null) {
+      if (oldIndex < newIndex) {
+        newIndex -= 1;
+      }
+      await _playlist!.move(oldIndex, newIndex);
+      final song = currentQueue.removeAt(oldIndex);
+      currentQueue.insert(newIndex, song);
+    }
+  }
+
+  Future<void> removeQueueItem(int index) async {
+    if (_playlist != null) {
+      await _playlist!.removeAt(index);
+      currentQueue.removeAt(index);
+    }
+  }
 }
 
 // Provides current position, buffered position, and total duration

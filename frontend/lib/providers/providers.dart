@@ -344,6 +344,11 @@ final loopModeProvider = StreamProvider<LoopMode>((ref) {
   return audioService.loopModeStream;
 });
 
+final sequenceStateProvider = StreamProvider<SequenceState?>((ref) {
+  final audioService = ref.watch(audioServiceProvider);
+  return audioService.sequenceStateStream;
+});
+
 // -- Music Content Providers --
 
 final recommendationsProvider = FutureProvider<List<Song>>((ref) async {
