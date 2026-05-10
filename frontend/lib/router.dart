@@ -12,6 +12,7 @@ import 'screens/subscription_screen.dart';
 import 'screens/now_playing_screen.dart';
 import 'screens/admin_panel_screen.dart';
 import 'widgets/scaffold_with_bottom_player.dart';
+import 'screens/playlist_detail_screen.dart';
 
 final GlobalKey<NavigatorState> _rootNavigatorKey = GlobalKey<NavigatorState>(debugLabel: 'root');
 final GlobalKey<NavigatorState> _shellNavigatorKey = GlobalKey<NavigatorState>(debugLabel: 'shell');
