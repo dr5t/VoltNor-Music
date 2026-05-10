@@ -1,11 +1,15 @@
-import 'package:flutter/material.dart';
-import 'package:lucide_icons/lucide_icons.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../providers/providers.dart';
+import '../models/song.dart';
 
-class DiscoverScreen extends StatelessWidget {
+class DiscoverScreen extends ConsumerWidget {
   const DiscoverScreen({super.key});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final recommendations = ref.watch(recommendationsProvider);
+    final newReleases = ref.watch(newReleasesProvider);
+
     return Scaffold(
       backgroundColor: const Color(0xFF0A0A0F),
       appBar: AppBar(
@@ -20,11 +24,25 @@ class DiscoverScreen extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            _buildFeaturedCarousel(context),
+            _buildFeaturedCarousel(context, ref),
             const SizedBox(height: 32),
-            _buildSection(context, title: 'Made For You (Recommendations)', items: _getMockRecommendations()),
+            recommendations.when(
+              data: (songs) => _buildSection(context, ref, title: 'Made For You', songs: songs),
+              loading: () => const Center(child: CircularProgressIndicator()),
+              error: (e, _) => Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 24),
+                child: Text('Error loading recommendations: $e', style: const TextStyle(color: Colors.redAccent)),
+              ),
+            ),
             const SizedBox(height: 32),
-            _buildSection(context, title: 'New Releases', items: _getMockNewReleases()),
+            newReleases.when(
+              data: (songs) => _buildSection(context, ref, title: 'New Releases', songs: songs),
+              loading: () => const Center(child: CircularProgressIndicator()),
+              error: (e, _) => Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 24),
+                child: Text('Error loading new releases: $e', style: const TextStyle(color: Colors.redAccent)),
+              ),
+            ),
             const SizedBox(height: 100), // padding for player
           ],
         ),
@@ -32,7 +50,8 @@ class DiscoverScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildFeaturedCarousel(BuildContext context) {
+  Widget _buildFeaturedCarousel(BuildContext context, WidgetRef ref) {
+    // ... existing featured carousel code, maybe connect to a featuredProvider later
     return SizedBox(
       height: 200,
       child: PageView.builder(
@@ -43,7 +62,7 @@ class DiscoverScreen extends StatelessWidget {
             margin: const EdgeInsets.symmetric(horizontal: 8),
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(24),
-              image: DecorationImage(
+              image: const DecorationImage(
                 image: NetworkImage('https://images.unsplash.com/photo-1493225457124-a1a2a5f5cb46?w=800&q=80'),
                 fit: BoxFit.cover,
               ),
@@ -75,7 +94,9 @@ class DiscoverScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildSection(BuildContext context, {required String title, required List<Map<String, String>> items}) {
+  Widget _buildSection(BuildContext context, WidgetRef ref, {required String title, required List<Song> songs}) {
+    if (songs.isEmpty) return const SizedBox.shrink();
+    
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -102,46 +123,51 @@ class DiscoverScreen extends StatelessWidget {
           child: ListView.builder(
             scrollDirection: Axis.horizontal,
             padding: const EdgeInsets.symmetric(horizontal: 16),
-            itemCount: items.length,
+            itemCount: songs.length,
             itemBuilder: (context, index) {
-              final item = items[index];
-              return Container(
-                width: 130,
-                margin: const EdgeInsets.symmetric(horizontal: 8),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Container(
-                      height: 130,
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(16),
-                        image: DecorationImage(
-                          image: NetworkImage(item['image']!),
-                          fit: BoxFit.cover,
-                        ),
-                        boxShadow: [
-                          BoxShadow(
-                            color: Colors.black.withOpacity(0.3),
-                            blurRadius: 10,
-                            offset: const Offset(0, 5),
+              final song = songs[index];
+              return GestureDetector(
+                onTap: () {
+                  ref.read(audioServiceProvider).playQueue(songs, initialIndex: index);
+                },
+                child: Container(
+                  width: 130,
+                  margin: const EdgeInsets.symmetric(horizontal: 8),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Container(
+                        height: 130,
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(16),
+                          image: DecorationImage(
+                            image: NetworkImage(song.coverImage ?? 'https://via.placeholder.com/150'),
+                            fit: BoxFit.cover,
                           ),
-                        ]
+                          boxShadow: [
+                            BoxShadow(
+                              color: Colors.black.withOpacity(0.3),
+                              blurRadius: 10,
+                              offset: const Offset(0, 5),
+                            ),
+                          ]
+                        ),
                       ),
-                    ),
-                    const SizedBox(height: 8),
-                    Text(
-                      item['title']!,
-                      style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                    ),
-                    Text(
-                      item['subtitle']!,
-                      style: TextStyle(color: Colors.white.withOpacity(0.6), fontSize: 12),
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                    ),
-                  ],
+                      const SizedBox(height: 8),
+                      Text(
+                        song.title,
+                        style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                      Text(
+                        song.artist,
+                        style: TextStyle(color: Colors.white.withOpacity(0.6), fontSize: 12),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ],
+                  ),
                 ),
               );
             },
@@ -149,21 +175,5 @@ class DiscoverScreen extends StatelessWidget {
         ),
       ],
     );
-  }
-
-  List<Map<String, String>> _getMockRecommendations() {
-    return [
-      {'title': 'Discover Weekly', 'subtitle': 'New music for you', 'image': 'https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=500&q=80'},
-      {'title': 'Daily Mix 1', 'subtitle': 'Pop, Dance', 'image': 'https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=500&q=80'},
-      {'title': 'Release Radar', 'subtitle': 'Catch up on latest', 'image': 'https://images.unsplash.com/photo-1459749411175-04bf5292ceea?w=500&q=80'},
-    ];
-  }
-
-  List<Map<String, String>> _getMockNewReleases() {
-    return [
-      {'title': 'Future Nostalgia', 'subtitle': 'Dua Lipa', 'image': 'https://images.unsplash.com/photo-1614613535308-eb5fbd3d2c17?w=500&q=80'},
-      {'title': 'After Hours', 'subtitle': 'The Weeknd', 'image': 'https://images.unsplash.com/photo-1493225457124-a1a2a5f5cb46?w=500&q=80'},
-      {'title': 'Dawn FM', 'subtitle': 'The Weeknd', 'image': 'https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=500&q=80'},
-    ];
   }
 }

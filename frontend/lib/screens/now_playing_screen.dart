@@ -92,41 +92,123 @@ class NowPlayingScreen extends ConsumerWidget {
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  const Spacer(),
-                  // Album Art
+                  // Editorial Player Layout (Glassmorphic Card)
                   Hero(
                     tag: 'album_art_${currentSong.id}',
                     child: Container(
                       width: MediaQuery.of(context).size.width - 48,
                       height: MediaQuery.of(context).size.width - 48,
                       decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(20),
+                        borderRadius: BorderRadius.circular(48),
                         boxShadow: [
                           BoxShadow(
                             color: Colors.black.withOpacity(0.5),
-                            blurRadius: 30,
-                            offset: const Offset(0, 15),
+                            blurRadius: 40,
+                            offset: const Offset(0, 20),
                           )
                         ],
                       ),
                       child: ClipRRect(
-                        borderRadius: BorderRadius.circular(20),
-                        child: currentSong.isLocal
-                            ? QueryArtworkWidget(
-                                id: int.parse(currentSong.id),
-                                type: ArtworkType.AUDIO,
-                                artworkWidth: double.infinity,
-                                artworkHeight: double.infinity,
-                                artworkBorder: BorderRadius.zero,
-                                nullArtworkWidget: Container(
-                                  color: Colors.grey[800],
-                                  child: const Icon(LucideIcons.music, size: 80, color: Colors.white54),
+                        borderRadius: BorderRadius.circular(48),
+                        child: Stack(
+                          children: [
+                            // Blurry background inside card
+                            Positioned.fill(
+                              child: currentSong.isLocal
+                                  ? Container(color: Colors.grey[900])
+                                  : Image.network(
+                                      currentSong.coverImage ?? 'https://via.placeholder.com/500',
+                                      fit: BoxFit.cover,
+                                    ),
+                            ),
+                            Positioned.fill(
+                              child: BackdropFilter(
+                                filter: ColorFilter.mode(
+                                  Colors.black.withOpacity(0.4),
+                                  BlendMode.darken,
                                 ),
-                              )
-                            : Image.network(
-                                currentSong.coverImage ?? 'https://via.placeholder.com/500',
-                                fit: BoxFit.cover,
+                                child: Container(
+                                  decoration: BoxDecoration(
+                                    gradient: LinearGradient(
+                                      begin: Alignment.topCenter,
+                                      end: Alignment.bottomCenter,
+                                      colors: [
+                                        Colors.white.withOpacity(0.1),
+                                        Colors.transparent,
+                                        Colors.black.withOpacity(0.4),
+                                      ],
+                                    ),
+                                    border: Border.all(
+                                      color: Colors.white.withOpacity(0.1),
+                                      width: 1.5,
+                                    ),
+                                  ),
+                                ),
                               ),
+                            ),
+                            // Track Info Overlay (Editorial Style)
+                            Center(
+                              child: Padding(
+                                padding: const EdgeInsets.all(32.0),
+                                child: Column(
+                                  mainAxisAlignment: MainAxisAlignment.center,
+                                  children: [
+                                    Text(
+                                      'NOW PLAYING',
+                                      style: TextStyle(
+                                        fontFamily: 'Manrope',
+                                        fontSize: 10,
+                                        fontWeight: FontWeight.bold,
+                                        letterSpacing: 4,
+                                        color: Colors.white.withOpacity(0.5),
+                                      ),
+                                    ),
+                                    const SizedBox(height: 16),
+                                    Text(
+                                      currentSong.title,
+                                      textAlign: TextAlign.center,
+                                      style: const TextStyle(
+                                        fontFamily: 'Newsreader',
+                                        fontSize: 48,
+                                        fontStyle: FontStyle.italic,
+                                        fontWeight: FontWeight.w600,
+                                        color: Colors.white,
+                                        height: 1,
+                                      ),
+                                      maxLines: 2,
+                                      overflow: TextOverflow.ellipsis,
+                                    ),
+                                    const SizedBox(height: 8),
+                                    Text(
+                                      currentSong.artist,
+                                      style: TextStyle(
+                                        fontFamily: 'Manrope',
+                                        fontSize: 16,
+                                        fontWeight: FontWeight.w300,
+                                        letterSpacing: 1,
+                                        color: const Color(0xFFD6EF46), // Lime accent
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ),
+                            // Quality Badges
+                            Positioned(
+                              bottom: 24,
+                              left: 0,
+                              right: 0,
+                              child: Row(
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                children: [
+                                  _buildBadge('24-BIT / 96KHZ'),
+                                  const SizedBox(width: 8),
+                                  _buildBadge('SPATIAL', isAccent: true),
+                                ],
+                              ),
+                            ),
+                          ],
+                        ),
                       ),
                     ),
                   ),
