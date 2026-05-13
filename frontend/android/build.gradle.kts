@@ -53,7 +53,8 @@ subprojects {
                 val content = manifestFile.readText()
                 if (content.contains("package=")) {
                     val buildDir = project.layout.buildDirectory.get().asFile
-                    val fixedManifestDir = java.io.File(buildDir, "intermediates/fixed-manifest")
+                    val fixedManifestDirPath = "${buildDir.absolutePath}/intermediates/fixed-manifest"
+                    val fixedManifestDir = java.io.File(fixedManifestDirPath)
                     fixedManifestDir.mkdirs()
                     val fixedManifestFile = java.io.File(fixedManifestDir, "AndroidManifest.xml")
                     
