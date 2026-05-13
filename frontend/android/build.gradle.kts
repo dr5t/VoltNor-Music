@@ -5,6 +5,16 @@ plugins {
 import java.io.File
 import com.android.build.gradle.BaseExtension
 
+buildscript {
+    repositories {
+        google()
+        mavenCentral()
+    }
+    dependencies {
+        classpath("com.android.tools.build:gradle:8.11.1")
+    }
+}
+
 allprojects {
     repositories {
         google()
@@ -42,9 +52,9 @@ subprojects {
                 val content = manifestFile.readText()
                 if (content.contains("package=")) {
                     val buildDir = project.layout.buildDirectory.get().asFile
-                    val fixedManifestDir = File(buildDir, "intermediates/fixed-manifest")
+                    val fixedManifestDir = java.io.File(buildDir, "intermediates/fixed-manifest")
                     fixedManifestDir.mkdirs()
-                    val fixedManifestFile = File(fixedManifestDir, "AndroidManifest.xml")
+                    val fixedManifestFile = java.io.File(fixedManifestDir, "AndroidManifest.xml")
                     
                     // Remove the package attribute
                     val newContent = content.replace(Regex("package=\"[^\"]*\""), "")
