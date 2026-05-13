@@ -34,25 +34,26 @@ subprojects {
 }
 
 subprojects {
-    afterEvaluate { project ->
-        if (project.extensions.findByName("android") != null) {
-            val android = project.extensions.getByName("android")
+    afterEvaluate {
+        val subProject = this
+        if (subProject.extensions.findByName("android") != null) {
+            val android = subProject.extensions.getByName("android")
             
             // 1. Fix missing namespace
             try {
                 val getNamespace = android.javaClass.getMethod("getNamespace")
                 if (getNamespace.invoke(android) == null) {
                     val setNamespace = android.javaClass.getMethod("setNamespace", String::class.java)
-                    setNamespace.invoke(android, "com.example.music_app.${project.name.replace("-", "_")}")
+                    setNamespace.invoke(android, "com.example.music_app.${subProject.name.replace("-", "_")}")
                 }
             } catch (e: Exception) {}
             
             // 2. Fix disallowed 'package' attribute in AndroidManifest.xml
-            val manifestFile = project.file("src/main/AndroidManifest.xml")
+            val manifestFile = subProject.file("src/main/AndroidManifest.xml")
             if (manifestFile.exists()) {
                 val content = manifestFile.readText()
                 if (content.contains("package=")) {
-                    val buildDir = project.layout.buildDirectory.get().asFile
+                    val buildDir = subProject.layout.buildDirectory.get().asFile
                     val fixedManifestDirPath = "${buildDir.absolutePath}/intermediates/fixed-manifest"
                     val fixedManifestDir = java.io.File(fixedManifestDirPath)
                     fixedManifestDir.mkdirs()
