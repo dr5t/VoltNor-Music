@@ -12,8 +12,6 @@ buildscript {
     }
 }
 
-import java.io.File
-
 allprojects {
     repositories {
         google()
@@ -40,7 +38,7 @@ subprojects {
         if (project.extensions.findByName("android") != null) {
             val android = project.extensions.getByName("android")
             
-            // 1. Fix missing namespace using reflection to be safe about classpath
+            // 1. Fix missing namespace
             try {
                 val getNamespace = android.javaClass.getMethod("getNamespace")
                 if (getNamespace.invoke(android) == null) {
@@ -55,9 +53,9 @@ subprojects {
                 val content = manifestFile.readText()
                 if (content.contains("package=")) {
                     val buildDir = project.layout.buildDirectory.get().asFile
-                    val fixedManifestDir = File(buildDir, "intermediates/fixed-manifest")
+                    val fixedManifestDir = java.io.File(buildDir, "intermediates/fixed-manifest")
                     fixedManifestDir.mkdirs()
-                    val fixedManifestFile = File(fixedManifestDir, "AndroidManifest.xml")
+                    val fixedManifestFile = java.io.File(fixedManifestDir, "AndroidManifest.xml")
                     
                     // Remove the package attribute
                     val newContent = content.replace(Regex("package=\"[^\"]*\""), "")
@@ -66,12 +64,17 @@ subprojects {
                     // Tell Android to use the fixed manifest
                     try {
                         val getSourceSets = android.javaClass.getMethod("getSourceSets")
-                        val sourceSets = getSourceSets.invoke(android) as NamedDomainObjectContainer<*>
-                        val main = sourceSets.getByName("main")
-                        val getManifest = main.javaClass.getMethod("getManifest")
-                        val manifest = getManifest.invoke(main)
-                        val srcFileMethod = manifest.javaClass.getMethod("srcFile", Any::class.java)
-                        srcFileMethod.invoke(manifest, fixedManifestFile)
+                        val sourceSets = getSourceSets.invoke(android) as Iterable<*>
+                        for (ss in sourceSets) {
+                            val getName = ss?.javaClass?.getMethod("getName")
+                            if (getName?.invoke(ss) == "main") {
+                                val getManifest = ss.javaClass.getMethod("getManifest")
+                                val manifest = getManifest.invoke(ss)
+                                val srcFileMethod = manifest.javaClass.getMethod("srcFile", Any::class.java)
+                                srcFileMethod.invoke(manifest, fixedManifestFile)
+                                break
+                            }
+                        }
                     } catch (e: Exception) {}
                 }
             }
