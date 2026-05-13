@@ -31,10 +31,10 @@ class SongRow extends ConsumerWidget {
           decoration: BoxDecoration(
             color: VoltAtelierColors.surface,
             borderRadius: BorderRadius.circular(16),
-            border: Border.all(color: Colors.white.withOpacity(0.05)),
+            border: Border.all(color: Colors.white.withValues(alpha: 0.05)),
             boxShadow: [
               BoxShadow(
-                color: Colors.black.withOpacity(0.1),
+                color: Colors.black.withValues(alpha: 0.1),
                 blurRadius: 8,
                 offset: const Offset(0, 4),
               )
@@ -74,7 +74,7 @@ class SongRow extends ConsumerWidget {
                     Text(
                       song.artist,
                       style: TextStyle(
-                        color: VoltAtelierColors.onSurface.withOpacity(0.6),
+                        color: VoltAtelierColors.onSurface.withValues(alpha: 0.6),
                         fontSize: 13,
                       ),
                       maxLines: 1,
@@ -107,7 +107,7 @@ class SongRow extends ConsumerWidget {
       width: 56,
       height: 56,
       decoration: BoxDecoration(
-        color: VoltAtelierColors.primary.withOpacity(0.1),
+        color: VoltAtelierColors.primary.withValues(alpha: 0.1),
         borderRadius: BorderRadius.circular(12),
       ),
       child: const Icon(LucideIcons.music, color: VoltAtelierColors.primary, size: 24),

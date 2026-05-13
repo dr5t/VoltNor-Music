@@ -61,13 +61,13 @@ class PlaylistDetailScreen extends ConsumerWidget {
                             decoration: BoxDecoration(
                               borderRadius: BorderRadius.circular(24),
                               gradient: LinearGradient(
-                                colors: [const Color(0xFF7A5AF8), const Color(0xFF7A5AF8).withOpacity(0.5)],
+                                colors: [const Color(0xFF7A5AF8), const Color(0xFF7A5AF8).withValues(alpha: 0.5)],
                                 begin: Alignment.topLeft,
                                 end: Alignment.bottomRight,
                               ),
                               boxShadow: [
                                 BoxShadow(
-                                  color: Colors.black.withOpacity(0.5),
+                                  color: Colors.black.withValues(alpha: 0.5),
                                   blurRadius: 20,
                                   offset: const Offset(0, 10),
                                 )

@@ -63,7 +63,7 @@ class HomeScreen extends ConsumerWidget {
                   center: const Alignment(-0.8, -0.6),
                   radius: 1.2,
                   colors: [
-                    VoltAtelierColors.primaryVariant.withOpacity(0.15),
+                    VoltAtelierColors.primaryVariant.withValues(alpha: 0.15),
                     VoltAtelierColors.background,
                   ],
                   stops: const [0.0, 1.0],
@@ -77,7 +77,7 @@ class HomeScreen extends ConsumerWidget {
                 expandedHeight: 80,
                 floating: true,
                 pinned: true,
-                backgroundColor: theme.colorScheme.surface.withOpacity(0.8),
+                backgroundColor: theme.colorScheme.surface.withValues(alpha: 0.8),
                 surfaceTintColor: Colors.transparent,
                 elevation: 0,
                 flexibleSpace: ClipRRect(
@@ -204,7 +204,7 @@ class HomeScreen extends ConsumerWidget {
                                         ),
                                         boxShadow: [
                                           BoxShadow(
-                                            color: Colors.black.withOpacity(0.3),
+                                            color: Colors.black.withValues(alpha: 0.3),
                                             blurRadius: 10,
                                             offset: const Offset(0, 5),
                                           ),
@@ -298,9 +298,9 @@ class HomeScreen extends ConsumerWidget {
                         margin: const EdgeInsets.symmetric(horizontal: 24),
                         padding: const EdgeInsets.all(32),
                         decoration: BoxDecoration(
-                          color: VoltAtelierColors.surfaceContainerHigh.withOpacity(0.3),
+                          color: VoltAtelierColors.surfaceContainerHigh.withValues(alpha: 0.3),
                           borderRadius: BorderRadius.circular(24),
-                          border: Border.all(color: VoltAtelierColors.primaryVariant.withOpacity(0.1)),
+                          border: Border.all(color: VoltAtelierColors.primaryVariant.withValues(alpha: 0.1)),
                         ),
                         child: Column(
                           children: [
@@ -365,9 +365,9 @@ class HomeScreen extends ConsumerWidget {
                             return Container(
                               margin: const EdgeInsets.symmetric(horizontal: 24, vertical: 8),
                               decoration: BoxDecoration(
-                                color: theme.colorScheme.surfaceContainer.withOpacity(0.3),
+                                color: theme.colorScheme.surfaceContainer.withValues(alpha: 0.3),
                                 borderRadius: BorderRadius.circular(12),
-                                border: Border.all(color: theme.colorScheme.outlineVariant.withOpacity(0.1)),
+                                border: Border.all(color: theme.colorScheme.outlineVariant.withValues(alpha: 0.1)),
                               ),
                               child: ListTile(
                                 contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
@@ -382,7 +382,7 @@ class HomeScreen extends ConsumerWidget {
                                     nullArtworkWidget: Container(
                                       width: 48,
                                       height: 48,
-                                      color: VoltAtelierColors.primaryContainer.withOpacity(0.1),
+                                      color: VoltAtelierColors.primaryContainer.withValues(alpha: 0.1),
                                       child: const Icon(LucideIcons.music, color: VoltAtelierColors.primaryContainer),
                                     ),
                                   ),
@@ -468,7 +468,7 @@ class HomeScreen extends ConsumerWidget {
       decoration: BoxDecoration(
         color: bgColor,
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: theme.colorScheme.outlineVariant.withOpacity(0.2)),
+        border: Border.all(color: theme.colorScheme.outlineVariant.withValues(alpha: 0.2)),
       ),
       padding: const EdgeInsets.all(20),
       child: Stack(
@@ -479,7 +479,7 @@ class HomeScreen extends ConsumerWidget {
             child: Icon(
               icon,
               size: 64,
-              color: (accentColor ?? Colors.white).withOpacity(0.05),
+              color: (accentColor ?? Colors.white).withValues(alpha: 0.05),
             ),
           ),
           Column(
@@ -605,7 +605,7 @@ class _SongCacheBadge extends ConsumerWidget {
       return Container(
         padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
         decoration: BoxDecoration(
-          color: VoltAtelierColors.primary.withOpacity(0.8),
+          color: VoltAtelierColors.primary.withValues(alpha: 0.8),
           borderRadius: BorderRadius.circular(4),
         ),
         child: const Text(
@@ -647,7 +647,7 @@ class _QuickMixGrid extends ConsumerWidget {
               onTap: () => ref.read(audioServiceProvider).playQueue(songs, initialIndex: index),
               child: Container(
                 decoration: BoxDecoration(
-                  color: VoltAtelierColors.surfaceContainerHigh.withOpacity(0.2),
+                  color: VoltAtelierColors.surfaceContainerHigh.withValues(alpha: 0.2),
                   borderRadius: BorderRadius.circular(6),
                 ),
                 clipBehavior: Clip.antiAlias,

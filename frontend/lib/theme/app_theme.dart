@@ -36,7 +36,7 @@ class VoltAtelierTextStyles {
   static TextStyle get bodyLarge => TextStyle(fontFamily: 'Manrope', fontSize: 16, color: VoltAtelierColors.onSurfaceVariant);
   static TextStyle get bodyMediumBold => TextStyle(fontFamily: 'Manrope', fontSize: 14, fontWeight: FontWeight.bold, color: VoltAtelierColors.onSurface);
   static TextStyle get bodySmall => TextStyle(fontFamily: 'Manrope', fontSize: 12, color: VoltAtelierColors.onSurfaceVariant);
-  static TextStyle get bodySmallLinked => TextStyle(fontFamily: 'Manrope', fontSize: 12, fontWeight: FontWeight.bold, color: VoltAtelierColors.onSurface, decoration: TextDecoration.underline, decorationColor: VoltAtelierColors.primaryContainer.withOpacity(0.5));
+  static TextStyle get bodySmallLinked => TextStyle(fontFamily: 'Manrope', fontSize: 12, fontWeight: FontWeight.bold, color: VoltAtelierColors.onSurface, decoration: TextDecoration.underline, decorationColor: VoltAtelierColors.primaryContainer.withValues(alpha: 0.5));
   static TextStyle get bodySmallPrimary => TextStyle(fontFamily: 'Manrope', fontSize: 12, fontWeight: FontWeight.bold, color: VoltAtelierColors.primaryContainer);
   static TextStyle get socialButton => TextStyle(fontFamily: 'Manrope', fontSize: 12, color: VoltAtelierColors.onSurface);
   
@@ -109,7 +109,7 @@ class AppTheme {
         ),
       ),
       bottomNavigationBarTheme: BottomNavigationBarThemeData(
-        backgroundColor: VoltAtelierColors.surface.withOpacity(0.95),
+        backgroundColor: VoltAtelierColors.surface.withValues(alpha: 0.95),
         selectedItemColor: VoltAtelierColors.onSurface,
         unselectedItemColor: VoltAtelierColors.onSurfaceVariant,
         selectedLabelStyle: VoltAtelierTextStyles.bottomNav,
@@ -132,7 +132,7 @@ class AppTheme {
       ),
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
-        fillColor: VoltAtelierColors.surfaceContainerHighest.withOpacity(0.4),
+        fillColor: VoltAtelierColors.surfaceContainerHighest.withValues(alpha: 0.4),
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(9999),
           borderSide: BorderSide.none,
@@ -146,7 +146,7 @@ class AppTheme {
           borderSide: const BorderSide(color: VoltAtelierColors.primaryContainer, width: 1.5),
         ),
         contentPadding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
-        hintStyle: TextStyle(fontFamily: 'Manrope', color: VoltAtelierColors.onSurfaceVariant.withOpacity(0.5)),
+        hintStyle: TextStyle(fontFamily: 'Manrope', color: VoltAtelierColors.onSurfaceVariant.withValues(alpha: 0.5)),
       ),
       cardTheme: CardThemeData(
         color: VoltAtelierColors.surfaceContainer,

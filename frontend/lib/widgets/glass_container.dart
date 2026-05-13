@@ -35,7 +35,7 @@ class GlassContainer extends StatelessWidget {
           child: Container(
             padding: padding,
             decoration: BoxDecoration(
-              color: effectiveColor.withOpacity(opacity),
+              color: effectiveColor.withValues(alpha: opacity),
               borderRadius: effectiveRadius,
             ),
             child: child,

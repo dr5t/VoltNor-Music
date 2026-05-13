@@ -37,15 +37,6 @@ class ScaffoldWithBottomPlayer extends StatelessWidget {
   Widget build(BuildContext context) {
     final selectedIndex = _calculateSelectedIndex(context);
 
-    // Using Lucide icons as fallback for material symbols
-    final List<IconData> icons = [
-      LucideIcons.home,
-      LucideIcons.compass,
-      LucideIcons.library,
-      LucideIcons.medal,
-    ];
-    final List<String> labels = ['Home', 'Explore', 'Library', 'Premium'];
-
     return Scaffold(
       extendBody: true, // Allows body to extend behind the translucent bottom nav
       body: Stack(
@@ -77,7 +68,7 @@ class ScaffoldWithBottomPlayer extends StatelessWidget {
               end: Alignment.topCenter,
               colors: [
                 Colors.black,
-                Colors.black.withOpacity(0.9),
+                Colors.black.withValues(alpha: 0.9),
                 Colors.transparent,
               ],
             ),

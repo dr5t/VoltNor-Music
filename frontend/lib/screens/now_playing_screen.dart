@@ -78,8 +78,8 @@ class NowPlayingScreen extends ConsumerWidget {
                 begin: Alignment.topCenter,
                 end: Alignment.bottomCenter,
                 colors: [
-                  Colors.black.withOpacity(0.5),
-                  Colors.black.withOpacity(0.8),
+                  Colors.black.withValues(alpha: 0.5),
+                  Colors.black.withValues(alpha: 0.8),
                   Colors.black,
                 ],
               ),
@@ -101,7 +101,7 @@ class NowPlayingScreen extends ConsumerWidget {
                         borderRadius: BorderRadius.circular(48),
                         boxShadow: [
                           BoxShadow(
-                            color: Colors.black.withOpacity(0.5),
+                            color: Colors.black.withValues(alpha: 0.5),
                             blurRadius: 40,
                             offset: const Offset(0, 20),
                           )
@@ -123,7 +123,7 @@ class NowPlayingScreen extends ConsumerWidget {
                             Positioned.fill(
                               child: BackdropFilter(
                                 filter: ColorFilter.mode(
-                                  Colors.black.withOpacity(0.4),
+                                  Colors.black.withValues(alpha: 0.4),
                                   BlendMode.darken,
                                 ),
                                 child: Container(
@@ -132,13 +132,13 @@ class NowPlayingScreen extends ConsumerWidget {
                                       begin: Alignment.topCenter,
                                       end: Alignment.bottomCenter,
                                       colors: [
-                                        Colors.white.withOpacity(0.1),
+                                        Colors.white.withValues(alpha: 0.1),
                                         Colors.transparent,
-                                        Colors.black.withOpacity(0.4),
+                                        Colors.black.withValues(alpha: 0.4),
                                       ],
                                     ),
                                     border: Border.all(
-                                      color: Colors.white.withOpacity(0.1),
+                                      color: Colors.white.withValues(alpha: 0.1),
                                       width: 1.5,
                                     ),
                                   ),
@@ -159,7 +159,7 @@ class NowPlayingScreen extends ConsumerWidget {
                                         fontSize: 10,
                                         fontWeight: FontWeight.bold,
                                         letterSpacing: 4,
-                                        color: Colors.white.withOpacity(0.5),
+                                        color: Colors.white.withValues(alpha: 0.5),
                                       ),
                                     ),
                                     const SizedBox(height: 16),
@@ -242,7 +242,7 @@ class NowPlayingScreen extends ConsumerWidget {
                               currentSong.artist,
                               style: TextStyle(
                                 fontSize: 18,
-                                color: Colors.white.withOpacity(0.7),
+                                color: Colors.white.withValues(alpha: 0.7),
                               ),
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
@@ -273,7 +273,7 @@ class NowPlayingScreen extends ConsumerWidget {
                       thumbShape: const RoundSliderThumbShape(enabledThumbRadius: 6),
                       overlayShape: const RoundSliderOverlayShape(overlayRadius: 14),
                       activeTrackColor: Colors.white,
-                      inactiveTrackColor: Colors.white.withOpacity(0.2),
+                      inactiveTrackColor: Colors.white.withValues(alpha: 0.2),
                       thumbColor: Colors.white,
                     ),
                     child: Slider(
@@ -292,11 +292,11 @@ class NowPlayingScreen extends ConsumerWidget {
                       children: [
                         Text(
                           _formatDuration(positionData?.position),
-                          style: TextStyle(fontSize: 12, color: Colors.white.withOpacity(0.7)),
+                          style: TextStyle(fontSize: 12, color: Colors.white.withValues(alpha: 0.7)),
                         ),
                         Text(
                           _formatDuration(positionData?.duration),
-                          style: TextStyle(fontSize: 12, color: Colors.white.withOpacity(0.7)),
+                          style: TextStyle(fontSize: 12, color: Colors.white.withValues(alpha: 0.7)),
                         ),
                       ],
                     ),
@@ -312,7 +312,7 @@ class NowPlayingScreen extends ConsumerWidget {
                               icon: Icon(
                                 LucideIcons.shuffle,
                                 size: 24,
-                                color: enabled ? Colors.white : Colors.white.withOpacity(0.3),
+                                color: enabled ? Colors.white : Colors.white.withValues(alpha: 0.3),
                               ),
                               onPressed: () => ref.read(audioServiceProvider).setShuffleModeEnabled(!enabled),
                             ),
@@ -365,7 +365,7 @@ class NowPlayingScreen extends ConsumerWidget {
                                     ? LucideIcons.repeat1
                                     : LucideIcons.repeat,
                                 size: 24,
-                                color: mode == LoopMode.off ? Colors.white.withOpacity(0.3) : Colors.white,
+                                color: mode == LoopMode.off ? Colors.white.withValues(alpha: 0.3) : Colors.white,
                               ),
                               onPressed: () {
                                 final nextMode = mode == LoopMode.off
@@ -386,7 +386,7 @@ class NowPlayingScreen extends ConsumerWidget {
                     children: [
                       IconButton(
                         icon: const Icon(LucideIcons.listMusic, size: 24),
-                        color: Colors.white.withOpacity(0.7),
+                        color: Colors.white.withValues(alpha: 0.7),
                         onPressed: () {
                           Navigator.push(
                             context,
@@ -413,10 +413,10 @@ class NowPlayingScreen extends ConsumerWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
       decoration: BoxDecoration(
-        color: isAccent ? const Color(0xFFD6EF46).withOpacity(0.2) : Colors.white.withOpacity(0.1),
+        color: isAccent ? const Color(0xFFD6EF46).withValues(alpha: 0.2) : Colors.white.withValues(alpha: 0.1),
         borderRadius: BorderRadius.circular(99),
         border: Border.all(
-          color: isAccent ? const Color(0xFFD6EF46).withOpacity(0.3) : Colors.white.withOpacity(0.1),
+          color: isAccent ? const Color(0xFFD6EF46).withValues(alpha: 0.3) : Colors.white.withValues(alpha: 0.1),
         ),
       ),
       child: Text(
@@ -425,7 +425,7 @@ class NowPlayingScreen extends ConsumerWidget {
           fontSize: 8,
           fontWeight: FontWeight.w800,
           letterSpacing: 1,
-          color: isAccent ? const Color(0xFFD6EF46) : Colors.white.withOpacity(0.7),
+          color: isAccent ? const Color(0xFFD6EF46) : Colors.white.withValues(alpha: 0.7),
         ),
       ),
     );
@@ -495,7 +495,7 @@ class _CachingIndicator extends ConsumerWidget {
       return Container(
         padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
         decoration: BoxDecoration(
-          color: VoltAtelierColors.primary.withOpacity(0.2),
+          color: VoltAtelierColors.primary.withValues(alpha: 0.2),
           borderRadius: BorderRadius.circular(12),
         ),
         child: Row(

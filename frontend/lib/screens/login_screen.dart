@@ -132,7 +132,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen>
           Positioned.fill(
             child: BackdropFilter(
               filter: ImageFilter.blur(sigmaX: 40, sigmaY: 40),
-              child: Container(color: Colors.black.withOpacity(0.4)),
+              child: Container(color: Colors.black.withValues(alpha: 0.4)),
             ),
           ),
           
@@ -188,7 +188,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen>
                             LucideIcons.apple, 
                             backgroundColor: Colors.black,
                             textColor: Colors.white,
-                            borderColor: Colors.white.withOpacity(0.5),
+                            borderColor: Colors.white.withValues(alpha: 0.5),
                             onPressed: () => _socialLogin('Apple'),
                           ),
                           
@@ -211,9 +211,9 @@ class _LoginScreenState extends ConsumerState<LoginScreen>
                               width: double.infinity,
                               padding: const EdgeInsets.all(12),
                               decoration: BoxDecoration(
-                                color: Colors.redAccent.withOpacity(0.1),
+                                color: Colors.redAccent.withValues(alpha: 0.1),
                                 borderRadius: BorderRadius.circular(8),
-                                border: Border.all(color: Colors.redAccent.withOpacity(0.3)),
+                                border: Border.all(color: Colors.redAccent.withValues(alpha: 0.3)),
                               ),
                               child: Row(
                                 children: [
@@ -350,9 +350,9 @@ class _LoginScreenState extends ConsumerState<LoginScreen>
           style: VoltAtelierTextStyles.input,
           decoration: InputDecoration(
             hintText: hint,
-            hintStyle: VoltAtelierTextStyles.inputHint.copyWith(color: VoltAtelierColors.onSurfaceVariant.withOpacity(0.4)),
+            hintStyle: VoltAtelierTextStyles.inputHint.copyWith(color: VoltAtelierColors.onSurfaceVariant.withValues(alpha: 0.4)),
             filled: true,
-            fillColor: VoltAtelierColors.surfaceContainer.withOpacity(0.5),
+            fillColor: VoltAtelierColors.surfaceContainer.withValues(alpha: 0.5),
             contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
             prefixIcon: Icon(icon, size: 18, color: VoltAtelierColors.onSurfaceVariant),
             suffixIcon: isPassword
@@ -367,11 +367,11 @@ class _LoginScreenState extends ConsumerState<LoginScreen>
                 : null,
             border: OutlineInputBorder(
               borderRadius: BorderRadius.circular(12),
-              borderSide: BorderSide(color: VoltAtelierColors.outlineVariant.withOpacity(0.5)),
+              borderSide: BorderSide(color: VoltAtelierColors.outlineVariant.withValues(alpha: 0.5)),
             ),
             enabledBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(12),
-              borderSide: BorderSide(color: VoltAtelierColors.outlineVariant.withOpacity(0.5)),
+              borderSide: BorderSide(color: VoltAtelierColors.outlineVariant.withValues(alpha: 0.5)),
             ),
             focusedBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(12),

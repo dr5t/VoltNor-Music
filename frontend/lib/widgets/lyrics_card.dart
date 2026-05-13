@@ -51,9 +51,9 @@ No, it just won't go away
           margin: const EdgeInsets.symmetric(horizontal: 16),
           padding: const EdgeInsets.all(20),
           decoration: BoxDecoration(
-            color: Colors.white.withOpacity(0.1),
+            color: Colors.white.withValues(alpha: 0.1),
             borderRadius: BorderRadius.circular(24),
-            border: Border.all(color: Colors.white.withOpacity(0.05)),
+            border: Border.all(color: Colors.white.withValues(alpha: 0.05)),
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -71,7 +71,7 @@ No, it just won't go away
                   ),
                   Icon(
                     _isExpanded ? Icons.expand_more : Icons.expand_less,
-                    color: Colors.white.withOpacity(0.5),
+                    color: Colors.white.withValues(alpha: 0.5),
                   ),
                 ],
               ),
@@ -82,7 +82,7 @@ No, it just won't go away
                   child: Text(
                     _mockLyrics,
                     style: TextStyle(
-                      color: Colors.white.withOpacity(0.8),
+                      color: Colors.white.withValues(alpha: 0.8),
                       height: 2.0,
                       fontSize: _isExpanded ? 22 : 16,
                       fontWeight: _isExpanded ? FontWeight.bold : FontWeight.normal,

@@ -219,7 +219,7 @@ class _AdminPanelScreenState extends ConsumerState<AdminPanelScreen>
             expandedHeight: 120,
             floating: false,
             pinned: true,
-            backgroundColor: VoltAtelierColors.background.withOpacity(0.8),
+            backgroundColor: VoltAtelierColors.background.withValues(alpha: 0.8),
             elevation: 0,
             flexibleSpace: FlexibleSpaceBar(
               title: Text('Studio Control', style: VoltAtelierTextStyles.brandTitleMedium),
@@ -252,13 +252,13 @@ class _AdminPanelScreenState extends ConsumerState<AdminPanelScreen>
                     padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
                     decoration: BoxDecoration(
                       color: _statusMessage!.startsWith('❌')
-                          ? Colors.redAccent.withOpacity(0.1)
-                          : VoltAtelierColors.primary.withOpacity(0.1),
+                          ? Colors.redAccent.withValues(alpha: 0.1)
+                          : VoltAtelierColors.primary.withValues(alpha: 0.1),
                       borderRadius: BorderRadius.circular(12),
                       border: Border.all(
                         color: _statusMessage!.startsWith('❌') 
-                            ? Colors.redAccent.withOpacity(0.3)
-                            : VoltAtelierColors.primary.withOpacity(0.3),
+                            ? Colors.redAccent.withValues(alpha: 0.3)
+                            : VoltAtelierColors.primary.withValues(alpha: 0.3),
                       ),
                     ),
                     child: Row(
@@ -346,7 +346,7 @@ class _AdminPanelScreenState extends ConsumerState<AdminPanelScreen>
                       end: Alignment.bottomCenter,
                       colors: [
                         Colors.transparent,
-                        VoltAtelierColors.background.withOpacity(0.8),
+                        VoltAtelierColors.background.withValues(alpha: 0.8),
                         VoltAtelierColors.background,
                       ],
                     ),
@@ -364,9 +364,9 @@ class _AdminPanelScreenState extends ConsumerState<AdminPanelScreen>
                   Container(
                     padding: const EdgeInsets.all(32),
                     decoration: BoxDecoration(
-                      color: Colors.redAccent.withOpacity(0.1),
+                      color: Colors.redAccent.withValues(alpha: 0.1),
                       shape: BoxShape.circle,
-                      border: Border.all(color: Colors.redAccent.withOpacity(0.2), width: 2),
+                      border: Border.all(color: Colors.redAccent.withValues(alpha: 0.2), width: 2),
                     ),
                     child: const Icon(LucideIcons.shieldAlert, size: 48, color: Colors.redAccent),
                   ),
@@ -415,14 +415,14 @@ class _AdminPanelScreenState extends ConsumerState<AdminPanelScreen>
       decoration: BoxDecoration(
         gradient: LinearGradient(
           colors: [
-            VoltAtelierColors.primary.withOpacity(0.15),
-            VoltAtelierColors.primaryVariant.withOpacity(0.05),
+            VoltAtelierColors.primary.withValues(alpha: 0.15),
+            VoltAtelierColors.primaryVariant.withValues(alpha: 0.05),
           ],
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
         ),
         borderRadius: BorderRadius.circular(24),
-        border: Border.all(color: VoltAtelierColors.primary.withOpacity(0.1)),
+        border: Border.all(color: VoltAtelierColors.primary.withValues(alpha: 0.1)),
       ),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceAround,
@@ -474,7 +474,7 @@ class _AdminPanelScreenState extends ConsumerState<AdminPanelScreen>
                     )
                   : null),
               filled: true,
-              fillColor: VoltAtelierColors.background.withOpacity(0.3),
+              fillColor: VoltAtelierColors.background.withValues(alpha: 0.3),
               border: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(16),
                 borderSide: const BorderSide(color: VoltAtelierColors.outlineVariant, width: 1),
@@ -496,7 +496,7 @@ class _AdminPanelScreenState extends ConsumerState<AdminPanelScreen>
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      Icon(LucideIcons.music, size: 48, color: VoltAtelierColors.onSurfaceVariant.withOpacity(0.2)),
+                      Icon(LucideIcons.music, size: 48, color: VoltAtelierColors.onSurfaceVariant.withValues(alpha: 0.2)),
                       const SizedBox(height: 16),
                       Text('No tracks found matching your query.', style: VoltAtelierTextStyles.bodySmall),
                     ],
@@ -849,7 +849,7 @@ class _AdminPanelScreenState extends ConsumerState<AdminPanelScreen>
               Container(
                 padding: const EdgeInsets.all(12),
                 decoration: BoxDecoration(
-                  color: VoltAtelierColors.primary.withOpacity(0.1),
+                  color: VoltAtelierColors.primary.withValues(alpha: 0.1),
                   borderRadius: BorderRadius.circular(12),
                 ),
                 child: const Icon(LucideIcons.download, color: VoltAtelierColors.primary, size: 24),
@@ -886,9 +886,9 @@ class _AdminPanelScreenState extends ConsumerState<AdminPanelScreen>
                   style: VoltAtelierTextStyles.input.copyWith(fontSize: 13, fontFamily: 'monospace'),
                   decoration: InputDecoration(
                     hintText: 'https://cdn.example.com/audio/chill_vibes.mp3\nhttps://storage.googleapis.com/music-vault/track2.m4a',
-                    hintStyle: VoltAtelierTextStyles.inputHint.copyWith(color: VoltAtelierColors.onSurfaceVariant.withOpacity(0.3)),
+                    hintStyle: VoltAtelierTextStyles.inputHint.copyWith(color: VoltAtelierColors.onSurfaceVariant.withValues(alpha: 0.3)),
                     filled: true,
-                    fillColor: VoltAtelierColors.background.withOpacity(0.5),
+                    fillColor: VoltAtelierColors.background.withValues(alpha: 0.5),
                     contentPadding: const EdgeInsets.all(16),
                     border: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(16),
@@ -966,9 +966,9 @@ class _AdminPanelScreenState extends ConsumerState<AdminPanelScreen>
           margin: const EdgeInsets.symmetric(horizontal: 24),
           padding: const EdgeInsets.all(20),
           decoration: BoxDecoration(
-            color: VoltAtelierColors.primary.withOpacity(0.08),
+            color: VoltAtelierColors.primary.withValues(alpha: 0.08),
             borderRadius: BorderRadius.circular(24),
-            border: Border.all(color: VoltAtelierColors.primary.withOpacity(0.2)),
+            border: Border.all(color: VoltAtelierColors.primary.withValues(alpha: 0.2)),
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -978,7 +978,7 @@ class _AdminPanelScreenState extends ConsumerState<AdminPanelScreen>
                   Container(
                     padding: const EdgeInsets.all(8),
                     decoration: BoxDecoration(
-                      color: VoltAtelierColors.primary.withOpacity(0.1),
+                      color: VoltAtelierColors.primary.withValues(alpha: 0.1),
                       borderRadius: BorderRadius.circular(8),
                     ),
                     child: const Icon(LucideIcons.edit3, size: 16, color: VoltAtelierColors.primary),
@@ -1378,7 +1378,7 @@ class _AdminPanelScreenState extends ConsumerState<AdminPanelScreen>
           labelStyle: VoltAtelierTextStyles.bodySmall,
           prefixIcon: Icon(icon, size: 18, color: VoltAtelierColors.onSurfaceVariant),
           filled: true,
-          fillColor: VoltAtelierColors.background.withOpacity(0.3),
+          fillColor: VoltAtelierColors.background.withValues(alpha: 0.3),
           contentPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
           border: OutlineInputBorder(
             borderRadius: BorderRadius.circular(16),
