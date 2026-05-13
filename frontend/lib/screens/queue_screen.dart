@@ -22,7 +22,7 @@ class QueueScreen extends ConsumerWidget {
       );
     }
 
-    final int currentIndex = sequenceState.currentIndex;
+    final int currentIndex = sequenceState.currentIndex!;
     final sequence = sequenceState.sequence;
 
     // Split into currently playing and upcoming
