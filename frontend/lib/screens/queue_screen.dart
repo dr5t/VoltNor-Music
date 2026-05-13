@@ -22,7 +22,7 @@ class QueueScreen extends ConsumerWidget {
       );
     }
 
-    final currentIndex = sequenceState.currentIndex;
+    final int currentIndex = sequenceState.currentIndex;
     final sequence = sequenceState.sequence;
 
     // Split into currently playing and upcoming
@@ -53,7 +53,7 @@ class QueueScreen extends ConsumerWidget {
                     : _placeholder(),
               ),
               title: Text(currentItem.tag.title, style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
-              subtitle: Text(currentItem.tag.artist ?? 'Unknown Artist', style: TextStyle(color: Colors.white.withOpacity(0.7))),
+              subtitle: Text(currentItem.tag.artist ?? 'Unknown Artist', style: TextStyle(color: Colors.white.withValues(alpha: 0.7))),
               trailing: const Icon(Icons.equalizer, color: Color(0xFF1DB954)),
             ),
           ),
@@ -97,7 +97,7 @@ class QueueScreen extends ConsumerWidget {
                             : _placeholder(),
                       ),
                       title: Text(item.tag.title, style: const TextStyle(color: Colors.white)),
-                      subtitle: Text(item.tag.artist ?? 'Unknown Artist', style: TextStyle(color: Colors.white.withOpacity(0.7))),
+                      subtitle: Text(item.tag.artist ?? 'Unknown Artist', style: TextStyle(color: Colors.white.withValues(alpha: 0.7))),
                       trailing: const Icon(Icons.drag_handle, color: Colors.grey),
                     ),
                   ),
