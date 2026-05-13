@@ -898,7 +898,7 @@ class _AdminPanelScreenState extends ConsumerState<AdminPanelScreen>
                       borderRadius: BorderRadius.circular(16),
                       borderSide: const BorderSide(color: VoltAtelierColors.primary, width: 1.5),
                     ),
-                  ],
+                  ),
                 ),
                 const SizedBox(height: 24),
                 SizedBox(
