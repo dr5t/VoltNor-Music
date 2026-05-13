@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 
 <html class="dark" lang="en"><head>
+<title>Shaurya Music - Library</title>
+
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
 <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
 <script id="tailwind-config">
       tailwind.config = {
@@ -81,21 +81,16 @@
       }
     </script>
 <style>
-        .material-symbols-outlined {
-            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
-        }
-        .hide-scrollbar::-webkit-scrollbar { display: none; }
+.hide-scrollbar::-webkit-scrollbar { display: none; }
         .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     </style>
-<style>
-    body {
-      min-height: max(884px, 100dvh);
-    }
-  </style>
-  </head>
+<link rel="stylesheet" href="../globals.css"/>
+</head>
 <body class="bg-surface text-on-surface font-body selection:bg-primary selection:text-on-primary">
 <!-- TopAppBar -->
-<header class="w-full sticky top-0 z-50 bg-[#0e0e0e]/60 backdrop-blur-2xl">
+<header class="w-full sticky top-0 z-50 bg-background/60 backdrop-blur-2xl">
+<title>Shaurya Music - Library</title>
+
 <div class="flex justify-between items-center px-6 py-4 w-full">
 <div class="flex items-center gap-4">
 <div class="w-10 h-10 rounded-full overflow-hidden bg-surface-container-highest flex items-center justify-center">
@@ -258,7 +253,7 @@
 </section>
 </main>
 <!-- BottomNavBar -->
-<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center px-8 pb-8 pt-4 bg-[#262626]/40 backdrop-blur-3xl z-50 rounded-t-[3rem] shadow-2xl shadow-[#E6FF55]/5">
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center px-8 pb-8 pt-4 bg-surface-variant/40 backdrop-blur-3xl z-50 rounded-t-[3rem] shadow-2xl shadow-[#E6FF55]/5">
 <!-- Home -->
 <a class="flex flex-col items-center justify-center text-white/40 hover:text-white/80 transition-all active:scale-90" href="#">
 <span class="material-symbols-outlined mb-1" data-icon="home">home</span>

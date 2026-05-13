@@ -1,13 +1,12 @@
 <!DOCTYPE html>
 
 <html class="dark" lang="en"><head>
+<title>Sonic Curator - Discover</title>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Sonic Curator - Discover</title>
+
 <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
 <script id="tailwind-config">
       tailwind.config = {
         darkMode: "class",
@@ -82,24 +81,18 @@
       }
     </script>
 <style>
-        body { font-family: 'Inter', sans-serif; }
+body { font-family: 'Inter', sans-serif; }
         .font-headline { font-family: 'Plus Jakarta Sans', sans-serif; }
-        .material-symbols-outlined {
-            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
-        }
         .text-glow {
             text-shadow: 0 0 20px rgba(230,255,85,0.4);
         }
     </style>
-<style>
-    body {
-      min-height: max(884px, 100dvh);
-    }
-  </style>
-  </head>
+<link rel="stylesheet" href="../globals.css"/>
+</head>
 <body class="bg-background text-on-background min-h-screen pb-32">
 <!-- TopAppBar -->
 <header class="bg-transparent docked full-width top-0 flex justify-between items-center w-full px-6 py-4 z-40">
+<title>Sonic Curator - Discover</title>
 <div class="flex items-center gap-3">
 <div class="w-10 h-10 rounded-full overflow-hidden bg-surface-container-high">
 <img alt="User Profile" class="w-full h-full object-cover" data-alt="Close up portrait of a stylish woman with modern aesthetic in low light with warm amber rim lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAjawg7SKFYmVf641YkT_JWqV0whdb22A-scNRffccWDp4VgYKGovOGcCm-4B26ItTb0J_3WtGr-A-iKAJtmXhw4dY6IK1RtfRqnalQUTArjujc1T9oeqdPTkKANyg7L5BJHSK4Wv-Bi1cEvX9z17rDCw2PHA8RfsCNHBwG4UYigD5PxQvm8rnyez3uxu_hPqransQc9BMnqn-0kwa4OjOuXpWfMTQ8kFaoWJr9gyzc1GDbkOcp3L8cs1ieOjUUEh0Im6CZhJHDlEbr"/>
@@ -217,7 +210,7 @@
 <nav class="fixed bottom-8 w-full max-w-md mx-auto left-1/2 -translate-x-1/2 flex justify-around items-center px-4 z-50">
 <div class="bg-zinc-800/40 backdrop-blur-xl w-[90%] rounded-full shadow-2xl shadow-black/50 flex justify-around items-center p-2">
 <!-- Active: Explore/Discover -->
-<a class="flex items-center justify-center bg-gradient-to-br from-[#e4fd53] to-[#aac10f] text-black rounded-full p-4 scale-110 shadow-[0_0_20px_rgba(230,255,85,0.3)] transition-all duration-500 cubic-bezier[0.22,1,0.36,1]" href="#">
+<a class="flex items-center justify-center bg-gradient-to-br from-primary to-primary-container text-black rounded-full p-4 scale-110 shadow-[0_0_20px_rgba(230,255,85,0.3)] transition-all duration-500 cubic-bezier[0.22,1,0.36,1]" href="#">
 <span class="material-symbols-outlined" data-icon="explore" style="font-variation-settings: 'FILL' 1;">explore</span>
 </a>
 <a class="flex items-center justify-center text-zinc-500 p-4 hover:text-zinc-200 transition-all" href="#">

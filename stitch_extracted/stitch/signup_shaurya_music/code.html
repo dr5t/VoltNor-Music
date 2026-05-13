@@ -1,13 +1,11 @@
 <!DOCTYPE html>
 
 <html class="light" lang="en"><head>
+<title>Shaurya Music - Join the Collective</title>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Shaurya Music - Join the Collective</title>
+
 <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&amp;family=Manrope:wght@200..800&amp;display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
 <script id="tailwind-config">
         tailwind.config = {
             darkMode: "class",
@@ -78,25 +76,15 @@
         }
     </script>
 <style>
-        .glass-input {
+.glass-input {
             background: rgba(255, 255, 255, 0.05);
             backdrop-filter: blur(12px);
             -webkit-backdrop-filter: blur(12px);
             border: 1px solid rgba(255, 255, 255, 0.1);
         }
-        .material-symbols-outlined {
-            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
-        }
-        body {
-            background-color: #131313;
-        }
     </style>
-<style>
-    body {
-      min-height: max(884px, 100dvh);
-    }
-  </style>
-  </head>
+<link rel="stylesheet" href="../globals.css"/>
+</head>
 <body class="font-body text-on-surface antialiased min-h-screen flex flex-col overflow-x-hidden selection:bg-primary-container selection:text-on-primary-container">
 <!-- Hero Background Layer -->
 <div class="fixed inset-0 z-0">
@@ -106,8 +94,9 @@
 </div>
 <!-- Top Navigation Anchor (Shared Component Mapping) -->
 <header class="flex justify-between items-center w-full px-6 py-4 z-50 bg-transparent">
+<title>Shaurya Music - Join the Collective</title>
 <div class="flex items-center gap-4">
-<span class="material-symbols-outlined text-[#E6FF55] text-2xl" data-icon="arrow_back">arrow_back</span>
+<span class="material-symbols-outlined text-primary-container text-2xl" data-icon="arrow_back">arrow_back</span>
 <h1 class="font-headline italic text-2xl text-zinc-100">Volt Atelier</h1>
 </div>
 <div class="w-10 h-10 rounded-full border border-zinc-700 overflow-hidden">
@@ -119,7 +108,7 @@
 <div class="w-full max-w-lg">
 <!-- Editorial Header Section -->
 <div class="mb-12 space-y-4">
-<span class="font-label text-[10px] uppercase tracking-[0.3em] text-[#E6FF55]">Members Only</span>
+<span class="font-label text-[10px] uppercase tracking-[0.3em] text-primary-container">Members Only</span>
 <h2 class="font-headline text-5xl md:text-7xl text-zinc-100 font-extralight leading-[1.1] tracking-tight">
                     Join the <span class="italic">Collective</span>
 </h2>
@@ -130,21 +119,21 @@
 <!-- Full Name Field -->
 <div class="group">
 <label class="block font-label text-[10px] uppercase tracking-widest text-zinc-500 mb-2 px-4">Full Name</label>
-<div class="glass-input rounded-xl p-1 transition-all duration-300 group-focus-within:ring-1 ring-[#E6FF55]/30">
+<div class="glass-input rounded-xl p-1 transition-all duration-300 group-focus-within:ring-1 ring-primary-container/30">
 <input class="w-full bg-transparent border-none focus:ring-0 text-zinc-100 px-4 py-3 placeholder:text-zinc-600 font-body" placeholder="Enter your name" type="text"/>
 </div>
 </div>
 <!-- Email Field -->
 <div class="group">
 <label class="block font-label text-[10px] uppercase tracking-widest text-zinc-500 mb-2 px-4">Email Address</label>
-<div class="glass-input rounded-xl p-1 transition-all duration-300 group-focus-within:ring-1 ring-[#E6FF55]/30">
+<div class="glass-input rounded-xl p-1 transition-all duration-300 group-focus-within:ring-1 ring-primary-container/30">
 <input class="w-full bg-transparent border-none focus:ring-0 text-zinc-100 px-4 py-3 placeholder:text-zinc-600 font-body" placeholder="name@example.com" type="email"/>
 </div>
 </div>
 <!-- Password Field -->
 <div class="group">
 <label class="block font-label text-[10px] uppercase tracking-widest text-zinc-500 mb-2 px-4">Create Password</label>
-<div class="glass-input rounded-xl p-1 transition-all duration-300 group-focus-within:ring-1 ring-[#E6FF55]/30 relative">
+<div class="glass-input rounded-xl p-1 transition-all duration-300 group-focus-within:ring-1 ring-primary-container/30 relative">
 <input class="w-full bg-transparent border-none focus:ring-0 text-zinc-100 px-4 py-3 placeholder:text-zinc-600 font-body" placeholder="Minimum 8 characters" type="password"/>
 <button class="absolute right-4 top-1/2 -translate-y-1/2 text-zinc-500 hover:text-zinc-100 transition-colors" type="button">
 <span class="material-symbols-outlined" data-icon="visibility">visibility</span>
@@ -163,7 +152,7 @@
 <div class="mt-8 flex flex-col items-center gap-6">
 <p class="font-body text-zinc-400">
                     Already have an account? 
-                    <a class="text-[#E6FF55] font-semibold hover:underline underline-offset-4 ml-1" href="#">Login</a>
+                    <a class="text-primary-container font-semibold hover:underline underline-offset-4 ml-1" href="#">Login</a>
 </p>
 <div class="flex items-center gap-4 w-full">
 <div class="h-[1px] flex-1 bg-zinc-800"></div>
@@ -191,6 +180,6 @@
         </p>
 </footer>
 <!-- Decorative Elements -->
-<div class="fixed bottom-[-10%] right-[-5%] w-[60%] h-[60%] rounded-full bg-[#E6FF55]/5 blur-[120px] z-0 pointer-events-none"></div>
+<div class="fixed bottom-[-10%] right-[-5%] w-[60%] h-[60%] rounded-full bg-primary-container/5 blur-[120px] z-0 pointer-events-none"></div>
 <div class="fixed top-[10%] left-[-10%] w-[40%] h-[40%] rounded-full bg-primary/10 blur-[100px] z-0 pointer-events-none"></div>
 </body></html>
