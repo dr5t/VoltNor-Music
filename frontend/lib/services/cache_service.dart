@@ -47,7 +47,10 @@ class CacheService {
     } else {
       // First listen — record play but don't download yet (to respect "listens too much" requirement)
       final meta = CachedSongMeta(
-        id: song.id,
+        songId: song.id,
+        title: song.title,
+        artist: song.artist,
+        originalUrl: song.fileUrl,
         filePath: '', // No file yet
         playCount: 1,
         lastPlayed: DateTime.now(),
