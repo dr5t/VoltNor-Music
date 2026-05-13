@@ -9,6 +9,7 @@ buildscript {
     }
     dependencies {
         classpath("com.android.tools.build:gradle:8.1.0")
+        classpath("org.jetbrains.kotlin:kotlin-gradle-plugin:1.8.10")
     }
 }
 
@@ -79,6 +80,27 @@ subprojects {
                         }
                     } catch (e: Exception) {}
                 }
+            }
+
+            // 3. Fix JVM target compatibility
+            try {
+                val getCompileOptions = android.javaClass.getMethod("getCompileOptions")
+                val compileOptions = getCompileOptions.invoke(android)
+                val setSourceCompatibility = compileOptions.javaClass.getMethod("setSourceCompatibility", Object::class.java)
+                val setTargetCompatibility = compileOptions.javaClass.getMethod("setTargetCompatibility", Object::class.java)
+                
+                val javaVersionClass = Class.forName("org.gradle.api.JavaVersion")
+                val version18 = javaVersionClass.getField("VERSION_1_8").get(null)
+                
+                setSourceCompatibility.invoke(compileOptions, version18)
+                setTargetCompatibility.invoke(compileOptions, version18)
+            } catch (e: Exception) {}
+        }
+        
+        // Use a more generic way to set jvmTarget for Kotlin tasks
+        subProject.tasks.withType(org.jetbrains.kotlin.gradle.tasks.KotlinCompile::class.java).configureEach {
+            kotlinOptions {
+                jvmTarget = "1.8"
             }
         }
     }
