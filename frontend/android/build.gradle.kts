@@ -24,20 +24,34 @@ subprojects {
 }
 
 subprojects {
-    val project = this
-    val fixNamespace = {
+    afterEvaluate { project ->
         if (project.extensions.findByName("android") != null) {
-            project.extensions.configure<com.android.build.gradle.BaseExtension>("android") {
-                if (namespace == null) {
-                    namespace = "com.example.music_app.${project.name.replace("-", "_")}"
+            val android = project.extensions.getByName("android") as com.android.build.gradle.BaseExtension
+            
+            // 1. Fix missing namespace
+            if (android.namespace == null) {
+                android.namespace = "com.example.music_app.${project.name.replace("-", "_")}"
+            }
+            
+            // 2. Fix disallowed 'package' attribute in AndroidManifest.xml
+            val manifestFile = project.file("src/main/AndroidManifest.xml")
+            if (manifestFile.exists()) {
+                val content = manifestFile.readText()
+                if (content.contains("package=")) {
+                    val buildDir = project.layout.buildDirectory.get().asFile
+                    val fixedManifestDir = File(buildDir, "intermediates/fixed-manifest")
+                    fixedManifestDir.mkdirs()
+                    val fixedManifestFile = File(fixedManifestDir, "AndroidManifest.xml")
+                    
+                    // Remove the package attribute
+                    val newContent = content.replace(Regex("package=\"[^\"]*\""), "")
+                    fixedManifestFile.writeText(newContent)
+                    
+                    // Tell Android to use the fixed manifest
+                    android.sourceSets.getByName("main").manifest.srcFile(fixedManifestFile)
                 }
             }
         }
-    }
-    if (project.state.executed) {
-        fixNamespace()
-    } else {
-        project.afterEvaluate { fixNamespace() }
     }
 }
 
