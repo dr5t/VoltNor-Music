@@ -654,12 +654,12 @@ class _AdminPanelScreenState extends ConsumerState<AdminPanelScreen>
                             'genre': genreC.text,
                             'duration': int.tryParse(durationC.text),
                           });
-                          if (mounted) Navigator.pop(context);
+                          if (context.mounted) Navigator.pop(context);
                           _showStatus('✅ Updated "${titleC.text}"');
                           ref.invalidate(songsProvider);
                           _searchLibrary(_librarySearchController.text);
                         } catch (e) {
-                          if (mounted) setDialogState(() => isUpdating = false);
+                          if (context.mounted) setDialogState(() => isUpdating = false);
                           _showStatus('❌ Update failed: $e', isError: true);
                         }
                       },
