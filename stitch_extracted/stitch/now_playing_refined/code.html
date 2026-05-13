@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 
-<html class="dark" lang="en"><head>
+<html class="dark" lang="en">
+<head>
 <title>Shaurya Music - Now Playing Refined</title>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
@@ -78,6 +79,9 @@
 body { font-family: 'Manrope', sans-serif; }
         .font-serif { font-family: 'Newsreader', serif; }
         .waveform-bar { transition: height 0.3s ease; }
+        .grain-overlay {
+            background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDlmNfze98RVQIVTXGj74wawkXYu3aET__OmPLVjhOKEI5MMWgU9xouHxO1riLJwuI4a7LK6KARrBkWfO1d4wqjYImqOdJ4pQOGqVbB-3gmI6eiQGvjiFmP_zLe8uFQ4jmVTydu82Fd2NzwXNOdUqC0o1HClRGBYtiBwQa2S90fIdS1ufybbxP6dNJsM5SY-pnw-lqffXl06Tf7sLweRB9Nyp3nv1yOXs0Fu3LMY5YI__eYOfMURKSNCZl0B7zGwatzuViJFKA7f9uY');
+        }
     </style>
 <link rel="stylesheet" href="../globals.css"/>
 </head>
@@ -152,7 +156,7 @@ body { font-family: 'Manrope', sans-serif; }
 <div class="flex items-center gap-10">
 <button class="material-symbols-outlined text-white text-3xl hover:scale-110 transition-transform">skip_previous</button>
 <button class="w-20 h-20 bg-primary-container text-on-primary-container rounded-full flex items-center justify-center shadow-[0_0_40px_rgba(230,255,85,0.3)] active:scale-95 transition-all">
-<span class="material-symbols-outlined text-4xl" style="font-variation-settings: 'FILL' 1;">pause</span>
+<span class="material-symbols-outlined text-4xl material-symbols-fill">pause</span>
 </button>
 <button class="material-symbols-outlined text-white text-3xl hover:scale-110 transition-transform">skip_next</button>
 </div>
@@ -171,7 +175,7 @@ body { font-family: 'Manrope', sans-serif; }
 <span class="text-[10px] font-medium uppercase tracking-widest font-body mt-1">Explore</span>
 </a>
 <a class="flex flex-col items-center justify-center text-[#E6FF55] font-bold tap-highlight-none active:scale-90" href="#">
-<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">library_music</span>
+<span class="material-symbols-outlined material-symbols-fill">library_music</span>
 <span class="text-[10px] font-medium uppercase tracking-widest font-body mt-1">Library</span>
 </a>
 <a class="flex flex-col items-center justify-center text-zinc-500 hover:text-zinc-200 transition-all tap-highlight-none active:scale-90" href="#">
@@ -184,5 +188,5 @@ body { font-family: 'Manrope', sans-serif; }
 </a>
 </nav>
 <!-- Subtle Grain Overlay for Editorial Texture -->
-<div class="fixed inset-0 pointer-events-none opacity-[0.03] contrast-150 brightness-100 z-[100]" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDlmNfze98RVQIVTXGj74wawkXYu3aET__OmPLVjhOKEI5MMWgU9xouHxO1riLJwuI4a7LK6KARrBkWfO1d4wqjYImqOdJ4pQOGqVbB-3gmI6eiQGvjiFmP_zLe8uFQ4jmVTydu82Fd2NzwXNOdUqC0o1HClRGBYtiBwQa2S90fIdS1ufybbxP6dNJsM5SY-pnw-lqffXl06Tf7sLweRB9Nyp3nv1yOXs0Fu3LMY5YI__eYOfMURKSNCZl0B7zGwatzuViJFKA7f9uY');"></div>
+<div class="fixed inset-0 pointer-events-none opacity-[0.03] contrast-150 brightness-100 z-[100] grain-overlay"></div>
 </body></html>
