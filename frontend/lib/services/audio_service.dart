@@ -6,6 +6,7 @@ import 'cache_service.dart';
 class AudioService {
   final AudioPlayer _player;
   final CacheService _cacheService;
+  // ignore: deprecated_member_use
   ConcatenatingAudioSource? _playlist;
 
   AudioService(this._player, this._cacheService);
@@ -29,6 +30,7 @@ class AudioService {
     }
 
     // Create an AudioSource using the best available URI
+    // ignore: deprecated_member_use
     _playlist = ConcatenatingAudioSource(
       children: songs.map((s) {
         return AudioSource.uri(
