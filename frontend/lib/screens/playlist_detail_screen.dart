@@ -4,8 +4,6 @@ import 'package:lucide_icons/lucide_icons.dart';
 import 'package:go_router/go_router.dart';
 import '../providers/providers.dart';
 import '../models/playlist.dart';
-import '../models/song.dart';
-import '../widgets/glass_container.dart';
 
 class PlaylistDetailScreen extends ConsumerWidget {
   final String playlistId;

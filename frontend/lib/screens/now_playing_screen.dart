@@ -1,15 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lucide_icons/lucide_icons.dart';
-import 'package:on_audio_query/on_audio_query.dart';
 import 'package:go_router/go_router.dart';
 import 'package:just_audio/just_audio.dart';
-import '../services/audio_service.dart';
-import '../services/download_service.dart';
 import '../providers/providers.dart';
 import '../models/song.dart';
 import '../theme/app_theme.dart';
-import '../widgets/glass_container.dart';
 import '../widgets/lyrics_card.dart';
 import 'queue_screen.dart';
 
@@ -262,7 +258,7 @@ class NowPlayingScreen extends ConsumerWidget {
                                 fill: liked.any((s) => s.id == currentSong.id) ? 1 : 0,
                               ),
                               loading: () => const Icon(LucideIcons.heart, color: Colors.white24),
-                              error: (_, __) => const Icon(LucideIcons.heart, color: Colors.white),
+                              error: (_, _) => const Icon(LucideIcons.heart, color: Colors.white),
                             ),
                         onPressed: () => ref.read(likedSongsProvider.notifier).toggleLike(currentSong),
                       ),
@@ -321,7 +317,7 @@ class NowPlayingScreen extends ConsumerWidget {
                               onPressed: () => ref.read(audioServiceProvider).setShuffleModeEnabled(!enabled),
                             ),
                             loading: () => const SizedBox(width: 48),
-                            error: (_, __) => const SizedBox(width: 48),
+                            error: (_, _) => const SizedBox(width: 48),
                           ),
                       IconButton(
                         icon: const Icon(LucideIcons.skipBack, size: 36),
@@ -379,7 +375,7 @@ class NowPlayingScreen extends ConsumerWidget {
                               },
                             ),
                             loading: () => const SizedBox(width: 48),
-                            error: (_, __) => const SizedBox(width: 48),
+                            error: (_, _) => const SizedBox(width: 48),
                           ),
                     ],
                   ),

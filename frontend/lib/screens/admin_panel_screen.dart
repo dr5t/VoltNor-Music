@@ -503,9 +503,9 @@ class _AdminPanelScreenState extends ConsumerState<AdminPanelScreen>
                   ),
                 )
               : ListView.separated(
-                  padding: const EdgeInsets.symmetric(horizontal: 24, bottom: 24),
+                  padding: const EdgeInsets.only(left: 24, right: 24, bottom: 24),
                   itemCount: _librarySearchResults.length,
-                  separatorBuilder: (_, __) => const SizedBox(height: 12),
+                  separatorBuilder: (_, _) => const SizedBox(height: 12),
                   itemBuilder: (context, index) {
                     final song = _librarySearchResults[index];
                     return _buildLibrarySongItem(song);
@@ -528,7 +528,7 @@ class _AdminPanelScreenState extends ConsumerState<AdminPanelScreen>
               width: 48,
               height: 48,
               fit: BoxFit.cover,
-              errorBuilder: (_, __, ___) => Container(
+              errorBuilder: (_, _, _) => Container(
                 width: 48,
                 height: 48,
                 color: VoltAtelierColors.surfaceContainer,
@@ -751,7 +751,7 @@ class _AdminPanelScreenState extends ConsumerState<AdminPanelScreen>
               shrinkWrap: true,
               physics: const NeverScrollableScrollPhysics(),
               itemCount: recent.length,
-              separatorBuilder: (_, __) => const SizedBox(height: 12),
+              separatorBuilder: (_, _) => const SizedBox(height: 12),
               itemBuilder: (context, index) {
                 final song = recent[index];
                 return GlassContainer(
@@ -765,7 +765,7 @@ class _AdminPanelScreenState extends ConsumerState<AdminPanelScreen>
                           width: 44,
                           height: 44,
                           fit: BoxFit.cover,
-                          errorBuilder: (_, __, ___) => Container(
+                          errorBuilder: (_, _, _) => Container(
                             width: 44,
                             height: 44,
                             color: VoltAtelierColors.surfaceContainer,
@@ -852,7 +852,7 @@ class _AdminPanelScreenState extends ConsumerState<AdminPanelScreen>
                   color: VoltAtelierColors.primary.withOpacity(0.1),
                   borderRadius: BorderRadius.circular(12),
                 ),
-                child: const Icon(LucideIcons.hardDriveDownload, color: VoltAtelierColors.primary, size: 24),
+                child: const Icon(LucideIcons.download, color: VoltAtelierColors.primary, size: 24),
               ),
               const SizedBox(width: 16),
               Expanded(
@@ -1031,7 +1031,7 @@ class _AdminPanelScreenState extends ConsumerState<AdminPanelScreen>
           child: ListView.separated(
             padding: const EdgeInsets.symmetric(horizontal: 24),
             itemCount: _pendingImports.length,
-            separatorBuilder: (_, __) => const SizedBox(height: 12),
+            separatorBuilder: (_, _) => const SizedBox(height: 12),
             itemBuilder: (context, index) {
               final song = _pendingImports[index];
               final status = song['status'];

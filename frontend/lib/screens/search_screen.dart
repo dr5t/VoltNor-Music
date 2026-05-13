@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lucide_icons/lucide_icons.dart';
 import '../providers/providers.dart';
-import '../services/audio_service.dart';
 import '../widgets/add_to_playlist_sheet.dart';
 
 class SearchScreen extends ConsumerWidget {

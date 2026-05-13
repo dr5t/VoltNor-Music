@@ -5,7 +5,6 @@ import 'dart:ui';
 import 'package:lucide_icons/lucide_icons.dart';
 import '../providers/providers.dart';
 import '../theme/app_theme.dart';
-import '../widgets/glass_container.dart';
 
 class LoginScreen extends ConsumerStatefulWidget {
   const LoginScreen({super.key});
@@ -396,7 +395,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen>
     Color? borderColor,
     required VoidCallback onPressed,
   }) {
-    return Container(
+    return SizedBox(
       width: double.infinity,
       height: 54,
       child: OutlinedButton(

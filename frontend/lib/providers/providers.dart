@@ -2,8 +2,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:on_audio_query/on_audio_query.dart';
 import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:just_audio/just_audio.dart';
-import 'package:audio_service/audio_service.dart' as as;
+import 'package:audio_service/audio_service.dart' as audio_pkg;
 import 'package:rxdart/rxdart.dart';
+import '../models/cached_song_meta.dart';
 import '../services/api_service.dart';
 import '../services/local_audio_service.dart';
 import '../services/download_service.dart';
@@ -32,8 +33,8 @@ final audioPlayerProvider = Provider<AudioPlayer>((ref) {
   
   // Listen to song changes to trigger background caching and recently played
   player.sequenceStateStream.listen((state) {
-    if (state != null && state.currentSource != null) {
-      final mediaItem = state.currentSource!.tag as as.MediaItem;
+    if (state.currentSource != null) {
+      final mediaItem = state.currentSource!.tag as audio_pkg.MediaItem;
       final song = Song.fromMediaItem(mediaItem);
       
       final cacheService = ref.read(cacheServiceProvider);
@@ -60,7 +61,7 @@ final currentSongProvider = StreamProvider<Song?>((ref) {
   return player.sequenceStateStream.map((state) {
     if (state.sequence.isEmpty) return null;
     final tag = state.currentSource?.tag;
-    if (tag is as.MediaItem) {
+    if (tag is audio_pkg.MediaItem) {
       return Song.fromMediaItem(tag);
     }
     return null;

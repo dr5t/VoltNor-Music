@@ -483,7 +483,7 @@ class _SignupScreenState extends ConsumerState<SignupScreen>
     Color? borderColor,
     required VoidCallback onPressed,
   }) {
-    return Container(
+    return SizedBox(
       width: double.infinity,
       height: 54,
       child: OutlinedButton(

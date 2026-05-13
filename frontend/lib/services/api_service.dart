@@ -169,10 +169,10 @@ class ApiService {
       'title': title,
       'artist': artist,
       'file_url': fileUrl,
-      if (coverImage != null) 'cover_image': coverImage,
-      if (album != null) 'album': album,
-      if (genre != null) 'genre': genre,
-      if (duration != null) 'duration': duration,
+      'cover_image': ?coverImage,
+      'album': ?album,
+      'genre': ?genre,
+      'duration': ?duration,
     });
     return Song.fromJson(response.data);
   }

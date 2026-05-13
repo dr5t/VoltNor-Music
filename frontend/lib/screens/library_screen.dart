@@ -2,11 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lucide_icons/lucide_icons.dart';
 import '../providers/providers.dart';
-import '../services/audio_service.dart';
-import '../services/download_service.dart';
 import '../models/song.dart';
 import '../theme/app_theme.dart';
-import '../widgets/glass_container.dart';
 import '../widgets/song_row.dart';
 
 class LibraryScreen extends ConsumerWidget {
@@ -599,7 +596,7 @@ class _RecentlyPlayedCard extends StatelessWidget {
                       width: 120,
                       height: 120,
                       fit: BoxFit.cover,
-                      errorBuilder: (_, __, ___) => _placeholderArt(),
+                      errorBuilder: (_, _, _) => _placeholderArt(),
                     )
                   : _placeholderArt(),
             ),

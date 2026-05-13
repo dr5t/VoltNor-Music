@@ -4,11 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lucide_icons/lucide_icons.dart';
 import 'package:on_audio_query/on_audio_query.dart';
 import '../providers/providers.dart';
-import '../services/audio_service.dart';
-import '../services/local_audio_service.dart';
-import '../services/download_service.dart';
 import '../theme/app_theme.dart';
-import '../widgets/add_to_playlist_sheet.dart';
 import '../widgets/permission_dialog.dart';
 import '../models/song.dart';
 import 'admin_panel_screen.dart';
@@ -662,7 +658,7 @@ class _QuickMixGrid extends ConsumerWidget {
                       width: 56,
                       height: 56,
                       fit: BoxFit.cover,
-                      errorBuilder: (_, __, ___) => Container(
+                      errorBuilder: (_, _, _) => Container(
                         width: 56,
                         height: 56,
                         color: VoltAtelierColors.surfaceContainer,
@@ -686,7 +682,7 @@ class _QuickMixGrid extends ConsumerWidget {
         );
       },
       loading: () => const SizedBox.shrink(),
-      error: (_, __) => const SizedBox.shrink(),
+      error: (_, _) => const SizedBox.shrink(),
     );
   }
 }

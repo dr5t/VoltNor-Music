@@ -50,7 +50,7 @@ class SongRow extends ConsumerWidget {
                         width: 56,
                         height: 56,
                         fit: BoxFit.cover,
-                        errorBuilder: (_, __, ___) => _placeholderArt(),
+                        errorBuilder: (_, _, _) => _placeholderArt(),
                       )
                     : _placeholderArt(),
               ),
