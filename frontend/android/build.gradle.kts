@@ -34,8 +34,8 @@ subprojects {
 }
 
 subprojects {
-    afterEvaluate {
-        val subProject = this
+    val subProject = this
+    val fixProject = {
         if (subProject.extensions.findByName("android") != null) {
             val android = subProject.extensions.getByName("android")
             
@@ -80,6 +80,14 @@ subprojects {
                     } catch (e: Exception) {}
                 }
             }
+        }
+    }
+    
+    if (subProject.state.executed) {
+        fixProject()
+    } else {
+        subProject.afterEvaluate {
+            fixProject()
         }
     }
 }
