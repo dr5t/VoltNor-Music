@@ -19,7 +19,7 @@ class PlaylistDetailScreen extends ConsumerWidget {
     return playlistsAsync.when(
       data: (playlists) {
         final playlist = playlists.firstWhere((p) => p.id == playlistId, 
-            orElse: () => Playlist(id: '', name: 'Not Found', user_id: '', songs: []));
+            orElse: () => Playlist(id: '', name: 'Not Found', userId: '', songs: []));
 
         if (playlist.id.isEmpty) {
           return Scaffold(appBar: AppBar(), body: const Center(child: Text('Playlist not found')));

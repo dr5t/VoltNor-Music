@@ -11,7 +11,7 @@ class ApiService {
 
   ApiService()
       : dio = Dio(BaseOptions(
-          baseUrl: 'http://localhost:5000',
+          baseUrl: 'http://10.195.20.118:5000',
           connectTimeout: const Duration(seconds: 10),
           receiveTimeout: const Duration(seconds: 10),
         )),
